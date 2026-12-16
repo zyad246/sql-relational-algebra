@@ -160,6 +160,33 @@
   <span class="ar" lang="ar" dir="rtl">عادت الأنواع المعلنة كما كُتبت تمامًا، وهذا مريح للتدرّب وخطر على الافتراضات: SQLite لن ترفض قيمة من ٤٠ حرفًا في <code class="ic">VARCHAR2(14)</code>، بينما أوراكل ترفضها. والعادة التي يجب الاحتفاظ بها أن الحجم قيد حقيقي في النظام الذي تُقيَّم فيه.</span></p>
 </section>
 
+  <h3 class="sub-h">Datetime types, worked</h3>
+  <p class="p"><span class="en">The lecture names three datetime types beyond DATE, and it is worth seeing what each one is for. <strong>TIMESTAMP</strong> is a date with fractional seconds, so two events in the same second can be ordered. <strong>INTERVAL YEAR TO MONTH</strong> stores a length of time in years and months, not a point in time. <strong>INTERVAL DAY TO SECOND</strong> stores days, hours, minutes and seconds. The distinction that matters in an exam: a DATE or TIMESTAMP answers <em>when</em>, an INTERVAL answers <em>how long</em>.</span>
+  <span class="ar" lang="ar" dir="rtl">تذكر المحاضرة ثلاثة أنواع للتاريخ والوقت بعد DATE، ويستحق كل واحد أن ترى وظيفته. النوع <strong>TIMESTAMP</strong> تاريخ مع أجزاء من الثانية، فيمكن ترتيب حدثين في الثانية نفسها. و<strong>INTERVAL YEAR TO MONTH</strong> يخزّن مدة بالسنوات والأشهر لا لحظة زمنية. و<strong>INTERVAL DAY TO SECOND</strong> يخزّن الأيام والساعات والدقائق والثواني. والفرق الذي يهم في الامتحان: DATE أو TIMESTAMP يجيب عن «متى»، و INTERVAL يجيب عن «كم المدة».</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">datetime-oracle.sql</span><span class="cb-chip shell">Oracle only</span></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE SHIFT (
+  SHIFT_ID    NUMBER(4) PRIMARY KEY,
+  STARTED_AT  TIMESTAMP,
+  LENGTH      INTERVAL DAY TO SECOND
+);
+
+INSERT INTO SHIFT VALUES (1, TIMESTAMP '2026-12-17 08:00:00.000000',
+                          INTERVAL '7' HOUR + INTERVAL '30' MINUTE);
+
+-- a point in time plus a length of time gives another point in time
+SELECT STARTED_AT, STARTED_AT + LENGTH AS ENDS_AT FROM SHIFT;</code></pre></figure>
+
+  <p class="p"><span class="en">SQLite has no separate datetime types: a timestamp is text in ISO form, and an interval is arithmetic on dates. The same two ideas, one line each.</span>
+  <span class="ar" lang="ar" dir="rtl">لا تملك SQLite أنواعًا منفصلة للتاريخ والوقت: فالطابع الزمني نص بصيغة ISO، والمدة عملية حسابية على التواريخ. الفكرتان نفساهما، بسطر لكل واحدة.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">datetime-here.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>SELECT datetime('now')            AS NOW_WITH_SECONDS,
+       datetime('now', '+7 hours', '+30 minutes') AS LATER,
+       date('2026-01-31', '+1 month')             AS PLUS_ONE_MONTH,
+       CAST(julianday('2026-12-17') - julianday('2026-12-01') AS INTEGER) AS DAYS_BETWEEN;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>NOW_WITH_SECONDS</th><th>LATER</th><th>PLUS_ONE_MONTH</th><th>DAYS_BETWEEN</th></tr></thead><tbody><tr><td>2026-12-16 22:41:52</td><td>2026-12-17 06:11:52</td><td>2026-03-03</td><td class="num">16</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Read the four columns as the four questions: what time is it, what time will it be after a duration, what date is a month later, and how many days lie between two dates. The last one is the interval idea done with subtraction, which is how you will do it in most systems that have no interval type.</span>
+  <span class="ar" lang="ar" dir="rtl">اقرأ الأعمدة الأربعة كأربعة أسئلة: كم الساعة الآن، وكم ستكون بعد مدة، وما التاريخ بعد شهر، وكم يومًا بين تاريخين. والأخير هو فكرة المدة بالطرح، وهكذا ستفعلها في معظم الأنظمة التي لا تملك نوع مدة.</span></p>
+
 <section class="sec-block" id="s5">
   <h2 class="sec-h"><span class="sec-num">5</span> DEFAULT, and another user's tables<span class="ar" lang="ar" dir="rtl">القيمة الافتراضية وجداول مستخدم آخر</span></h2>
   <p class="p"><span class="en">The DEFAULT option gives a column a value during an insert when the insert does not supply one. Literal values, expressions and SQL functions are legal; another column's name or a pseudocolumn are not, and the default's data type must match the column's.</span>
@@ -198,6 +225,37 @@ WHERE  SALARY &gt; 30000;</code></pre><p class="cb-status"><span class="dot"></s
   <p class="p"><span class="en">Four rows copied, three columns wide, and no constraints came with them: the new table has no primary key, no foreign key and no CHECK, even though the source table has several. That is the price of the shortcut, and it is the reason a copy made this way is fine for a report and wrong as a permanent table.</span>
   <span class="ar" lang="ar" dir="rtl">نُسخت أربعة صفوف بثلاثة أعمدة، ولم تأتِ معها أي قيود: الجدول الجديد بلا مفتاح أساسي ولا مفتاح خارجي ولا CHECK، مع أن الجدول المصدر فيه عدة قيود. وهذا ثمن الاختصار، وهو سبب أن النسخة بهذه الطريقة تصلح لتقرير ولا تصلح جدولًا دائمًا.</span></p>
 </section>
+
+  <p class="p"><span class="en">One more example, because the exam asks for it in this shape: the lecture's full table, with every constraint in one statement. Read it top to bottom and name each constraint as you pass it.</span>
+  <span class="ar" lang="ar" dir="rtl">مثال آخر، لأن الامتحان يطلبه بهذا الشكل: جدول المحاضرة الكامل، بكل قيوده في أمر واحد. اقرأه من أعلاه إلى أسفله وسمِّ كل قيد تمر عليه.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">full-table-oracle.sql</span><span class="cb-chip shell">Oracle only</span></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE employees
+  ( employee_id     NUMBER(6)
+      CONSTRAINT emp_employee_id PRIMARY KEY
+  , first_name      VARCHAR2(20)
+  , last_name       VARCHAR2(25)
+      CONSTRAINT emp_last_name_nn NOT NULL
+  , email           VARCHAR2(25)
+      CONSTRAINT emp_email_nn  NOT NULL
+      CONSTRAINT emp_email_uk  UNIQUE
+  , phone_number    VARCHAR2(20)
+  , hire_date       DATE
+      CONSTRAINT emp_hire_date_nn NOT NULL
+  , job_id          VARCHAR2(10)
+      CONSTRAINT emp_job_nn       NOT NULL
+  , salary          NUMBER(8,2)
+      CONSTRAINT emp_salary_ck    CHECK (salary > 0)
+  , commission_pct  NUMBER(2,2)
+  , manager_id      NUMBER(6)
+      CONSTRAINT emp_manager_fk REFERENCES employees (employee_id)
+  , department_id   NUMBER(4)
+      CONSTRAINT emp_dept_fk    REFERENCES departments (department_id));</code></pre></figure>
+
+  <div class="box note">
+    <p class="box-title"><span class="en">What to notice, line by line</span><span class="ar" lang="ar" dir="rtl">ما يجب ملاحظته سطرًا بسطر</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">The primary key is declared on the first column, so it needs no separate NOT NULL. The email carries two constraints, one for emptiness and one for repetition. The salary check is a condition on a single row. The last two are foreign keys: <code class="ic">manager_id</code> points back at this same table, which is how a hierarchy is stored, and <code class="ic">department_id</code> points at another table, which must already exist. Naming every constraint is optional but it is what makes the error messages readable later, as lesson 03 shows.</span>
+    <span class="ar" lang="ar" dir="rtl">المفتاح الأساسي معلن على العمود الأول، فلا يحتاج NOT NULL منفصلًا. والبريد يحمل قيدين: واحدًا للفراغ وآخر للتكرار. وقيد الراتب شرط على صف واحد. والأخيران مفتاحان خارجيان: <code class="ic">manager_id</code> يشير إلى الجدول نفسه، وهكذا تُخزَّن الهرمية، و<code class="ic">department_id</code> يشير إلى جدول آخر يجب أن يكون موجودًا. وتسمية كل قيد اختيارية، لكنها ما يجعل رسائل الخطأ مقروءة لاحقًا كما يوضح الدرس ٠٣.</span></p>
+  </div>
 
 <section class="sec-block" id="ex">
   <h2 class="sec-h"><span class="sec-num">7</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>

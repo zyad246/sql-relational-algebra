@@ -71,6 +71,12 @@ ORDER  BY D.DNAME;</code></pre></details></figure>
   <span class="ar" lang="ar" dir="rtl">لماذا الناتج ثلاثة صفوف لا أربعة وعشرين: صنع الضرب لكل قسم زوجًا مع كل موظف، واحتفظ الشرط بالأزواج الثلاثة التي تتساوى فيها الأرقام. فالربط ضرب له رأي.</span></p>
 </section>
 
+  <div class="box hint">
+    <p class="box-title"><span class="en">JOIN against UNION, in one line each</span><span class="ar" lang="ar" dir="rtl">الربط مقابل الاتحاد، بجملة لكل واحد</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">UNION stacks rows under each other and demands that both sides have the same number of compatible columns. JOIN puts relations side by side and demands nothing about their sizes or column counts: it only needs a condition saying which rows belong together. That is why a union of employee names and dependent names makes sense, while a join of those two tables needs SSN to equal ESSN to mean anything.</span>
+    <span class="ar" lang="ar" dir="rtl">الاتحاد يكدّس الصفوف تحت بعضها ويشترط أن يكون للطرفين العدد نفسه من الأعمدة المتوافقة. أما الربط فيضع العلاقات جنبًا إلى جنب ولا يشترط شيئًا في أحجامها أو عدد أعمدتها: يحتاج فقط شرطًا يقول أي الصفوف تنتمي لبعضها. ولهذا يكون اتحاد أسماء الموظفين وأسماء التوابع منطقيًا، بينما يحتاج ربط الجدولين إلى SSN = ESSN ليعني شيئًا.</span></p>
+  </div>
+
 <section class="sec-block" id="s2">
   <h2 class="sec-h"><span class="sec-num">2</span> Theta join and equijoin<span class="ar" lang="ar" dir="rtl">ربط ثيتا وربط التساوي</span></h2>
   <p class="p"><span class="en">The general case of join is called a theta join: the condition, called theta, can be any Boolean expression on the attributes of R and S, for example <span class="ra">R.Ai &lt; S.Bj AND (R.Ak = S.Bl OR R.Ap &lt; S.Bq)</span>.</span>
