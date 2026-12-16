@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY and CHECK, at column level and table level.">
+<title>Constraints · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="s03-constraints.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item is-current" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t1">Track 1 · Lesson 03</span><span class="en">W7 lecture, pages 19 to 34</span><span class="ar" lang="ar" dir="rtl">محاضرة W7، الصفحات ١٩ إلى ٣٤</span></p>
+  <h1 class="lab-title"><span class="en">Constraints</span><span class="ar h1-ar" lang="ar" dir="rtl">القيود</span></h1>
+  <p class="lead"><span class="en">A constraint is a rule the database enforces, not a rule you remember to follow. Five types: NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY and CHECK. This lesson creates each one and then breaks it on purpose, because the error message is what you will actually see at work.</span>
+  <span class="ar" lang="ar" dir="rtl">القيد قاعدة تفرضها قاعدة البيانات، لا قاعدة تتذكر أن تتبعها. وخمسة أنواع: NOT NULL و UNIQUE و PRIMARY KEY و FOREIGN KEY و CHECK. هذا الدرس ينشئ كل واحد ثم يكسره عن قصد، لأن رسالة الخطأ هي ما ستراه فعلًا في العمل.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">What constraints are for</span><span class="ar" lang="ar" dir="rtl">ما الغرض من القيود</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">Column level and table level</span><span class="ar" lang="ar" dir="rtl">مستوى العمود ومستوى الجدول</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">NOT NULL and UNIQUE</span><span class="ar" lang="ar" dir="rtl">NOT NULL و UNIQUE</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">PRIMARY KEY and FOREIGN KEY</span><span class="ar" lang="ar" dir="rtl">المفتاح الأساسي والمفتاح الخارجي</span></a></li>
+    <li><a href="#s5"><span class="toc-n">5</span><span class="en">CHECK, and what happens on delete</span><span class="ar" lang="ar" dir="rtl">CHECK، وماذا يحدث عند الحذف</span></a></li>
+    <li><a href="#ex"><span class="toc-n">6</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> What constraints are for<span class="ar" lang="ar" dir="rtl">ما الغرض من القيود</span></h2>
+  <p class="p"><span class="en">Constraints enforce rules at the table level, and they prevent the deletion of a table if there are dependencies. The valid types are <strong>NOT NULL</strong>, <strong>UNIQUE</strong>, <strong>PRIMARY KEY</strong>, <strong>FOREIGN KEY</strong> and <strong>CHECK</strong>. You can name a constraint, or let the server generate a name in the <code class="ic">SYS_Cn</code> form, and you can create one at table creation time or later with ALTER TABLE.</span>
+  <span class="ar" lang="ar" dir="rtl">القيود تفرض قواعد على مستوى الجدول، وتمنع حذف جدول إذا كانت هناك تبعيات. والأنواع الجائزة هي <strong>NOT NULL</strong> و<strong>UNIQUE</strong> و<strong>PRIMARY KEY</strong> و<strong>FOREIGN KEY</strong> و<strong>CHECK</strong>. ويمكنك تسمية القيد أو ترك الخادم يولّد اسمًا بصيغة <code class="ic">SYS_Cn</code>، ويمكنك إنشاءه وقت إنشاء الجدول أو بعده بـ ALTER TABLE.</span></p>
+  <p class="p"><span class="en">The reason to care is not academic. Without a NOT NULL, an empty name is a valid row. Without a foreign key, an employee can belong to department 99, which does not exist, and no query will ever find them again. Every constraint you skip is a wrong answer somebody will get in a report six months later.</span>
+  <span class="ar" lang="ar" dir="rtl">والسبب في الاهتمام ليس أكاديميًا. بدون NOT NULL يصبح الاسم الفارغ صفًا صحيحًا. وبدون مفتاح خارجي يمكن أن ينتمي الموظف إلى القسم ٩٩ وهو غير موجود، ولن يجده أي استعلام بعد ذلك. وكل قيد تتركه ثغرة إجابة خاطئة سيحصل عليها أحدهم في تقرير بعد ستة أشهر.</span></p>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> Column level and table level<span class="ar" lang="ar" dir="rtl">مستوى العمود ومستوى الجدول</span></h2>
+  <p class="p"><span class="en">A constraint can be written next to the column it protects (column-level) or after all the columns (table-level). The general syntax from the lecture is <code class="ic">CREATE TABLE [schema.]table (column datatype [DEFAULT expr] [column_constraint], ... [table_constraint]);</code> with <code class="ic">column [CONSTRAINT constraint_name] constraint_type</code> at column level and <code class="ic">[CONSTRAINT constraint_name] constraint_type (column, ...)</code> at table level.</span>
+  <span class="ar" lang="ar" dir="rtl">يمكن كتابة القيد بجوار العمود الذي يحميه (مستوى العمود) أو بعد كل الأعمدة (مستوى الجدول). والصيغة العامة في المحاضرة هي <code class="ic">CREATE TABLE [schema.]table (column datatype [DEFAULT expr] [column_constraint], ... [table_constraint]);</code> مع <code class="ic">column [CONSTRAINT constraint_name] constraint_type</code> في مستوى العمود، و<code class="ic">[CONSTRAINT constraint_name] constraint_type (column, ...)</code> في مستوى الجدول.</span></p>
+  <p class="p"><span class="en">When must it be table level? Whenever the constraint mentions more than one column, because a column-level clause can only see its own column. A composite primary key or a composite foreign key has no other place to live.</span>
+  <span class="ar" lang="ar" dir="rtl">ومتى يجب أن يكون على مستوى الجدول؟ كلما ذكر القيد أكثر من عمود، لأن شرط مستوى العمود لا يرى إلا عموده. فالمفتاح الأساسي المركّب أو المفتاح الخارجي المركّب لا مكان له إلا هناك.</span></p>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> NOT NULL and UNIQUE<span class="ar" lang="ar" dir="rtl">NOT NULL و UNIQUE</span></h2>
+  <p class="p"><span class="en">NOT NULL ensures that null values are not permitted for the column. UNIQUE ensures that no two rows share a value. The two are different promises: one is about emptiness, the other about repetition, and a column can need both.</span>
+  <span class="ar" lang="ar" dir="rtl">NOT NULL يضمن ألا تُقبل القيم الفارغة في العمود. و UNIQUE يضمن ألا يشترك صفان في قيمة. والوعدان مختلفان: أحدهما عن الفراغ والآخر عن التكرار، وقد يحتاج العمود الاثنين.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">create-emp-first.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE DEMO_EMP (
+  EMP_ID    INTEGER CONSTRAINT demo_emp_pk PRIMARY KEY,
+  LAST_NAME TEXT    CONSTRAINT demo_emp_nn NOT NULL,
+  EMAIL     TEXT    CONSTRAINT demo_email_uk UNIQUE,
+  SALARY    INTEGER CONSTRAINT demo_salary_ck CHECK (SALARY &gt; 0),
+  DEPT_NO   INTEGER CONSTRAINT demo_dept_fk REFERENCES DEMO_DEPT(DEPT_NO)
+);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">0 rows</span></div><pre class="out-body run">1 row(s) changed</pre></div></figure>
+
+  <div class="box hint">
+    <p class="box-title"><span class="en">A real difference between Oracle and SQLite</span><span class="ar" lang="ar" dir="rtl">فرق حقيقي بين أوراكل و SQLite</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">That statement just succeeded here, and it would fail in Oracle with <code class="ic">ORA-00942: table or view does not exist</code>, because <code class="ic">DEMO_DEPT</code> does not exist yet. SQLite does not resolve a foreign key when the table is created; it checks at the moment a row is written. Run the next panel and you meet the same missing table, just later.</span>
+    <span class="ar" lang="ar" dir="rtl">هذا الأمر نجح هنا، وكان سيفشل في أوراكل برسالة <code class="ic">ORA-00942: table or view does not exist</code>، لأن <code class="ic">DEMO_DEPT</code> غير موجود بعد. SQLite لا تحلّ المفتاح الخارجي وقت إنشاء الجدول، بل تتحقق لحظة كتابة صف. شغّل اللوحة التالية لتقابل الجدول المفقود نفسه، لكن متأخرًا.</span></p>
+  </div>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">insert-before-parent.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO DEMO_EMP (EMP_ID, LAST_NAME, EMAIL, SALARY, DEPT_NO)
+VALUES (1, 'Hassan', 'hassan@example.com', 8000, 10);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">no such table: main.DEMO_DEPT</pre></div></figure>
+
+  <p class="p"><span class="en">The row cannot be checked, so it is refused. Create the parent table and give it two departments, then the same insert works.</span>
+  <span class="ar" lang="ar" dir="rtl">لا يمكن التحقق من الصف فيُرفض. أنشئ جدول الأب وأعطه قسمين، فينجح الإدخال نفسه.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">parent-first.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE DEMO_DEPT (
+  DEPT_NO   INTEGER CONSTRAINT demo_dept_pk PRIMARY KEY,
+  DEPT_NAME TEXT    CONSTRAINT demo_dept_nn NOT NULL
+);
+
+INSERT INTO DEMO_DEPT (DEPT_NO, DEPT_NAME) VALUES (10, 'Accounting');
+INSERT INTO DEMO_DEPT (DEPT_NO, DEPT_NAME) VALUES (20, 'Research');
+
+INSERT INTO DEMO_EMP (EMP_ID, LAST_NAME, EMAIL, SALARY, DEPT_NO)
+VALUES (1, 'Hassan', 'hassan@example.com', 8000, 10);
+
+INSERT INTO DEMO_EMP (EMP_ID, LAST_NAME, EMAIL, SALARY, DEPT_NO)
+VALUES (2, 'Mona', 'mona@example.com', 9500, 20);
+
+SELECT * FROM DEMO_EMP;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMP_ID</th><th>LAST_NAME</th><th>EMAIL</th><th>SALARY</th><th>DEPT_NO</th></tr></thead><tbody><tr><td class="num">1</td><td>Hassan</td><td>hassan@example.com</td><td class="num">8000</td><td class="num">10</td></tr><tr><td class="num">2</td><td>Mona</td><td>mona@example.com</td><td class="num">9500</td><td class="num">20</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Two rows in. Now break each rule in turn. First, a NULL in a NOT NULL column.</span>
+  <span class="ar" lang="ar" dir="rtl">صفّان دخلًا. والآن اكسر كل قاعدة بدورها. أولًا: NULL في عمود NOT NULL.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">break-notnull.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO DEMO_EMP (EMP_ID, LAST_NAME, EMAIL, SALARY, DEPT_NO)
+VALUES (3, NULL, 'sami@example.com', 7000, 10);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">NOT NULL constraint failed: DEMO_EMP.LAST_NAME</pre></div></figure>
+
+  <p class="p"><span class="en">Second, the same email twice. The message names the constraint you named, which is why naming constraints is worth the typing: <code class="ic">demo_email_uk</code> tells the next person exactly which rule was broken.</span>
+  <span class="ar" lang="ar" dir="rtl">ثانيًا: البريد نفسه مرتين. والرسالة تسمّي القيد الذي سمّيته، وهذا سبب أن تسمية القيود تستحق الجهد: <code class="ic">demo_email_uk</code> تخبر الشخص التالي أي قاعدة كُسرت بالضبط.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">break-unique.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO DEMO_EMP (EMP_ID, LAST_NAME, EMAIL, SALARY, DEPT_NO)
+VALUES (4, 'Sami', 'mona@example.com', 7000, 10);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">UNIQUE constraint failed: DEMO_EMP.EMAIL</pre></div></figure>
+
+  <div class="box hint">
+    <p class="box-title"><span class="en">UNIQUE and NULL, the exam trap</span><span class="ar" lang="ar" dir="rtl">UNIQUE و NULL، فخ الامتحان</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">In Oracle, a UNIQUE column can hold many NULLs, because two NULLs are not equal to each other. UNIQUE forbids two equal non-null values, not two empty ones. That is why a column that must never be empty needs NOT NULL as well.</span>
+    <span class="ar" lang="ar" dir="rtl">في أوراكل يمكن لعمود UNIQUE أن يحمل قيم NULL كثيرة، لأن NULL لا يساوي NULL. فـ UNIQUE يمنع قيمتين غير فارغتين متساويتين، لا قيمتين فارغتين. ولهذا يحتاج العمود الذي يجب ألا يفرغ إلى NOT NULL أيضًا.</span></p>
+  </div>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> PRIMARY KEY and FOREIGN KEY<span class="ar" lang="ar" dir="rtl">المفتاح الأساسي والمفتاح الخارجي</span></h2>
+  <p class="p"><span class="en">A primary key is unique and not null at the same time: it enforces NOT NULL by itself, which is why the lecture's diagram shows the NOT NULL constraint coming along with it. A foreign key points at a primary key in another table and allows only values that exist there, or NULL.</span>
+  <span class="ar" lang="ar" dir="rtl">المفتاح الأساسي فريد وغير فارغ في الوقت نفسه: فهو يفرض NOT NULL بنفسه، ولهذا يوضح رسم المحاضرة أن قيد NOT NULL يأتي معه. والمفتاح الخارجي يشير إلى مفتاح أساسي في جدول آخر، ولا يسمح إلا بقيم موجودة هناك أو NULL.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">break-pk.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>-- EMP_ID 1 already exists
+INSERT INTO DEMO_EMP (EMP_ID, LAST_NAME, EMAIL, SALARY, DEPT_NO)
+VALUES (1, 'Duplicate', 'dup@example.com', 7000, 10);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">UNIQUE constraint failed: DEMO_EMP.EMP_ID</pre></div></figure>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">break-fk.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>-- department 99 does not exist
+INSERT INTO DEMO_EMP (EMP_ID, LAST_NAME, EMAIL, SALARY, DEPT_NO)
+VALUES (5, 'Nour', 'nour@example.com', 7000, 99);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">FOREIGN KEY constraint failed</pre></div></figure>
+
+  <p class="p"><span class="en">The foreign key error is the one the lecture shows as an arrow from <code class="ic">EMPLOYEES</code> to <code class="ic">DEPARTMENTS</code>: an insert with <code class="ic">9</code> is not allowed because <code class="ic">9</code> does not exist, while a value that does exist is allowed. The database checked a second table before it accepted the row, which is exactly the work you would otherwise write in application code and forget once.</span>
+  <span class="ar" lang="ar" dir="rtl">خطأ المفتاح الخارجي هو الذي يعرضه المحاضرة كسهم من <code class="ic">EMPLOYEES</code> إلى <code class="ic">DEPARTMENTS</code>: إدخال القيمة <code class="ic">9</code> غير مسموح لأن <code class="ic">9</code> غير موجود، بينما القيمة الموجودة مسموحة. وقد فحصت قاعدة البيانات جدولًا ثانيًا قبل أن تقبل الصف، وهذا بالضبط العمل الذي كنت ستكتبه في كود التطبيق وتنساه مرة.</span></p>
+
+  <p class="p"><span class="en">The other direction is also enforced: you cannot delete a row whose primary key is used as a foreign key somewhere else. Try to delete department 10 while Hassan still belongs to it.</span>
+  <span class="ar" lang="ar" dir="rtl">والاتجاه الآخر مفروض أيضًا: لا يمكنك حذف صف يُستخدم مفتاحه الأساسي كمفتاح خارجي في مكان آخر. جرّب حذف القسم ١٠ وحسن ما زال ينتمي إليه.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">break-delete-parent.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>DELETE FROM DEMO_DEPT WHERE DEPT_NO = 10;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">FOREIGN KEY constraint failed</pre></div></figure>
+</section>
+
+<section class="sec-block" id="s5">
+  <h2 class="sec-h"><span class="sec-num">5</span> CHECK, and what happens on delete<span class="ar" lang="ar" dir="rtl">CHECK، وماذا يحدث عند الحذف</span></h2>
+  <p class="p"><span class="en">CHECK defines a condition each row must satisfy. The lecture lists what may not appear inside it: references to the <code class="ic">CURRVAL</code>, <code class="ic">NEXTVAL</code>, <code class="ic">LEVEL</code> and <code class="ic">ROWNUM</code> pseudocolumns, calls to <code class="ic">SYSDATE</code>, <code class="ic">UID</code>, <code class="ic">USER</code> and <code class="ic">USERENV</code>, and queries that refer to other rows. A check can only judge the row in front of it.</span>
+  <span class="ar" lang="ar" dir="rtl">CHECK يعرّف شرطًا يجب أن يحققه كل صف. وتذكر المحاضرة ما لا يجوز أن يظهر داخله: الإشارة إلى الأعمدة الزائفة <code class="ic">CURRVAL</code> و<code class="ic">NEXTVAL</code> و<code class="ic">LEVEL</code> و<code class="ic">ROWNUM</code>، واستدعاء <code class="ic">SYSDATE</code> و<code class="ic">UID</code> و<code class="ic">USER</code> و<code class="ic">USERENV</code>، والاستعلامات التي تشير إلى صفوف أخرى. فالقيد لا يحكم إلا على الصف الذي أمامه.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">break-check.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>-- salary must be greater than 0
+INSERT INTO DEMO_EMP (EMP_ID, LAST_NAME, EMAIL, SALARY, DEPT_NO)
+VALUES (6, 'Omar', 'omar@example.com', 0, 10);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">CHECK constraint failed: demo_salary_ck</pre></div></figure>
+
+  <p class="p"><span class="en">Now the delete question. A foreign key can carry <strong>ON DELETE CASCADE</strong>, which deletes the dependent rows in the child table when a row in the parent is deleted, or <strong>ON DELETE SET NULL</strong>, which converts the dependent values to null. Without either, the delete is refused. Three tables, three behaviours, one delete each.</span>
+  <span class="ar" lang="ar" dir="rtl">والآن مسألة الحذف. يمكن للمفتاح الخارجي أن يحمل <strong>ON DELETE CASCADE</strong> فيحذف الصفوف التابعة في جدول الابن عند حذف صف في الأب، أو <strong>ON DELETE SET NULL</strong> فيحوّل القيم التابعة إلى فارغة. وبدون أحدهما يُرفض الحذف. ثلاثة جداول، ثلاثة سلوكيات، وحذف لكل واحد.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">cascade-setup.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE CASCADE_CHILD (
+  ID      INTEGER PRIMARY KEY,
+  DEPT_NO INTEGER REFERENCES DEMO_DEPT(DEPT_NO) ON DELETE CASCADE
+);
+CREATE TABLE SETNULL_CHILD (
+  ID      INTEGER PRIMARY KEY,
+  DEPT_NO INTEGER REFERENCES DEMO_DEPT(DEPT_NO) ON DELETE SET NULL
+);
+CREATE TABLE PLAIN_CHILD (
+  ID      INTEGER PRIMARY KEY,
+  DEPT_NO INTEGER REFERENCES DEMO_DEPT(DEPT_NO)
+);
+
+INSERT INTO DEMO_DEPT (DEPT_NO, DEPT_NAME) VALUES (30, 'Sales');
+INSERT INTO DEMO_DEPT (DEPT_NO, DEPT_NAME) VALUES (40, 'Marketing');
+
+INSERT INTO CASCADE_CHILD VALUES (1, 30);
+INSERT INTO SETNULL_CHILD VALUES (1, 30);
+INSERT INTO PLAIN_CHILD   VALUES (1, 40);
+
+-- department 30 has a cascade child and a set-null child
+DELETE FROM DEMO_DEPT WHERE DEPT_NO = 30;
+
+SELECT 'CASCADE_CHILD' AS WHICH_TABLE, COUNT(*) AS ROWS_LEFT FROM CASCADE_CHILD
+UNION ALL
+SELECT 'SETNULL_CHILD', COUNT(*) FROM SETNULL_CHILD;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>WHICH_TABLE</th><th>ROWS_LEFT</th></tr></thead><tbody><tr><td>CASCADE_CHILD</td><td class="num">0</td></tr><tr><td>SETNULL_CHILD</td><td class="num">1</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Read the two numbers together. The cascade child lost its row, so it has 0. The set-null child kept its row and lost its department, so it has 1 and its <code class="ic">DEPT_NO</code> is now NULL. In both cases the parent row is gone; the difference is what happened to the child.</span>
+  <span class="ar" lang="ar" dir="rtl">اقرأ الرقمين معًا. جدول CASCADE فقد صفه فعدده ٠. وجدول SET NULL احتفظ بصفه وفقد قسمه فعدده ١ و<code class="ic">DEPT_NO</code> صار NULL. وفي الحالتين ذهب صف الأب؛ والفرق فيما حدث للابن.</span></p>
+
+  <p class="p"><span class="en">The third table has neither option, and it holds a row for department 40. Deleting department 40 is refused, exactly like the delete in section 4, because a row still depends on it.</span>
+  <span class="ar" lang="ar" dir="rtl">الجدول الثالث لا يحمل أي الخيارين، وفيه صف للقسم ٤٠. وحذف القسم ٤٠ مرفوض، تمامًا كالحذف في القسم ٤، لأن صفًا ما زال يعتمد عليه.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">plain-child-blocks.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>DELETE FROM DEMO_DEPT WHERE DEPT_NO = 40;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">FOREIGN KEY constraint failed</pre></div></figure>
+
+  <p class="p"><span class="en">Three sentences, one behaviour each: refused, cascaded, or set to null. When you design a table, choosing between them is choosing what should happen to history when a parent disappears.</span>
+  <span class="ar" lang="ar" dir="rtl">ثلاث جمل، ولكل واحدة سلوك: رفض، أو حذف متسلسل، أو تحويل إلى NULL. وعندما تصمم جدولًا، فاختيارك بينها اختيار لما يجب أن يحدث للتاريخ عندما يختفي الأب.</span></p>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">6</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">A <code class="ic">DEPENDENT</code> table has a composite primary key on <code class="ic">(ESSN, DEPENDENT_NAME)</code>. Can that be written at column level? Why not?</span><span class="ar" lang="ar" dir="rtl">جدول <code class="ic">DEPENDENT</code> له مفتاح أساسي مركّب على <code class="ic">(ESSN, DEPENDENT_NAME)</code>. هل يمكن كتابته على مستوى العمود؟ ولماذا لا؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">No. A column-level clause is attached to one column and can only name that column, while this key spans two. It must be table level: <code class="ic">PRIMARY KEY (ESSN, DEPENDENT_NAME)</code>. The rule generalises: multi-column constraints are always table-level, single-column ones can be either.</span>
+        <span class="ar" lang="ar" dir="rtl">لا. فشرط مستوى العمود مرتبط بعمود واحد ولا يسمّي إلا هو، وهذا المفتاح يمتد على عمودين. فيجب أن يكون على مستوى الجدول: <code class="ic">PRIMARY KEY (ESSN, DEPENDENT_NAME)</code>. والقاعدة عامة: القيود متعددة الأعمدة دائمًا على مستوى الجدول، وأحادية العمود يمكن أن تكون في أي منهما.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">Add a <code class="ic">SALARY</code> check to an existing table so that no employee can be paid less than 1000, then prove it works.</span><span class="ar" lang="ar" dir="rtl">أضف قيد CHECK على <code class="ic">SALARY</code> في جدول موجود بحيث لا يتقاضى أي موظف أقل من ١٠٠٠، ثم أثبت أنه يعمل.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="cb"><div class="cb-bar"><span class="cb-name">ex-add-check-oracle.sql</span><span class="cb-chip shell">Oracle only</span></div><pre class="cb-code" tabindex="0"><code>ALTER TABLE PAY_TEST
+  ADD CONSTRAINT pay_min_ck CHECK (SALARY &gt;= 1000);</code></pre></figure>
+      <p class="p"><span class="en">That is the answer in Oracle. SQLite cannot add a table constraint to a table that already exists, so the same goal needs a rebuild: create the table with the rule, copy the rows that obey it, drop the old one, rename. This is the same work Oracle does internally, and it is why adding a constraint to a big table takes time.</span>
+      <span class="ar" lang="ar" dir="rtl">هذه هي الإجابة في أوراكل. أما SQLite فلا تستطيع إضافة قيد جدول إلى جدول موجود، فتحقيق الهدف نفسه يحتاج إعادة بناء: أنشئ الجدول بالقاعدة، وانسخ الصفوف التي تحققها، واحذف القديم، وأعد التسمية. وهذا هو العمل نفسه الذي تفعله أوراكل داخليًا، ولهذا تستغرق إضافة قيد إلى جدول كبير وقتًا.</span></p>
+      <figure class="cb"><div class="cb-bar"><span class="cb-name">ex-add-check.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE PAY_TEST (
+  EMP_ID INTEGER PRIMARY KEY,
+  SALARY INTEGER
+);
+INSERT INTO PAY_TEST VALUES (1, 5000);
+
+CREATE TABLE PAY_TEST_NEW (
+  EMP_ID INTEGER PRIMARY KEY,
+  SALARY INTEGER CONSTRAINT pay_min_ck CHECK (SALARY &gt;= 1000)
+);
+INSERT INTO PAY_TEST_NEW SELECT EMP_ID, SALARY FROM PAY_TEST WHERE SALARY &gt;= 1000;
+DROP TABLE PAY_TEST;
+ALTER TABLE PAY_TEST_NEW RENAME TO PAY_TEST;
+
+-- now the rule is enforced on this table
+INSERT INTO PAY_TEST VALUES (2, 500);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">CHECK constraint failed: pay_min_ck</pre></div></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">The last INSERT fails with a CHECK constraint message, which is the proof. Note the order: the 5000 row existed before the constraint, and adding a constraint to a table that already holds violating rows is the case Oracle refuses until you clean the data. Here the existing row satisfied the rule, so the ALTER succeeded.</span>
+        <span class="ar" lang="ar" dir="rtl">أمر INSERT الأخير يفشل برسالة قيد CHECK، وهذا هو الإثبات. لاحظ الترتيب: صف ٥٠٠٠ كان موجودًا قبل القيد، وإضافة قيد إلى جدول فيه صفوف مخالفة حالة ترفضها أوراكل حتى تنظّف البيانات. وهنا كان الصف الموجود محققًا للقاعدة فنجح ALTER.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">Which of these statements will Oracle refuse, and why: (a) inserting a NULL email into a column that is UNIQUE but not NOT NULL, (b) deleting a department that a foreign key still points at, (c) inserting <code class="ic">'abc'</code> into an INTEGER column?</span><span class="ar" lang="ar" dir="rtl">أي هذه الأوامر ترفضها أوراكل، ولماذا: (أ) إدخال بريد NULL في عمود UNIQUE وغير NOT NULL، (ب) حذف قسم ما زال مفتاح خارجي يشير إليه، (ج) إدخال <code class="ic">'abc'</code> في عمود INTEGER؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">(b) and (c) are refused. (b) is the foreign key protecting the parent row. (c) is a type error: <code class="ic">'abc'</code> is not a number, and Oracle does not convert it silently. (a) is allowed: UNIQUE permits NULLs, and only the primary key forbids them. If you answered (a) as refused, you have confused UNIQUE with PRIMARY KEY, which is the most common mistake in this chapter.</span>
+        <span class="ar" lang="ar" dir="rtl">(ب) و(ج) مرفوضان. (ب) هو المفتاح الخارجي يحمي صف الأب. و(ج) خطأ نوع: <code class="ic">'abc'</code> ليس رقمًا، وأوراكل لا تحوّله بصمت. أما (أ) فمسموح: UNIQUE يسمح بـ NULL، والمفتاح الأساسي وحده يمنعها. وإذا أجبت أن (أ) مرفوض فقد خلطت بين UNIQUE و PRIMARY KEY، وهذا أشهر خطأ في هذا الفصل.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="s02-create-table.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">02</span><span class="en">Creating Tables</span><span class="pg-ar" lang="ar" dir="rtl">إنشاء الجداول</span></span></a>
+  <a class="pg next" href="s04-alter-drop.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">04</span><span class="en">ALTER, DROP, Read-Only</span><span class="pg-ar" lang="ar" dir="rtl">التعديل والحذف</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

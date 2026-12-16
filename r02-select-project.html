@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="SELECT, PROJECT and RENAME, with the SQL that does the same thing.">
+<title>σ, π and ρ · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="r02-select-project.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item is-current" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t2">Track 2 · Lesson 02</span><span class="en">Chapter 6, pages 9 to 20</span><span class="ar" lang="ar" dir="rtl">الفصل ٦، الصفحات ٩ إلى ٢٠</span></p>
+  <h1 class="lab-title"><span class="en">σ, π and ρ: the unary operations</span><span class="ar h1-ar" lang="ar" dir="rtl">σ و π و ρ: العمليات الأحادية</span></h1>
+  <p class="lead"><span class="en">Three operations take one relation and return one relation. SELECT keeps rows, PROJECT keeps columns, RENAME changes names. Between them they answer most questions you will be asked, and they are the two halves of every SQL query you have written so far.</span>
+  <span class="ar" lang="ar" dir="rtl">ثلاث عمليات تأخذ علاقة واحدة وتعيد علاقة واحدة. الاختيار يحتفظ بالصفوف، والإسقاط يحتفظ بالأعمدة، وإعادة التسمية تغيّر الأسماء. وبينها تجيب عن معظم ما يُسأل لك، وهما نصفا كل استعلام SQL كتبته حتى الآن.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">SELECT, σ</span><span class="ar" lang="ar" dir="rtl">الاختيار σ</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">PROJECT, π</span><span class="ar" lang="ar" dir="rtl">الإسقاط π</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">RENAME, ρ</span><span class="ar" lang="ar" dir="rtl">إعادة التسمية ρ</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">One expression or a sequence</span><span class="ar" lang="ar" dir="rtl">تعبير واحد أم سلسلة</span></a></li>
+    <li><a href="#ex"><span class="toc-n">5</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> SELECT, written <span class="ra"><span class="op">σ</span></span><span class="ar" lang="ar" dir="rtl">الاختيار، ويُكتب σ</span></h2>
+  <p class="p"><span class="en">The SELECT operation is denoted by <span class="ra"><span class="op">σ</span></span> (sigma). It selects a subset of the tuples from a relation based on a selection condition. The condition acts as a filter: it keeps only those tuples that satisfy it, and the rest are discarded. In general the operation is written <span class="ra"><span class="op">σ</span><sub>&lt;selection condition&gt;</sub>(R)</span>, where the condition is a Boolean expression on the attributes of R.</span>
+  <span class="ar" lang="ar" dir="rtl">عملية الاختيار يُرمز لها بـ <span class="ra"><span class="op">σ</span></span> (سيجما). وهي تختار مجموعة جزئية من صفوف العلاقة بناءً على شرط اختيار. والشرط يعمل كمرشّح: يحتفظ فقط بالصفوف التي تحققه، والباقي يُهمل. وبصفة عامة تُكتب العملية <span class="ra"><span class="op">σ</span><sub>&lt;selection condition&gt;</sub>(R)</span>، حيث الشرط تعبير منطقي على سمات R.</span></p>
+
+  <p class="p"><span class="en">The lecture's first example: the employees whose department number is 4.</span>
+  <span class="ar" lang="ar" dir="rtl">المثال الأول في المحاضرة: الموظفون الذين رقم قسمهم ٤.</span></p>
+  <p class="ra-big"><span class="op">σ</span><sub>DNO=4</sub>(<span class="rel">EMPLOYEE</span>)</p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">σ</span><span class="rel-title"><span class="en">σ DNO=4 (EMPLOYEE): three of the eight employees</span><span class="ar" lang="ar" dir="rtl">σ DNO=4 (EMPLOYEE): ثلاثة من ثمانية موظفين</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>MINIT</th><th>LNAME</th><th>SSN</th><th>BDATE</th><th>ADDRESS</th><th>SEX</th><th>SALARY</th><th>SUPERSSN</th><th>DNO</th></tr></thead><tbody><tr><td>Alicia</td><td>J</td><td>Zelaya</td><td>999887777</td><td>1968-01-19</td><td>3321 Castle, Spring, TX</td><td>F</td><td class="num">25000</td><td>987654321</td><td class="num">4</td></tr><tr><td>Jennifer</td><td>S</td><td>Wallace</td><td>987654321</td><td>1941-06-20</td><td>291 Berry, Bellaire, TX</td><td>F</td><td class="num">43000</td><td>888665555</td><td class="num">4</td></tr><tr><td>Ahmad</td><td>V</td><td>Jabbar</td><td>987987987</td><td>1969-03-29</td><td>980 Dallas, Houston, TX</td><td>M</td><td class="num">25000</td><td>987654321</td><td class="num">4</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">3 rows</span><span class="en">Same columns as EMPLOYEE, three rows instead of eight.</span><span class="ar" lang="ar" dir="rtl">الأعمدة نفسها كـ EMPLOYEE، وثلاثة صفوف بدل ثمانية.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT FNAME, MINIT, LNAME, SSN, BDATE, ADDRESS, SEX, SALARY, SUPERSSN, DNO
+FROM   EMPLOYEE
+WHERE  DNO = 4;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Now the easier one, built for this page: keep the employees who earn more than 30000. Same operation, a condition on a different attribute.</span>
+  <span class="ar" lang="ar" dir="rtl">والآن المثال الأسهل، المبني لهذه الصفحة: احتفظ بالموظفين الذين يكسبون أكثر من ٣٠٠٠٠. العملية نفسها، وشرط على سمة أخرى.</span></p>
+
+  <figure class="rel" data-tag="σ" data-en="σ SALARY>30000 (EMPLOYEE): four employees" data-ar="σ SALARY&gt;30000 (EMPLOYEE): أربعة موظفين" data-foot-en="The comparison is strict, so a salary of exactly 30000 stays out." data-foot-ar="المقارنة صارمة، فراتب ٣٠٠٠٠ بالضبط يبقى خارج الناتج.">
+    <pre class="qsrc">SELECT FNAME, MINIT, LNAME, SSN, BDATE, ADDRESS, SEX, SALARY, SUPERSSN, DNO
+FROM   EMPLOYEE
+WHERE  SALARY > 30000;</pre>
+  </figure>
+
+  <p class="p"><span class="en">Why the result looks like that: the schema did not change, because a filter cannot invent or remove columns. The rows changed, and only in number. That is the shape of every <span class="ra"><span class="op">σ</span></span>: same attributes, fewer tuples.</span>
+  <span class="ar" lang="ar" dir="rtl">لماذا يظهر الناتج هكذا: المخطط لم يتغير، لأن المرشّح لا يستطيع اختراع أعمدة ولا إزالتها. والصفوف تغيرت، وفي عددها فقط. وهذا شكل كل <span class="ra"><span class="op">σ</span></span>: السمات نفسها وصفوف أقل.</span></p>
+
+  <div class="box note">
+    <p class="box-title"><span class="en">The properties the lecture lists</span><span class="ar" lang="ar" dir="rtl">الخصائص التي تذكرها المحاضرة</span></p>
+    <ul class="box-list">
+      <li><div class="bi-item"><span class="en">The result has the same schema as R.</span><span class="ar" lang="ar" dir="rtl">للناتج المخطط نفسه الذي لـ R.</span></div></li>
+      <li><div class="bi-item"><span class="en">It is commutative: <span class="ra"><span class="op">σ</span><sub>c1</sub>(<span class="op">σ</span><sub>c2</sub>(R)) = <span class="op">σ</span><sub>c2</sub>(<span class="op">σ</span><sub>c1</sub>(R))</span>, so a cascade of selections can be applied in any order.</span><span class="ar" lang="ar" dir="rtl">وهي تبديلية: <span class="ra"><span class="op">σ</span><sub>c1</sub>(<span class="op">σ</span><sub>c2</sub>(R)) = <span class="op">σ</span><sub>c2</sub>(<span class="op">σ</span><sub>c1</sub>(R))</span>، فتسلسل الاختيارات يمكن تطبيقه بأي ترتيب.</span></div></li>
+      <li><div class="bi-item"><span class="en">A cascade can be replaced by one selection with the conditions joined by AND.</span><span class="ar" lang="ar" dir="rtl">ويمكن استبدال التسلسل باختيار واحد تُوصل شروطه بـ AND.</span></div></li>
+      <li><div class="bi-item"><span class="en">The number of tuples is less than or equal to the input's.</span><span class="ar" lang="ar" dir="rtl">وعدد الصفوف أقل من أو يساوي عددها في المدخل.</span></div></li>
+    </ul>
+  </div>
+
+  <p class="p"><span class="en">The cascade is worth one run, because it shows the two properties at once: the two conditions, applied one after the other, give the same rows as one condition with AND.</span>
+  <span class="ar" lang="ar" dir="rtl">التسلسل يستحق تشغيلًا واحدًا، لأنه يُظهر الخاصيتين معًا: الشرطان، مطبّقين واحدًا بعد الآخر، يعطيان الصفوف نفسها التي يعطيها شرط واحد بـ AND.</span></p>
+
+  <figure class="rel" data-tag="σ σ" data-en="σ DNO=4 (σ SALARY>25000 (EMPLOYEE)) and σ DNO=4 AND SALARY>25000 (EMPLOYEE): the same rows" data-ar="تسلسل اختيارين واختيار واحد بـ AND: الصفوف نفسها" data-foot-en="Both statements run in one panel, and both results are printed one after the other." data-foot-ar="الاستعلامان يُنفذان في لوحة واحدة، ويُطبع الناتجان واحدًا بعد الآخر.">
+    <pre class="qsrc">SELECT LNAME, DNO, SALARY FROM EMPLOYEE WHERE DNO = 4 AND SALARY > 25000;
+SELECT LNAME, DNO, SALARY FROM EMPLOYEE WHERE SALARY > 25000 AND DNO = 4;</pre>
+  </figure>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> PROJECT, written <span class="ra"><span class="op">π</span></span><span class="ar" lang="ar" dir="rtl">الإسقاط، ويُكتب π</span></h2>
+  <p class="p"><span class="en">PROJECT is denoted by <span class="ra"><span class="op">π</span></span> (pi). It keeps certain columns of a relation and discards the others, so it creates a vertical partitioning: the listed attributes stay in each tuple, the rest are dropped. The general form is <span class="ra"><span class="op">π</span><sub>&lt;attribute list&gt;</sub>(R)</span>.</span>
+  <span class="ar" lang="ar" dir="rtl">الإسقاط يُرمز له بـ <span class="ra"><span class="op">π</span></span> (پاي). وهو يحتفظ بأعمدة معينة من العلاقة ويهمل الباقي، فيُنشئ تقسيمًا رأسيًا: السمات المذكورة تبقى في كل صف، والباقي يُحذف. والصيغة العامة <span class="ra"><span class="op">π</span><sub>&lt;attribute list&gt;</sub>(R)</span>.</span></p>
+  <p class="p"><span class="en">The lecture's example lists each employee's first and last name and salary.</span>
+  <span class="ar" lang="ar" dir="rtl">مثال المحاضرة يسرد الاسم الأول واسم العائلة والراتب لكل موظف.</span></p>
+  <p class="ra-big"><span class="op">π</span><sub>LNAME, FNAME, SALARY</sub>(<span class="rel">EMPLOYEE</span>)</p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">π</span><span class="rel-title"><span class="en">π LNAME, FNAME, SALARY (EMPLOYEE): eight rows, three columns</span><span class="ar" lang="ar" dir="rtl">π LNAME, FNAME, SALARY (EMPLOYEE): ثمانية صفوف وثلاثة أعمدة</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>LNAME</th><th>FNAME</th><th>SALARY</th></tr></thead><tbody><tr><td>Smith</td><td>John</td><td class="num">30000</td></tr><tr><td>Wong</td><td>Franklin</td><td class="num">40000</td></tr><tr><td>Zelaya</td><td>Alicia</td><td class="num">25000</td></tr><tr><td>Wallace</td><td>Jennifer</td><td class="num">43000</td></tr><tr><td>Narayan</td><td>Ramesh</td><td class="num">38000</td></tr><tr><td>English</td><td>Joyce</td><td class="num">25000</td></tr><tr><td>Jabbar</td><td>Ahmad</td><td class="num">25000</td></tr><tr><td>Borg</td><td>James</td><td class="num">55000</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">8 rows</span><span class="en">Every row survives here because LNAME, FNAME and SALARY are different in all eight tuples.</span><span class="ar" lang="ar" dir="rtl">كل الصفوف تبقى هنا لأن الاسم والراتب مختلفان في الصفوف الثمانية.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT LNAME, FNAME, SALARY FROM EMPLOYEE;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Now the part that catches everyone. The project operation removes duplicate tuples, because the result of an operation must be a set of tuples, and mathematical sets do not allow duplicate elements. Ask for only the department number and eight rows collapse into three.</span>
+  <span class="ar" lang="ar" dir="rtl">والآن الجزء الذي يفاجئ الجميع. عملية الإسقاط تحذف الصفوف المكررة، لأن ناتج العملية يجب أن يكون مجموعة من الصفوف، والمجموعات الرياضية لا تسمح بعناصر مكررة. اطلب رقم القسم وحده فتنهار ثمانية صفوف إلى ثلاثة.</span></p>
+  <p class="ra-big"><span class="op">π</span><sub>DNO</sub>(<span class="rel">EMPLOYEE</span>)</p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">π</span><span class="rel-title"><span class="en">π DNO (EMPLOYEE): three rows, not eight</span><span class="ar" lang="ar" dir="rtl">π DNO (EMPLOYEE): ثلاثة صفوف لا ثمانية</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>DNO</th></tr></thead><tbody><tr><td class="num">1</td></tr><tr><td class="num">4</td></tr><tr><td class="num">5</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">3 rows</span><span class="en">DISTINCT is what makes the SQL match the algebra. Without it the query returns eight rows.</span><span class="ar" lang="ar" dir="rtl">DISTINCT هي ما يجعل SQL مطابقًا للجبر. وبدونها يعيد الاستعلام ثمانية صفوف.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT DNO FROM EMPLOYEE ORDER BY DNO;</code></pre></details></figure>
+
+  <p class="p"><span class="en">And here is the same query without DISTINCT, which is what SQL does by default. Eight rows, duplicates and all. This is the one place where SQL and relational algebra genuinely differ: SQL tables are bags, relational algebra relations are sets.</span>
+  <span class="ar" lang="ar" dir="rtl">وهذا هو الاستعلام نفسه بدون DISTINCT، وهو ما تفعله SQL افتراضيًا. ثمانية صفوف بالمكرر. وهنا يختلف SQL والجبر العلائقي اختلافًا حقيقيًا: جداول SQL أكياس (bags) وعلاقات الجبر مجموعات (sets).</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">SQL</span><span class="rel-title"><span class="en">SELECT DNO FROM EMPLOYEE, with no DISTINCT: eight rows</span><span class="ar" lang="ar" dir="rtl">SELECT DNO FROM EMPLOYEE بدون DISTINCT: ثمانية صفوف</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>DNO</th></tr></thead><tbody><tr><td class="num">1</td></tr><tr><td class="num">4</td></tr><tr><td class="num">4</td></tr><tr><td class="num">4</td></tr><tr><td class="num">5</td></tr><tr><td class="num">5</td></tr><tr><td class="num">5</td></tr><tr><td class="num">5</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">8 rows</span><span class="en">This is the behaviour you must correct for when translating a π into SQL.</span><span class="ar" lang="ar" dir="rtl">هذا هو السلوك الذي يجب أن تصححه عند ترجمة π إلى SQL.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DNO FROM EMPLOYEE ORDER BY DNO;</code></pre></details></figure>
+
+  <div class="box hint">
+    <p class="box-title"><span class="en">Two properties to remember</span><span class="ar" lang="ar" dir="rtl">خاصيتان تستحقان التذكر</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">The number of tuples in <span class="ra"><span class="op">π</span><sub>list</sub>(R)</span> is always less than or equal to the number in R, and it is exactly equal when the list includes a key of R. And PROJECT is not commutative: <span class="ra"><span class="op">π</span><sub>list1</sub>(<span class="op">π</span><sub>list2</sub>(R)) = <span class="op">π</span><sub>list1</sub>(R)</span> only as long as list2 contains the attributes of list1. Drop a column and you cannot get it back.</span>
+    <span class="ar" lang="ar" dir="rtl">عدد الصفوف في <span class="ra"><span class="op">π</span><sub>list</sub>(R)</span> دائمًا أقل من أو يساوي عددها في R، ويساويه تمامًا عندما تتضمن القائمة مفتاحًا لـ R. والإسقاط ليس تبديليًا: <span class="ra"><span class="op">π</span><sub>list1</sub>(<span class="op">π</span><sub>list2</sub>(R)) = <span class="op">π</span><sub>list1</sub>(R)</span> فقط ما دامت list2 تحتوي سمات list1. واحذف عمودًا فلا تستطيع إرجاعه.</span></p>
+  </div>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> RENAME, written <span class="ra"><span class="op">ρ</span></span><span class="ar" lang="ar" dir="rtl">إعادة التسمية، وتُكتب ρ</span></h2>
+  <p class="p"><span class="en">RENAME is denoted by <span class="ra"><span class="op">ρ</span></span> (rho). Sometimes you want to rename the attributes of a relation, or the relation name, or both. It is useful when a query needs several operations, and it becomes necessary in the join lesson, where a relation has to be joined to itself and the two copies need different names.</span>
+  <span class="ar" lang="ar" dir="rtl">إعادة التسمية يُرمز لها بـ <span class="ra"><span class="op">ρ</span></span> (رو). أحيانًا تريد إعادة تسمية سمات علاقة، أو اسم العلاقة، أو كليهما. وهي مفيدة عندما يحتاج الاستعلام عدة عمليات، وتصبح ضرورية في درس الربط حيث تُربط العلاقة بنفسها فتحتاج النسختان اسمين مختلفين.</span></p>
+  <p class="p"><span class="en">Three forms, and the difference is only in what follows the symbol:</span>
+  <span class="ar" lang="ar" dir="rtl">ثلاث صيغ، والفرق بينها في ما يلي الرمز فقط:</span></p>
+  <ul class="bullets">
+    <li><div class="bi-item"><span class="ra"><span class="op">ρ</span><sub>S (B1, B2, ..., Bn)</sub>(R)</span><span class="en"> changes both the relation name to S and the attribute names to B1 … Bn.</span><span class="ar" lang="ar" dir="rtl"> تغيّر اسم العلاقة إلى S وأسماء السمات إلى B1 … Bn.</span></div></li>
+    <li><div class="bi-item"><span class="ra"><span class="op">ρ</span><sub>S</sub>(R)</span><span class="en"> changes the relation name only, to S.</span><span class="ar" lang="ar" dir="rtl"> تغيّر اسم العلاقة وحده إلى S.</span></div></li>
+    <li><div class="bi-item"><span class="ra"><span class="op">ρ</span><sub>(B1, B2, ..., Bn)</sub>(R)</span><span class="en"> changes the attribute names only.</span><span class="ar" lang="ar" dir="rtl"> تغيّر أسماء السمات وحدها.</span></div></li>
+  </ul>
+  <p class="p"><span class="en">The lecture's shorthand for intermediate results uses the assignment operator <span class="ra">←</span>: writing <span class="ra">RESULT <span class="op">←</span> <span class="op">π</span><sub>FNAME, LNAME, SALARY</sub>(DEP5_EMPS)</span> gives RESULT the same attribute names as DEP5_EMPS, unless you rename them. In SQL the same idea is a column alias or a table alias, and it changes nothing in the data.</span>
+  <span class="ar" lang="ar" dir="rtl">اختصار المحاضرة للنتائج الوسيطة يستخدم معامل الإسناد <span class="ra">←</span>: كتابة <span class="ra">RESULT <span class="op">←</span> <span class="op">π</span><sub>FNAME, LNAME, SALARY</sub>(DEP5_EMPS)</span> تعطي RESULT أسماء السمات نفسها التي لـ DEP5_EMPS، إلا إذا أعدت تسميتها. وفي SQL الفكرة نفسها هي اسم بديل لعمود أو لجدول، وهي لا تغيّر شيئًا في البيانات.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">ρ</span><span class="rel-title"><span class="en">ρ EMP (ID, SURNAME, PAY) (EMPLOYEE), then the renamed columns read out</span><span class="ar" lang="ar" dir="rtl">ρ EMP (ID, SURNAME, PAY) (EMPLOYEE) ثم قراءة الأعمدة بعد التسمية</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>SURNAME</th><th>PAY</th></tr></thead><tbody><tr><td>Wallace</td><td class="num">43000</td></tr><tr><td>Zelaya</td><td class="num">25000</td></tr><tr><td>Jabbar</td><td class="num">25000</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">3 rows</span><span class="en">Three rows, and the column headers are the new names. The data is untouched.</span><span class="ar" lang="ar" dir="rtl">ثلاثة صفوف، وعناوين الأعمدة هي الأسماء الجديدة. والبيانات لم تُمس.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT LNAME AS SURNAME, SALARY AS PAY
+FROM   EMPLOYEE
+WHERE  DNO = 4
+ORDER  BY PAY DESC;</code></pre></details></figure>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> One expression or a sequence<span class="ar" lang="ar" dir="rtl">تعبير واحد أم سلسلة</span></h2>
+  <p class="p"><span class="en">Several operations can be applied one after the other. You can write them as a single nested expression, or apply them one at a time and give names to the intermediate relations. The lecture's example: retrieve the first name, last name and salary of all employees who work in department 5.</span>
+  <span class="ar" lang="ar" dir="rtl">يمكن تطبيق عدة عمليات واحدة بعد الأخرى. إما أن تكتبها تعبيرًا واحدًا متداخلًا، أو تطبقها واحدة في كل مرة وتعطي أسماء للعلاقات الوسيطة. مثال المحاضرة: استرجع الاسم الأول واسم العائلة والراتب لكل موظف يعمل في القسم ٥.</span></p>
+  <p class="p"><span class="en">As one expression, inside out:</span>
+  <span class="ar" lang="ar" dir="rtl">كتعبير واحد، من الداخل إلى الخارج:</span></p>
+  <p class="ra-big"><span class="op">π</span><sub>FNAME, LNAME, SALARY</sub>(<span class="op">σ</span><sub>DNO=5</sub>(<span class="rel">EMPLOYEE</span>))</p>
+  <p class="p"><span class="en">Or as a sequence, naming each intermediate relation:</span>
+  <span class="ar" lang="ar" dir="rtl">أو كسلسلة، مع تسمية كل علاقة وسيطة:</span></p>
+  <p class="ra-big">DEP5_EMPS <span class="op">←</span> <span class="op">σ</span><sub>DNO=5</sub>(<span class="rel">EMPLOYEE</span>)<br>RESULT <span class="op">←</span> <span class="op">π</span><sub>FNAME, LNAME, SALARY</sub>(DEP5_EMPS)</p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">step 1</span><span class="rel-title"><span class="en">DEP5_EMPS: the selection, four rows with all ten attributes</span><span class="ar" lang="ar" dir="rtl">DEP5_EMPS: الاختيار، أربعة صفوف بعشر سمات</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>MINIT</th><th>LNAME</th><th>SSN</th><th>BDATE</th><th>ADDRESS</th><th>SEX</th><th>SALARY</th><th>SUPERSSN</th><th>DNO</th></tr></thead><tbody><tr><td>John</td><td>B</td><td>Smith</td><td>123456789</td><td>1965-01-09</td><td>731 Fondren, Houston, TX</td><td>M</td><td class="num">30000</td><td>333445555</td><td class="num">5</td></tr><tr><td>Franklin</td><td>T</td><td>Wong</td><td>333445555</td><td>1955-12-08</td><td>638 Voss, Houston, TX</td><td>M</td><td class="num">40000</td><td>888665555</td><td class="num">5</td></tr><tr><td>Ramesh</td><td>K</td><td>Narayan</td><td>666884444</td><td>1962-09-15</td><td>975 Fire Oak, Humble, TX</td><td>M</td><td class="num">38000</td><td>333445555</td><td class="num">5</td></tr><tr><td>Joyce</td><td>A</td><td>English</td><td>453453453</td><td>1972-07-31</td><td>5631 Rice, Houston, TX</td><td>F</td><td class="num">25000</td><td>333445555</td><td class="num">5</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">4 rows</span><span class="en">Step one keeps the schema and cuts the rows.</span><span class="ar" lang="ar" dir="rtl">الخطوة الأولى تحفظ المخطط وتقلّص الصفوف.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT FNAME, MINIT, LNAME, SSN, BDATE, ADDRESS, SEX, SALARY, SUPERSSN, DNO
+FROM   EMPLOYEE
+WHERE  DNO = 5;</code></pre></details></figure>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">step 2</span><span class="rel-title"><span class="en">RESULT: the projection of DEP5_EMPS, four rows and three columns</span><span class="ar" lang="ar" dir="rtl">RESULT: إسقاط DEP5_EMPS، أربعة صفوف وثلاثة أعمدة</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>LNAME</th><th>SALARY</th></tr></thead><tbody><tr><td>John</td><td>Smith</td><td class="num">30000</td></tr><tr><td>Franklin</td><td>Wong</td><td class="num">40000</td></tr><tr><td>Ramesh</td><td>Narayan</td><td class="num">38000</td></tr><tr><td>Joyce</td><td>English</td><td class="num">25000</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">4 rows</span><span class="en">Step two cuts the columns. The row count stays at four because the three columns still separate all four employees.</span><span class="ar" lang="ar" dir="rtl">الخطوة الثانية تقلّص الأعمدة. ويبقى عدد الصفوف أربعة لأن الأعمدة الثلاثة ما زالت تفصل الموظفين الأربعة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT FNAME, LNAME, SALARY
+FROM   EMPLOYEE
+WHERE  DNO = 5;</code></pre></details></figure>
+
+  <p class="p"><span class="en">The nested expression and the two-step sequence produce the same relation. That equivalence is what the "closed" property means in practice, and it is why you can always break a hard query into steps and name them.</span>
+  <span class="ar" lang="ar" dir="rtl">التعبير المتداخل والسلسلة ذات الخطوتين ينتجان العلاقة نفسها. وهذا التكافؤ هو معنى «الإغلاق» عمليًا، وهو سبب قدرتك دائمًا على تقسيم الاستعلام الصعب إلى خطوات وتسميتها.</span></p>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">5</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">Write the algebra and the SQL for: the names and salaries of female employees who earn more than 30000.</span><span class="ar" lang="ar" dir="rtl">اكتب الجبر و SQL لـ: أسماء ورواتب الموظفات اللواتي يكسبن أكثر من ٣٠٠٠٠.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <p class="ra-big"><span class="op">π</span><sub>FNAME, LNAME, SALARY</sub>(<span class="op">σ</span><sub>SEX='F' AND SALARY&gt;30000</sub>(<span class="rel">EMPLOYEE</span>))</p>
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">answer</span><span class="rel-title"><span class="en">The result: one employee</span><span class="ar" lang="ar" dir="rtl">الناتج: موظفة واحدة</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>LNAME</th><th>SALARY</th></tr></thead><tbody><tr><td>Jennifer</td><td>Wallace</td><td class="num">43000</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">1 row</span><span class="en">Filter first, then project. Doing it the other way round would be wrong, because SALARY would be gone when the filter needed it.</span><span class="ar" lang="ar" dir="rtl">رشّح أولًا ثم أسقط. والعكس خطأ، لأن SALARY ستكون قد اختفت حين يحتاجها الشرط.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT FNAME, LNAME, SALARY
+FROM   EMPLOYEE
+WHERE  SEX = 'F' AND SALARY > 30000;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Why one row</span><span class="ar" lang="ar" dir="rtl">لماذا صف واحد</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Four employees are female and four earn above 30000, but only Wallace is both. The AND inside one <span class="ra"><span class="op">σ</span></span> means the same row must satisfy both conditions, which is why the answer is not 4 + 4.</span>
+        <span class="ar" lang="ar" dir="rtl">أربع موظفات وأربعة يتجاوزون ٣٠٠٠٠، لكن والاس فقط هي الاثنتان معًا. و AND داخل <span class="ra"><span class="op">σ</span></span> واحدة تعني أن الصف نفسه يجب أن يحقق الشرطين، ولهذا ليست الإجابة ٤ + ٤.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">How many rows does <span class="ra"><span class="op">π</span><sub>SEX</sub>(<span class="rel">EMPLOYEE</span>)</span> return, and why is the number so small?</span><span class="ar" lang="ar" dir="rtl">كم صفًا تعيد <span class="ra"><span class="op">π</span><sub>SEX</sub>(<span class="rel">EMPLOYEE</span>)</span>، ولماذا العدد صغير إلى هذا الحد؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">π</span><span class="rel-title"><span class="en">π SEX (EMPLOYEE): two rows</span><span class="ar" lang="ar" dir="rtl">π SEX (EMPLOYEE): صفان</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>SEX</th></tr></thead><tbody><tr><td>F</td></tr><tr><td>M</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">Two rows from eight, because only two distinct values exist in that column.</span><span class="ar" lang="ar" dir="rtl">صفان من ثمانية، لأن القيم المختلفة في ذلك العمود اثنتان فقط.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT SEX FROM EMPLOYEE ORDER BY SEX;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Two: 'F' and 'M'. Projection removes duplicate tuples, so eight employees with two values produce two tuples. If you answered eight, you were thinking in SQL without DISTINCT.</span>
+        <span class="ar" lang="ar" dir="rtl">صفان: 'F' و'M'. الإسقاط يحذف الصفوف المكررة، فثمانية موظفين بقيمتين ينتجون صفين. وإن أجبت ثمانية فأنت تفكر بـ SQL بلا DISTINCT.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">Rewrite this as a sequence with named intermediate relations: the last names of employees who work on project 1.</span><span class="ar" lang="ar" dir="rtl">أعد كتابة هذا كسلسلة بعلاقات وسيطة مسمّاة: أسماء عائلات الموظفين الذين يعملون على المشروع ١.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <p class="ra-big">P1_EMPS <span class="op">←</span> <span class="op">σ</span><sub>PNO=1</sub>(<span class="rel">WORKS_ON</span>)<br>P1_SSNS <span class="op">←</span> <span class="op">π</span><sub>ESSN</sub>(P1_EMPS)<br>RESULT <span class="op">←</span> <span class="op">π</span><sub>LNAME</sub>(P1_SSNS <span class="op">⋈</span><sub>SSN=ESSN</sub> <span class="rel">EMPLOYEE</span>)</p>
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">answer</span><span class="rel-title"><span class="en">The result: two employees on project 1</span><span class="ar" lang="ar" dir="rtl">الناتج: موظفان على المشروع ١</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>LNAME</th></tr></thead><tbody><tr><td>English</td></tr><tr><td>Smith</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">The join is needed because WORKS_ON holds a number, and the name lives in EMPLOYEE.</span><span class="ar" lang="ar" dir="rtl">الربط ضروري لأن WORKS_ON تحمل رقمًا والاسم في EMPLOYEE.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT E.LNAME
+FROM   EMPLOYEE E
+JOIN   WORKS_ON W ON E.SSN = W.ESSN
+WHERE  W.PNO = 1
+ORDER  BY E.LNAME;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Smith and English, in that order. The sequence works because each step is a relation: <span class="ra"><span class="op">σ</span></span> gives the WORKS_ON rows for project 1, <span class="ra"><span class="op">π</span></span> keeps only the social security numbers, and the join pulls the names across. The next two lessons are exactly the last step.</span>
+        <span class="ar" lang="ar" dir="rtl">سميث وإنجليش، بهذا الترتيب. والسلسلة تعمل لأن كل خطوة علاقة: <span class="ra"><span class="op">σ</span></span> تعطي صفوف WORKS_ON للمشروع ١، و<span class="ra"><span class="op">π</span></span> تحتفظ بأرقام الضمان فقط، والربط يجلب الأسماء. والدرسان القادمان هما هذه الخطوة الأخيرة بالضبط.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="r01-overview.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">R01</span><span class="en">The Idea of an Algebra</span><span class="pg-ar" lang="ar" dir="rtl">فكرة الجبر</span></span></a>
+  <a class="pg next" href="r03-set-ops.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">R03</span><span class="en">∪, ∩, −, ×</span><span class="pg-ar" lang="ar" dir="rtl">عمليات نظرية المجموعات</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A real SQLite database in the browser: query the COMPANY and HR tables.">
+<title>SQL sandbox · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="sandbox.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item is-current" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill">Practice</span><span class="en">A real database in this page</span><span class="ar" lang="ar" dir="rtl">قاعدة بيانات حقيقية داخل هذه الصفحة</span></p>
+  <h1 class="lab-title"><span class="en">SQL sandbox</span><span class="ar h1-ar" lang="ar" dir="rtl">متجر SQL</span></h1>
+  <p class="lead"><span class="en">SQLite compiled to WebAssembly, running in your browser, with the two course databases already loaded. Write anything in the box: SELECT, CREATE TABLE, INSERT, UPDATE, DELETE, transactions. The tables on the left are read from the live database, so the column lists and row counts are real.</span>
+  <span class="ar" lang="ar" dir="rtl">SQLite مترجمة إلى WebAssembly تعمل في متصفحك، وقاعدتا المقرر محمّلتان فيها. اكتب أي شيء في الصندوق: SELECT أو CREATE TABLE أو INSERT أو UPDATE أو DELETE أو معاملات. والجداول على اليسار مقروءة من قاعدة البيانات الحية، فقوائم الأعمدة وأعداد الصفوف حقيقية.</span></p>
+</header>
+
+<div class="sb">
+  <aside class="sb-side" aria-label="Tables in the database">
+    <h3><span class="en">Tables</span><span class="ar" lang="ar" dir="rtl">الجداول</span></h3><details class="sb-tbl"><summary class="sb-tbl-n"><span>DEPARTMENT</span><span class="sb-tbl-c">3</span></summary><ul class="sb-cols"><li><span class="pk"></span><span>DNAME</span> <span class="sb-tbl-c">text</span></li><li><span class="pk">PK</span><span>DNUMBER</span> <span class="sb-tbl-c">integer</span></li><li><span class="pk"></span><span>MGRSSN</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>MGRSTARTDATE</span> <span class="sb-tbl-c">text</span></li></ul></details><details class="sb-tbl"><summary class="sb-tbl-n"><span>DEPARTMENTS</span><span class="sb-tbl-c">10</span></summary><ul class="sb-cols"><li><span class="pk">PK</span><span>DEPARTMENT_ID</span> <span class="sb-tbl-c">integer</span></li><li><span class="pk"></span><span>DEPARTMENT_NAME</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>MANAGER_ID</span> <span class="sb-tbl-c">integer</span></li><li><span class="pk"></span><span>LOCATION_ID</span> <span class="sb-tbl-c">integer</span></li></ul></details><details class="sb-tbl"><summary class="sb-tbl-n"><span>DEPENDENT</span><span class="sb-tbl-c">7</span></summary><ul class="sb-cols"><li><span class="pk">PK</span><span>ESSN</span> <span class="sb-tbl-c">text</span></li><li><span class="pk">PK</span><span>DEPENDENT_NAME</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>SEX</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>BDATE</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>RELATIONSHIP</span> <span class="sb-tbl-c">text</span></li></ul></details><details class="sb-tbl"><summary class="sb-tbl-n"><span>DEPT_LOCATIONS</span><span class="sb-tbl-c">6</span></summary><ul class="sb-cols"><li><span class="pk">PK</span><span>DNUMBER</span> <span class="sb-tbl-c">integer</span></li><li><span class="pk">PK</span><span>DLOCATION</span> <span class="sb-tbl-c">text</span></li></ul></details><details class="sb-tbl"><summary class="sb-tbl-n"><span>EMPLOYEE</span><span class="sb-tbl-c">8</span></summary><ul class="sb-cols"><li><span class="pk"></span><span>FNAME</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>MINIT</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>LNAME</span> <span class="sb-tbl-c">text</span></li><li><span class="pk">PK</span><span>SSN</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>BDATE</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>ADDRESS</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>SEX</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>SALARY</span> <span class="sb-tbl-c">integer</span></li><li><span class="pk"></span><span>SUPERSSN</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>DNO</span> <span class="sb-tbl-c">integer</span></li></ul></details><details class="sb-tbl"><summary class="sb-tbl-n"><span>EMPLOYEES</span><span class="sb-tbl-c">27</span></summary><ul class="sb-cols"><li><span class="pk">PK</span><span>EMPLOYEE_ID</span> <span class="sb-tbl-c">integer</span></li><li><span class="pk"></span><span>FIRST_NAME</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>LAST_NAME</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>EMAIL</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>PHONE_NUMBER</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>HIRE_DATE</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>JOB_ID</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>SALARY</span> <span class="sb-tbl-c">integer</span></li><li><span class="pk"></span><span>COMMISSION_PCT</span> <span class="sb-tbl-c">real</span></li><li><span class="pk"></span><span>MANAGER_ID</span> <span class="sb-tbl-c">integer</span></li><li><span class="pk"></span><span>DEPARTMENT_ID</span> <span class="sb-tbl-c">integer</span></li></ul></details><details class="sb-tbl"><summary class="sb-tbl-n"><span>PROJECT</span><span class="sb-tbl-c">6</span></summary><ul class="sb-cols"><li><span class="pk"></span><span>PNAME</span> <span class="sb-tbl-c">text</span></li><li><span class="pk">PK</span><span>PNUMBER</span> <span class="sb-tbl-c">integer</span></li><li><span class="pk"></span><span>PLOCATION</span> <span class="sb-tbl-c">text</span></li><li><span class="pk"></span><span>DNUM</span> <span class="sb-tbl-c">integer</span></li></ul></details><details class="sb-tbl"><summary class="sb-tbl-n"><span>WORKS_ON</span><span class="sb-tbl-c">16</span></summary><ul class="sb-cols"><li><span class="pk">PK</span><span>ESSN</span> <span class="sb-tbl-c">text</span></li><li><span class="pk">PK</span><span>PNO</span> <span class="sb-tbl-c">integer</span></li><li><span class="pk"></span><span>HOURS</span> <span class="sb-tbl-c">real</span></li></ul></details>
+    <h3><span class="en">How it works</span><span class="ar" lang="ar" dir="rtl">كيف يعمل</span></h3>
+    <p class="note-inline" style="margin:0"><span class="en">Press Run, or Ctrl+Enter. Several statements separated by semicolons run in order. Everything happens in memory: reload the page, or press the reset button in the top bar, to get the original data back.</span>
+    <span class="ar" lang="ar" dir="rtl">اضغط شغّل أو Ctrl+Enter. عدة أوامر مفصولة بفواصل منقوطة تُنفَّذ بالترتيب. وكل شيء في الذاكرة: أعد تحميل الصفحة أو اضغط زر إعادة البيانات في الشريط العلوي لتعود البيانات الأصلية.</span></p>
+  </aside>
+
+  <div>
+    <div class="sb-editor">
+      <div class="sb-bar">
+        <button class="cbtn run" id="sbRun" type="button"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button>
+        <button class="cbtn ghost" id="sbReset" type="button"><span class="en">Reset data</span><span class="ar" lang="ar" dir="rtl">أعد البيانات</span></button>
+        <span class="grow"></span>
+        <span class="cb-chip py">SQLite</span>
+      </div>
+      <textarea id="sbSql" spellcheck="false" aria-label="SQL">SELECT * FROM EMPLOYEE;</textarea>
+      <div class="sb-out">
+        <div class="sb-out-head" id="sbHead"><span class="dot"></span><span class="en">Not run yet.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد.</span></div>
+        <div class="sb-res" id="sbRes"></div>
+      </div>
+    </div>
+
+    <div class="chips" id="sbChips">
+      <button type="button" data-sql="SELECT FNAME, LNAME, SALARY FROM EMPLOYEE ORDER BY SALARY DESC;">Top salaries</button>
+      <button type="button" data-sql="SELECT DNO, COUNT(*) AS N, ROUND(AVG(SALARY),2) AS AVG_SAL FROM EMPLOYEE GROUP BY DNO;">Group by department</button>
+      <button type="button" data-sql="SELECT E.LNAME, D.DNAME FROM EMPLOYEE E JOIN DEPARTMENT D ON E.DNO = D.DNUMBER;">Names with departments</button>
+      <button type="button" data-sql="SELECT P.PNAME, SUM(W.HOURS) AS HOURS FROM PROJECT P JOIN WORKS_ON W ON P.PNUMBER = W.PNO GROUP BY P.PNAME ORDER BY HOURS DESC;">Hours per project</button>
+      <button type="button" data-sql="SELECT LNAME FROM EMPLOYEE WHERE SSN NOT IN (SELECT ESSN FROM DEPENDENT);">No dependents</button>
+      <button type="button" data-sql="SELECT * FROM DEPARTMENTS ORDER BY DEPARTMENT_ID;">HR departments</button>
+      <button type="button" data-sql="SELECT JOB_ID, COUNT(*) AS N, MIN(SALARY) AS LOW, MAX(SALARY) AS HIGH FROM EMPLOYEES GROUP BY JOB_ID ORDER BY N DESC;">HR jobs</button>
+      <button type="button" data-sql="PRAGMA table_info(EMPLOYEE);">Describe EMPLOYEE</button>
+      <button type="button" data-sql="SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;">Show the DDL</button>
+    </div>
+
+    <section class="sec-block" style="margin-top:26px">
+      <h2 class="sec-h"><span class="sec-num">1</span> What to try first<span class="ar" lang="ar" dir="rtl">ما تجربه أولًا</span></h2>
+      <ul class="bullets">
+        <li><div class="bi-item"><span class="en">Break something on purpose: insert a department number that does not exist and read the foreign key error. Then run the same statement inside BEGIN and ROLLBACK.</span><span class="ar" lang="ar" dir="rtl">اكسر شيئًا عن قصد: أدخل رقم قسم غير موجود واقرأ خطأ المفتاح الخارجي. ثم شغّل الأمر نفسه داخل BEGIN و ROLLBACK.</span></div></li>
+        <li><div class="bi-item"><span class="en">Compare <code class="ic">SELECT DNO FROM EMPLOYEE</code> with <code class="ic">SELECT DISTINCT DNO FROM EMPLOYEE</code>: eight rows against three. That difference is the whole of <span class="ra"><span class="op">π</span></span> in lesson R02.</span><span class="ar" lang="ar" dir="rtl">قارن <code class="ic">SELECT DNO FROM EMPLOYEE</code> مع <code class="ic">SELECT DISTINCT DNO FROM EMPLOYEE</code>: ثمانية صفوف مقابل ثلاثة. وهذا الفرق هو <span class="ra"><span class="op">π</span></span> كلها في الدرس R02.</span></div></li>
+        <li><div class="bi-item"><span class="en">Count a product: <code class="ic">SELECT COUNT(*) FROM EMPLOYEE CROSS JOIN DEPARTMENT</code> gives 24, and adding <code class="ic">WHERE DNO = DNUMBER</code> gives 8. That is a join being born.</span><span class="ar" lang="ar" dir="rtl">عدّ ضربًا: <code class="ic">SELECT COUNT(*) FROM EMPLOYEE CROSS JOIN DEPARTMENT</code> يعطي ٢٤، وإضافة <code class="ic">WHERE DNO = DNUMBER</code> تعطي ٨. وهكذا يولد الربط.</span></div></li>
+        <li><div class="bi-item"><span class="en">Build your own table and put data in it: <code class="ic">CREATE TABLE T (ID INTEGER PRIMARY KEY, NAME TEXT NOT NULL);</code> then try to insert a NULL name.</span><span class="ar" lang="ar" dir="rtl">ابنِ جدولك وضع فيه بيانات: <code class="ic">CREATE TABLE T (ID INTEGER PRIMARY KEY, NAME TEXT NOT NULL);</code> ثم حاول إدخال اسم NULL.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="sec-block">
+      <h2 class="sec-h"><span class="sec-num">2</span> What this engine is, and what it is not<span class="ar" lang="ar" dir="rtl">ما هذا المحرك وما ليس هو</span></h2>
+      <p class="p"><span class="en">It is SQLite 3, the same engine that runs inside phones, browsers and most applications, and it speaks standard SQL for everything in these two lectures. It is not Oracle: <code class="ic">DESCRIBE</code> is <code class="ic">PRAGMA table_info</code>, <code class="ic">SYSDATE</code> is <code class="ic">date('now')</code>, <code class="ic">TO_DATE</code> is an ISO string, <code class="ic">ALTER TABLE … MODIFY</code> does not exist, and <code class="ic">TRUNCATE</code> is <code class="ic">DELETE FROM</code>.</span>
+      <span class="ar" lang="ar" dir="rtl">هو SQLite 3، المحرك نفسه الذي يعمل داخل الهواتف والمتصفحات ومعظم التطبيقات، ويتكلم SQL القياسية في كل ما في هاتين المحاضرتين. وهو ليس أوراكل: فـ <code class="ic">DESCRIBE</code> هي <code class="ic">PRAGMA table_info</code>، و<code class="ic">SYSDATE</code> هي <code class="ic">date('now')</code>، و<code class="ic">TO_DATE</code> نص بصيغة ISO، و<code class="ic">ALTER TABLE … MODIFY</code> غير موجود، و<code class="ic">TRUNCATE</code> هي <code class="ic">DELETE FROM</code>.</span></p>
+      <div class="box hint">
+        <p class="box-title"><span class="en">Foreign keys are on here</span><span class="ar" lang="ar" dir="rtl">المفاتيح الخارجية مفعّلة هنا</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">SQLite ships with foreign key enforcement off, which surprises people. This page turns it on when the database loads, so the constraint errors you see in lesson 03 are the real thing.</span>
+        <span class="ar" lang="ar" dir="rtl">يأتي SQLite بفرض المفاتيح الخارجية معطلًا، وهذا يفاجئ الناس. أما هذه الصفحة فتفعّله عند تحميل القاعدة، فأخطاء القيود التي تراها في الدرس ٠٣ حقيقية.</span></p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="r07-queries.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">R07</span><span class="en">Worked Queries</span><span class="pg-ar" lang="ar" dir="rtl">استعلامات محلولة</span></span></a>
+  <a class="pg next" href="reference.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">REF</span><span class="en">Reference</span><span class="pg-ar" lang="ar" dir="rtl">المرجع</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

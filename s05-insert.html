@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Every form of INSERT: full row, named columns, NULL, SYSDATE, dates, and copying rows from a query.">
+<title>INSERT · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="s05-insert.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item is-current" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t1">Track 1 · Lesson 05</span><span class="en">W7 lecture, pages 42 to 48</span><span class="ar" lang="ar" dir="rtl">محاضرة W7، الصفحات ٤٢ إلى ٤٨</span></p>
+  <h1 class="lab-title"><span class="en">Adding Rows with INSERT</span><span class="ar h1-ar" lang="ar" dir="rtl">إضافة الصفوف بـ INSERT</span></h1>
+  <p class="lead"><span class="en">DML starts here. One statement adds one row, and the interesting part is what you leave out: a column list that names some columns, a NULL you write on purpose, a date, a default, or a whole set of rows copied from another query.</span>
+  <span class="ar" lang="ar" dir="rtl">تبدأ DML هنا. أمر واحد يضيف صفًا واحدًا، والجزء المهم هو ما تتركه: قائمة أعمدة تسمّي بعضها، أو NULL تكتبها عن قصد، أو تاريخ، أو قيمة افتراضية، أو مجموعة صفوف كاملة منسوخة من استعلام آخر.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">The syntax and the promise it makes</span><span class="ar" lang="ar" dir="rtl">الصيغة والوعد الذي تقطعه</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">NULL, two ways</span><span class="ar" lang="ar" dir="rtl">NULL بطريقتين</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">Dates and today</span><span class="ar" lang="ar" dir="rtl">التواريخ واليوم</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">Copying rows from a query</span><span class="ar" lang="ar" dir="rtl">نسخ الصفوف من استعلام</span></a></li>
+    <li><a href="#ex"><span class="toc-n">5</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> The syntax and the promise it makes<span class="ar" lang="ar" dir="rtl">الصيغة والوعد الذي تقطعه</span></h2>
+  <p class="p"><span class="en">The form is <code class="ic">INSERT INTO table [(column [, column...])] VALUES (value [, value...]);</code> and with this syntax one row is inserted at a time. Character and date values go inside single quotation marks.</span>
+  <span class="ar" lang="ar" dir="rtl">الصيغة هي <code class="ic">INSERT INTO table [(column [, column...])] VALUES (value [, value...]);</code> وبهذه الصيغة يُدخل صف واحد في المرة. والقيم النصية والتاريخية توضع بين علامتي تنصيص مفردتين.</span></p>
+  <p class="p"><span class="en">If you leave the column list out, the values are matched to the columns in the order the table was created. That is convenient and fragile: add a column later and every such INSERT breaks. The lecture's advice is to list the columns.</span>
+  <span class="ar" lang="ar" dir="rtl">إذا تركت قائمة الأعمدة، تُطابق القيم مع الأعمدة بترتيب إنشاء الجدول. وهذا مريح وهشّ: أضف عمودًا لاحقًا فتنكسر كل أوامر INSERT التي على هذه الصورة. ونصيحة المحاضرة أن تذكر الأعمدة.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">insert-all-columns.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO DEPARTMENTS (DEPARTMENT_ID, DEPARTMENT_NAME, MANAGER_ID, LOCATION_ID)
+VALUES (240, 'Training', 100, 1700);
+
+SELECT * FROM DEPARTMENTS WHERE DEPARTMENT_ID = 240;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPARTMENT_ID</th><th>DEPARTMENT_NAME</th><th>MANAGER_ID</th><th>LOCATION_ID</th></tr></thead><tbody><tr><td class="num">240</td><td>Training</td><td class="num">100</td><td class="num">1700</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Four values for four columns, in the order given. Now the same table with the column list shortened: the two columns you do not mention take their default, or NULL if they have none. That is not an error, it is the implicit method.</span>
+  <span class="ar" lang="ar" dir="rtl">أربع قيم لأربعة أعمدة، بالترتيب المعطى. والآن الجدول نفسه مع قائمة أعمدة أقصر: العمودان اللذان لا تذكرهما يأخذان قيمتهما الافتراضية، أو NULL إن لم تكن لهما. وهذا ليس خطأً بل هو الطريقة الضمنية.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">insert-named-columns.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO DEPARTMENTS (DEPARTMENT_ID, DEPARTMENT_NAME)
+VALUES (250, 'Public Relations');
+
+SELECT * FROM DEPARTMENTS WHERE DEPARTMENT_ID IN (240, 250);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPARTMENT_ID</th><th>DEPARTMENT_NAME</th><th>MANAGER_ID</th><th>LOCATION_ID</th></tr></thead><tbody><tr><td class="num">240</td><td>Training</td><td class="num">100</td><td class="num">1700</td></tr><tr><td class="num">250</td><td>Public Relations</td><td class="nullv">NULL</td><td class="nullv">NULL</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Read the two rows side by side: the first has a manager and a location, the second has NULL in both. Nothing failed, and the row is complete by the table's own rules, because those columns were never declared NOT NULL.</span>
+  <span class="ar" lang="ar" dir="rtl">اقرأ الصفين جنبًا إلى جنب: الأول له مدير وموقع، والثاني فيه NULL في الاثنين. لم يفشل شيء، والصف مكتمل بحسب قواعد الجدول نفسها، لأن هذين العمودين لم يُعلنا NOT NULL قط.</span></p>
+
+  <p class="p"><span class="en">What does fail is a mismatch between the number of columns and the number of values. Run it once, read the message, and you will recognise it forever.</span>
+  <span class="ar" lang="ar" dir="rtl">الذي يفشل فعلًا هو عدم التطابق بين عدد الأعمدة وعدد القيم. شغّله مرة، واقرأ الرسالة، وستعرفها بعدها دائمًا.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">insert-count-mismatch.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO DEPARTMENTS (DEPARTMENT_ID, DEPARTMENT_NAME, MANAGER_ID, LOCATION_ID)
+VALUES (260, 'Mismatch');</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">2 values for 4 columns</pre></div></figure>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> NULL, two ways<span class="ar" lang="ar" dir="rtl">NULL بطريقتين</span></h2>
+  <p class="p"><span class="en">The lecture gives both methods. Implicit: omit the column from the column list, and it becomes NULL. Explicit: write the keyword <code class="ic">NULL</code> in the VALUES clause. They reach the same result, and the explicit one is better documentation, because a reader sees the decision instead of having to infer it.</span>
+  <span class="ar" lang="ar" dir="rtl">تذكر المحاضرة الطريقتين. الضمنية: احذف العمود من قائمة الأعمدة فيصبح NULL. والصريحة: اكتب الكلمة <code class="ic">NULL</code> في جملة VALUES. وكلتاهما تصلان إلى النتيجة نفسها، والصريحة توثيق أفضل، لأن القارئ يرى القرار بدلًا من أن يستنتجه.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">insert-explicit-null.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO DEPARTMENTS
+VALUES (260, 'Finance', NULL, NULL);
+
+SELECT * FROM DEPARTMENTS WHERE DEPARTMENT_ID IN (250, 260);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPARTMENT_ID</th><th>DEPARTMENT_NAME</th><th>MANAGER_ID</th><th>LOCATION_ID</th></tr></thead><tbody><tr><td class="num">250</td><td>Public Relations</td><td class="nullv">NULL</td><td class="nullv">NULL</td></tr><tr><td class="num">260</td><td>Finance</td><td class="nullv">NULL</td><td class="nullv">NULL</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Same NULLs as the row above it, written out. Note what the database did <em>not</em> do: it did not complain. A column without NOT NULL accepts emptiness, which is why lesson 03 spends so long on that constraint.</span>
+  <span class="ar" lang="ar" dir="rtl">نفس قيم NULL التي في الصف فوقه، لكن مكتوبة. لاحظ ما لم تفعله قاعدة البيانات: لم تشتكِ. فالعمود بلا NOT NULL يقبل الفراغ، ولهذا يطيل الدرس ٠٣ في هذا القيد.</span></p>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> Dates and today<span class="ar" lang="ar" dir="rtl">التواريخ واليوم</span></h2>
+  <p class="p"><span class="en">The lecture's example inserts a new employee with <code class="ic">SYSDATE</code> as the hire date: the database records the current date and time itself. In the sandbox the same idea is <code class="ic">date('now')</code>.</span>
+  <span class="ar" lang="ar" dir="rtl">مثال المحاضرة يدخل موظفًا جديدًا بتاريخ تعيين <code class="ic">SYSDATE</code>: أي أن قاعدة البيانات تسجّل التاريخ والوقت الحاليين بنفسها. وفي المتجر الفكرة نفسها هي <code class="ic">date('now')</code>.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">insert-sysdate.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO EMPLOYEES
+  (EMPLOYEE_ID, FIRST_NAME, LAST_NAME, EMAIL, PHONE_NUMBER,
+   HIRE_DATE, JOB_ID, SALARY, COMMISSION_PCT, MANAGER_ID, DEPARTMENT_ID)
+VALUES
+  (300, 'Louis', 'Popp', 'LPOPP2', '515.124.4567',
+   date('now'), 'AC_ACCOUNT', 6900, NULL, 205, 110);
+
+SELECT EMPLOYEE_ID, FIRST_NAME, LAST_NAME, HIRE_DATE
+FROM   EMPLOYEES
+WHERE  EMPLOYEE_ID = 300;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>FIRST_NAME</th><th>LAST_NAME</th><th>HIRE_DATE</th></tr></thead><tbody><tr><td class="num">300</td><td>Louis</td><td>Popp</td><td>2026-12-16</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">A specific date needs a literal, and in Oracle that literal goes through <code class="ic">TO_DATE</code> with a format mask: <code class="ic">TO_DATE('FEB 3, 1999', 'MON DD, YYYY')</code>. The mask matters because <code class="ic">03/02/1999</code> is the third of February in one country and the second of March in another. In the sandbox you write the ISO form <code class="ic">'1999-02-03'</code>, which has no ambiguity to resolve.</span>
+  <span class="ar" lang="ar" dir="rtl">التاريخ المحدد يحتاج قيمة حرفية، وفي أوراكل تمر هذه القيمة عبر <code class="ic">TO_DATE</code> بقناع تنسيق: <code class="ic">TO_DATE('FEB 3, 1999', 'MON DD, YYYY')</code>. والقناع مهم لأن <code class="ic">03/02/1999</code> هي الثالث من فبراير في بلد والثاني من مارس في بلد آخر. وفي المتجر تكتب الصيغة القياسية <code class="ic">'1999-02-03'</code>، وهي بلا لبس يُحلّ.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">insert-date.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO EMPLOYEES
+  (EMPLOYEE_ID, FIRST_NAME, LAST_NAME, EMAIL, HIRE_DATE, JOB_ID, SALARY, DEPARTMENT_ID)
+VALUES
+  (301, 'Den', 'Raphealy', 'DRAPHEAL2', '1999-02-03', 'SA_REP', 11000, 80);
+
+SELECT EMPLOYEE_ID, LAST_NAME, HIRE_DATE
+FROM   EMPLOYEES
+WHERE  EMPLOYEE_ID = 301;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>LAST_NAME</th><th>HIRE_DATE</th></tr></thead><tbody><tr><td class="num">301</td><td>Raphealy</td><td>1999-02-03</td></tr></tbody></table></div></div></figure>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> Copying rows from a query<span class="ar" lang="ar" dir="rtl">نسخ الصفوف من استعلام</span></h2>
+  <p class="p"><span class="en">Write the INSERT with a subquery instead of a VALUES clause. Do not use VALUES, match the number of columns in the INSERT list to those in the subquery, and every row the subquery returns is inserted.</span>
+  <span class="ar" lang="ar" dir="rtl">اكتب INSERT مع استعلام فرعي بدل جملة VALUES. لا تستخدم VALUES، وطابق عدد الأعمدة في قائمة INSERT مع عددها في الاستعلام الفرعي، وكل صف يعيده الاستعلام يُدخل.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">insert-select.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE SALES_REPS (
+  ID             INTEGER PRIMARY KEY,
+  NAME           TEXT,
+  SALARY         INTEGER,
+  COMMISSION_PCT REAL
+);
+
+INSERT INTO SALES_REPS (ID, NAME, SALARY, COMMISSION_PCT)
+SELECT EMPLOYEE_ID, LAST_NAME, SALARY, COMMISSION_PCT
+FROM   EMPLOYEES
+WHERE  JOB_ID LIKE '%REP%';
+
+SELECT * FROM SALES_REPS;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">4 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>ID</th><th>NAME</th><th>SALARY</th><th>COMMISSION_PCT</th></tr></thead><tbody><tr><td class="num">176</td><td>Taylor</td><td class="num">8600</td><td class="num">0.2</td></tr><tr><td class="num">202</td><td>Fay</td><td class="num">6000</td><td class="nullv">NULL</td></tr><tr><td class="num">203</td><td>Mavris</td><td class="num">6500</td><td class="nullv">NULL</td></tr><tr><td class="num">301</td><td>Raphealy</td><td class="num">11000</td><td class="nullv">NULL</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Three rows came from one statement, and the <code class="ic">LIKE '%REP%'</code> did the choosing: <code class="ic">SA_REP</code> and <code class="ic">MK_REP</code> both contain REP, so both qualified. This is the pattern behind every "load last month's rows into the archive table" job you will meet at work.</span>
+  <span class="ar" lang="ar" dir="rtl">ثلاثة صفوف من أمر واحد، و<code class="ic">LIKE '%REP%'</code> هو الذي اختار: كل من <code class="ic">SA_REP</code> و<code class="ic">MK_REP</code> يحتوي REP فاستحق. وهذا هو النمط وراء كل مهمة «حمّل صفوف الشهر الماضي إلى جدول الأرشيف» التي ستقابلها في العمل.</span></p>
+
+  <div class="box note">
+    <p class="box-title"><span class="en">Two constraints you will hit while copying</span><span class="ar" lang="ar" dir="rtl">قيدان ستقابلهما أثناء النسخ</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">The subquery's rows must satisfy the target table's constraints. If the target has a primary key and the subquery returns two rows with the same id, the whole statement fails and nothing is inserted. An INSERT is all or nothing, which is the first place the transaction idea in lesson 07 becomes useful.</span>
+    <span class="ar" lang="ar" dir="rtl">صفوف الاستعلام الفرعي يجب أن تحقق قيود الجدول الهدف. فإذا كان للهدف مفتاح أساسي وأعاد الاستعلام صفين بالمعرّف نفسه، فشل الأمر كله ولم يُدخل شيء. فأمر INSERT إما كله أو لا شيء، وهنا أول موضع تصبح فيه فكرة المعاملة في الدرس ٠٧ مفيدة.</span></p>
+  </div>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">5</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">Insert a department 270 named 'Legal' with no manager and no location, then show that both of those columns are NULL.</span><span class="ar" lang="ar" dir="rtl">أدخل قسمًا رقم ٢٧٠ باسم 'Legal' بلا مدير وبلا موقع، ثم أثبت أن هذين العمودين NULL.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="cb"><div class="cb-bar"><span class="cb-name">ex-insert-null.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO DEPARTMENTS (DEPARTMENT_ID, DEPARTMENT_NAME)
+VALUES (270, 'Legal');
+
+SELECT DEPARTMENT_ID, DEPARTMENT_NAME, MANAGER_ID, LOCATION_ID
+FROM   DEPARTMENTS
+WHERE  DEPARTMENT_ID = 270;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPARTMENT_ID</th><th>DEPARTMENT_NAME</th><th>MANAGER_ID</th><th>LOCATION_ID</th></tr></thead><tbody><tr><td class="num">270</td><td>Legal</td><td class="nullv">NULL</td><td class="nullv">NULL</td></tr></tbody></table></div></div></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Why it works</span><span class="ar" lang="ar" dir="rtl">لماذا ينجح</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">The two omitted columns are not in the column list, so the implicit method applies and they take NULL. To test for them use <code class="ic">WHERE MANAGER_ID IS NULL</code>, never <code class="ic">= NULL</code>: comparing anything to NULL with <code class="ic">=</code> is unknown, not true, so <code class="ic">= NULL</code> returns no rows.</span>
+        <span class="ar" lang="ar" dir="rtl">العمودان المحذوفان ليسا في قائمة الأعمدة، فتسري الطريقة الضمنية ويأخذان NULL. ولاختبارهما استخدم <code class="ic">WHERE MANAGER_ID IS NULL</code> ولا تستخدم <code class="ic">= NULL</code> أبدًا: مقارنة أي شيء بـ NULL بـ <code class="ic">=</code> تعطي «غير معروف» لا «صحيح»، لذلك <code class="ic">= NULL</code> لا يعيد صفوفًا.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">Copy every employee of department 60 into <code class="ic">EMPLOYEES</code> in one statement using the subquery form, giving each copy a new id.</span><span class="ar" lang="ar" dir="rtl">انسخ كل موظفي القسم ٦٠ إلى <code class="ic">EMPLOYEES</code> بأمر واحد بصيغة الاستعلام الفرعي، مع معرّف جديد لكل نسخة.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="cb"><div class="cb-bar"><span class="cb-name">ex-insert-select.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO EMPLOYEES
+  (EMPLOYEE_ID, FIRST_NAME, LAST_NAME, EMAIL, HIRE_DATE, JOB_ID, SALARY, MANAGER_ID, DEPARTMENT_ID)
+SELECT EMPLOYEE_ID + 500,
+       FIRST_NAME,
+       LAST_NAME,
+       EMAIL || '_COPY',
+       HIRE_DATE,
+       JOB_ID,
+       SALARY,
+       MANAGER_ID,
+       DEPARTMENT_ID
+FROM   EMPLOYEES
+WHERE  DEPARTMENT_ID = 60;
+
+SELECT EMPLOYEE_ID, LAST_NAME, EMAIL, DEPARTMENT_ID
+FROM   EMPLOYEES
+WHERE  DEPARTMENT_ID = 60
+ORDER  BY EMPLOYEE_ID;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">10 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>LAST_NAME</th><th>EMAIL</th><th>DEPARTMENT_ID</th></tr></thead><tbody><tr><td class="num">103</td><td>Hunold</td><td>AHUNOLD</td><td class="num">60</td></tr><tr><td class="num">104</td><td>Ernst</td><td>BERNST</td><td class="num">60</td></tr><tr><td class="num">105</td><td>Austin</td><td>DAUSTIN</td><td class="num">60</td></tr><tr><td class="num">106</td><td>Pataballa</td><td>VPATABAL</td><td class="num">60</td></tr><tr><td class="num">107</td><td>Lorentz</td><td>DLORENTZ</td><td class="num">60</td></tr><tr><td class="num">603</td><td>Hunold</td><td>AHUNOLD_COPY</td><td class="num">60</td></tr><tr><td class="num">604</td><td>Ernst</td><td>BERNST_COPY</td><td class="num">60</td></tr><tr><td class="num">605</td><td>Austin</td><td>DAUSTIN_COPY</td><td class="num">60</td></tr><tr><td class="num">606</td><td>Pataballa</td><td>VPATABAL_COPY</td><td class="num">60</td></tr><tr><td class="num">607</td><td>Lorentz</td><td>DLORENTZ_COPY</td><td class="num">60</td></tr></tbody></table></div></div></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Five new rows, ids 603 to 607. The id was computed (<code class="ic">EMPLOYEE_ID + 500</code>) and the email was concatenated with <code class="ic">||</code> so the UNIQUE constraint on email would not reject the copies. Both tricks exist for the same reason: a copy must satisfy the target's constraints, and the subquery is where you make that happen.</span>
+        <span class="ar" lang="ar" dir="rtl">خمسة صفوف جديدة بالمعرّفات ٦٠٣ إلى ٦٠٧. حُسب المعرّف (<code class="ic">EMPLOYEE_ID + 500</code>)، ووُصل البريد بـ <code class="ic">||</code> حتى لا يرفض قيد UNIQUE على البريد النسخ. والحيلتان لسبب واحد: النسخة يجب أن تحقق قيود الهدف، والاستعلام الفرعي هو مكان تحقيق ذلك.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">Why does <code class="ic">INSERT INTO DEPARTMENTS VALUES (280);</code> fail, and what is the shortest correct version?</span><span class="ar" lang="ar" dir="rtl">لماذا يفشل <code class="ic">INSERT INTO DEPARTMENTS VALUES (280);</code>، وما أقصر نسخة صحيحة؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="cb"><div class="cb-bar"><span class="cb-name">ex-insert-short.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO DEPARTMENTS (DEPARTMENT_ID, DEPARTMENT_NAME)
+VALUES (280, 'Audit');
+
+SELECT * FROM DEPARTMENTS WHERE DEPARTMENT_ID = 280;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPARTMENT_ID</th><th>DEPARTMENT_NAME</th><th>MANAGER_ID</th><th>LOCATION_ID</th></tr></thead><tbody><tr><td class="num">280</td><td>Audit</td><td class="nullv">NULL</td><td class="nullv">NULL</td></tr></tbody></table></div></div></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Without a column list, every column of the table needs a value, so one value for a four-column table is a mismatch. The shortest correct form names the columns you are filling: the department id and the name, which is also the only column declared NOT NULL.</span>
+        <span class="ar" lang="ar" dir="rtl">بدون قائمة أعمدة يحتاج كل عمود في الجدول قيمة، فقيمة واحدة لجدول من أربعة أعمدة عدم تطابق. وأقصر صيغة صحيحة تسمّي الأعمدة التي تملؤها: معرّف القسم والاسم، وهو أيضًا العمود الوحيد المعلن NOT NULL.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="s04-alter-drop.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">04</span><span class="en">ALTER, DROP, Read-Only</span><span class="pg-ar" lang="ar" dir="rtl">التعديل والحذف</span></span></a>
+  <a class="pg next" href="s06-update-delete.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">06</span><span class="en">UPDATE and DELETE</span><span class="pg-ar" lang="ar" dir="rtl">التعديل والحذف</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

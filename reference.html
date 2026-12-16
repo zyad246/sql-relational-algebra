@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Notation, Oracle and SQLite side by side, and exam-style questions.">
+<title>Reference · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="reference.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item is-current" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill">Reference</span><span class="en">Both lectures on one page</span><span class="ar" lang="ar" dir="rtl">المحاضرتان في صفحة واحدة</span></p>
+  <h1 class="lab-title"><span class="en">Reference and exam questions</span><span class="ar h1-ar" lang="ar" dir="rtl">المرجع وأسئلة امتحانية</span></h1>
+  <p class="lead"><span class="en">The notation, the syntax, the differences between the lecture's Oracle and this page's SQLite, and fifteen questions in the shape the exam asks them, each with the answer and the reason.</span>
+  <span class="ar" lang="ar" dir="rtl">الرموز، والصياغة، والفروق بين أوراكل في المحاضرة و SQLite في هذه الصفحة، وخمسة عشر سؤالًا على شكل أسئلة الامتحان، مع الإجابة والسبب لكل واحد.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this page</span><span class="ar" lang="ar" dir="rtl">في هذه الصفحة</span></p>
+  <ul>
+    <li><a href="#r1"><span class="toc-n">1</span><span class="en">Notation</span><span class="ar" lang="ar" dir="rtl">الرموز</span></a></li>
+    <li><a href="#r2"><span class="toc-n">2</span><span class="en">Algebra to SQL, operation by operation</span><span class="ar" lang="ar" dir="rtl">من الجبر إلى SQL، عملية بعملية</span></a></li>
+    <li><a href="#r3"><span class="toc-n">3</span><span class="en">Oracle against SQLite</span><span class="ar" lang="ar" dir="rtl">أوراكل مقابل SQLite</span></a></li>
+    <li><a href="#r4"><span class="toc-n">4</span><span class="en">Syntax cards</span><span class="ar" lang="ar" dir="rtl">بطاقات الصياغة</span></a></li>
+    <li><a href="#r5"><span class="toc-n">5</span><span class="en">Exam-style questions</span><span class="ar" lang="ar" dir="rtl">أسئلة امتحانية</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="r1">
+  <h2 class="sec-h"><span class="sec-num">1</span> Notation<span class="ar" lang="ar" dir="rtl">الرموز</span></h2>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>Symbol</th><th>Name</th><th>What it does</th><th>Lesson</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ra"><span class="op">σ</span><sub>cond</sub>(R)</span></td><td>sigma, select</td><td>keeps rows that satisfy the condition</td><td>R02</td></tr>
+      <tr><td><span class="ra"><span class="op">π</span><sub>list</sub>(R)</span></td><td>pi, project</td><td>keeps the named columns, removes duplicate tuples</td><td>R02</td></tr>
+      <tr><td><span class="ra"><span class="op">ρ</span><sub>S</sub>(R)</span></td><td>rho, rename</td><td>renames the relation, its attributes, or both</td><td>R02</td></tr>
+      <tr><td><span class="ra">R <span class="op">∪</span> S</span></td><td>union</td><td>tuples in either, duplicates removed</td><td>R03</td></tr>
+      <tr><td><span class="ra">R <span class="op">∩</span> S</span></td><td>intersection</td><td>tuples in both</td><td>R03</td></tr>
+      <tr><td><span class="ra">R <span class="op">−</span> S</span></td><td>difference, minus</td><td>tuples in R and not in S</td><td>R03</td></tr>
+      <tr><td><span class="ra">R <span class="op">×</span> S</span></td><td>cartesian product</td><td>every pairing, degree n + m</td><td>R03</td></tr>
+      <tr><td><span class="ra">R <span class="op">⋈</span><sub>cond</sub> S</span></td><td>join, theta join</td><td>product followed by a selection</td><td>R04</td></tr>
+      <tr><td><span class="ra">R <span class="op">*</span> S</span></td><td>natural join</td><td>equijoin on all same-named attributes, one copy kept</td><td>R04</td></tr>
+      <tr><td><span class="ra">R <span class="op">÷</span> S</span></td><td>division</td><td>the X's related to every Y in S</td><td>R05</td></tr>
+      <tr><td><span class="ra"><span class="op">ℱ</span><sub>FUNCS</sub>(R)</span></td><td>aggregate</td><td>COUNT, SUM, AVG, MIN, MAX over the whole relation</td><td>R06</td></tr>
+      <tr><td><span class="ra">G <span class="op">ℱ</span><sub>FUNCS</sub>(R)</span></td><td>grouped aggregate</td><td>the same, per group of G</td><td>R06</td></tr>
+      <tr><td><span class="ra">R <span class="op">⟕</span> S</span></td><td>left outer join</td><td>keeps every tuple of R, NULL where no match</td><td>R06</td></tr>
+      <tr><td><span class="ra">X <span class="op">←</span> expression</span></td><td>assignment</td><td>names an intermediate relation</td><td>R02</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec-block" id="r2">
+  <h2 class="sec-h"><span class="sec-num">2</span> Algebra to SQL, operation by operation<span class="ar" lang="ar" dir="rtl">من الجبر إلى SQL، عملية بعملية</span></h2>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>Algebra</th><th>SQL</th><th>The trap</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ra"><span class="op">σ</span><sub>cond</sub>(R)</span></td><td><code class="ic">SELECT * FROM R WHERE cond</code></td><td>SQL's <code class="ic">SELECT</code> is not <span class="ra"><span class="op">σ</span></span>; <code class="ic">WHERE</code> is</td></tr>
+      <tr><td><span class="ra"><span class="op">π</span><sub>list</sub>(R)</span></td><td><code class="ic">SELECT DISTINCT list FROM R</code></td><td>without DISTINCT you get a bag, not a set</td></tr>
+      <tr><td><span class="ra"><span class="op">ρ</span><sub>S</sub>(R)</span></td><td><code class="ic">FROM R AS S</code>, or <code class="ic">AS newname</code> on a column</td><td>an alias changes the name, never the data</td></tr>
+      <tr><td><span class="ra">R <span class="op">∪</span> S</span></td><td><code class="ic">R UNION S</code></td><td>same number of columns, compatible types</td></tr>
+      <tr><td><span class="ra">R <span class="op">∩</span> S</span></td><td><code class="ic">R INTERSECT S</code></td><td>same compatibility rule as union</td></tr>
+      <tr><td><span class="ra">R <span class="op">−</span> S</span></td><td><code class="ic">R EXCEPT S</code></td><td>order matters; the reverse is a different question</td></tr>
+      <tr><td><span class="ra">R <span class="op">×</span> S</span></td><td><code class="ic">R CROSS JOIN S</code></td><td>rows multiply: 8 × 3 = 24</td></tr>
+      <tr><td><span class="ra">R <span class="op">⋈</span><sub>cond</sub> S</span></td><td><code class="ic">R JOIN S ON cond</code></td><td>a join without a condition is a product</td></tr>
+      <tr><td><span class="ra">R <span class="op">*</span> S</span></td><td><code class="ic">R NATURAL JOIN S</code></td><td>joins on every same-named column, which may be more than you meant</td></tr>
+      <tr><td><span class="ra">R <span class="op">÷</span> S</span></td><td>double <code class="ic">NOT EXISTS</code></td><td>SQL has no ÷ operator; counting breaks when the divisor changes</td></tr>
+      <tr><td><span class="ra"><span class="op">ℱ</span><sub>COUNT SSN</sub>(R)</span></td><td><code class="ic">SELECT COUNT(SSN) FROM R</code></td><td><code class="ic">COUNT(*)</code> counts rows, <code class="ic">COUNT(col)</code> skips NULLs</td></tr>
+      <tr><td><span class="ra">DNO <span class="op">ℱ</span><sub>AVG Salary</sub>(R)</span></td><td><code class="ic">SELECT DNO, AVG(Salary) FROM R GROUP BY DNO</code></td><td>every printed column must be grouped or aggregated</td></tr>
+      <tr><td><span class="ra">R <span class="op">⟕</span> S</span></td><td><code class="ic">R LEFT JOIN S ON cond</code></td><td>use <code class="ic">COUNT(S.col)</code> so empty groups report 0</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec-block" id="r3">
+  <h2 class="sec-h"><span class="sec-num">3</span> Oracle against SQLite<span class="ar" lang="ar" dir="rtl">أوراكل مقابل SQLite</span></h2>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>Task</th><th>Oracle (the lecture)</th><th>SQLite (this page)</th></tr></thead>
+    <tbody>
+      <tr><td>text column</td><td><code class="ic">VARCHAR2(50)</code></td><td><code class="ic">TEXT</code></td></tr>
+      <tr><td>fixed text</td><td><code class="ic">CHAR(2)</code></td><td><code class="ic">TEXT</code></td></tr>
+      <tr><td>number</td><td><code class="ic">NUMBER(8,2)</code></td><td><code class="ic">INTEGER</code> or <code class="ic">REAL</code></td></tr>
+      <tr><td>date</td><td><code class="ic">DATE</code></td><td><code class="ic">TEXT</code> as <code class="ic">'YYYY-MM-DD'</code></td></tr>
+      <tr><td>today</td><td><code class="ic">SYSDATE</code></td><td><code class="ic">date('now')</code></td></tr>
+      <tr><td>a date literal</td><td><code class="ic">TO_DATE('FEB 3, 1999','MON DD, YYYY')</code></td><td><code class="ic">'1999-02-03'</code></td></tr>
+      <tr><td>show the structure</td><td><code class="ic">DESCRIBE dept</code></td><td><code class="ic">PRAGMA table_info(DEPT)</code></td></tr>
+      <tr><td>change a column</td><td><code class="ic">ALTER TABLE t MODIFY (...)</code></td><td>not supported: rebuild the table</td></tr>
+      <tr><td>read-only table</td><td><code class="ic">ALTER TABLE t READ ONLY</code></td><td>not supported</td></tr>
+      <tr><td>empty a table</td><td><code class="ic">TRUNCATE TABLE t</code></td><td><code class="ic">DELETE FROM t</code></td></tr>
+      <tr><td>recover a dropped table</td><td><code class="ic">FLASHBACK TABLE ... TO BEFORE DROP</code></td><td>not possible</td></tr>
+      <tr><td>generated numbers</td><td>a <code class="ic">SEQUENCE</code></td><td><code class="ic">INTEGER PRIMARY KEY</code> assigns automatically</td></tr>
+      <tr><td>first N rows</td><td><code class="ic">ROWNUM</code> or <code class="ic">FETCH FIRST n ROWS</code></td><td><code class="ic">LIMIT n</code></td></tr>
+      <tr><td>NULL replacement</td><td><code class="ic">NVL(x, 0)</code></td><td><code class="ic">IFNULL(x, 0)</code></td></tr>
+      <tr><td>string join</td><td><code class="ic">||</code></td><td><code class="ic">||</code></td></tr>
+      <tr><td>DDL inside a transaction</td><td>commits automatically</td><td>rolls back with the transaction</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec-block" id="r4">
+  <h2 class="sec-h"><span class="sec-num">4</span> Syntax cards<span class="ar" lang="ar" dir="rtl">بطاقات الصياغة</span></h2>
+
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>Statement</th><th>Form</th></tr></thead>
+    <tbody>
+      <tr><td>create a table</td><td><code class="ic">CREATE TABLE [schema.]t (col type [DEFAULT e] [constraint], ... , [table_constraint]);</code></td></tr>
+      <tr><td>column constraint</td><td><code class="ic">col [CONSTRAINT name] {NOT NULL | UNIQUE | PRIMARY KEY | CHECK (c) | REFERENCES t2(c)}</code></td></tr>
+      <tr><td>table constraint</td><td><code class="ic">[CONSTRAINT name] {PRIMARY KEY (c1, c2) | FOREIGN KEY (c) REFERENCES t2(c) [ON DELETE CASCADE | SET NULL]}</code></td></tr>
+      <tr><td>copy a table</td><td><code class="ic">CREATE TABLE t AS SELECT ... ;</code></td></tr>
+      <tr><td>change a table</td><td><code class="ic">ALTER TABLE t {ADD col type | RENAME COLUMN a TO b | DROP COLUMN a | RENAME TO t2};</code></td></tr>
+      <tr><td>remove a table</td><td><code class="ic">DROP TABLE t;</code></td></tr>
+      <tr><td>insert one row</td><td><code class="ic">INSERT INTO t [(c1, c2)] VALUES (v1, v2);</code></td></tr>
+      <tr><td>insert from a query</td><td><code class="ic">INSERT INTO t (c1, c2) SELECT a, b FROM s WHERE ...;</code></td></tr>
+      <tr><td>change rows</td><td><code class="ic">UPDATE t SET c = v [, c = v] [WHERE cond];</code></td></tr>
+      <tr><td>remove rows</td><td><code class="ic">DELETE [FROM] t [WHERE cond];</code></td></tr>
+      <tr><td>transaction</td><td><code class="ic">BEGIN; ... SAVEPOINT s; ... ROLLBACK TO SAVEPOINT s; ... COMMIT;</code></td></tr>
+      <tr><td>query</td><td><code class="ic">SELECT [DISTINCT] cols FROM t [JOIN t2 ON cond] [WHERE cond] [GROUP BY cols] [HAVING cond] [ORDER BY cols];</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec-block" id="r5">
+  <h2 class="sec-h"><span class="sec-num">5</span> Exam-style questions<span class="ar" lang="ar" dir="rtl">أسئلة امتحانية</span></h2>
+  <p class="p"><span class="en">Answer on paper first. Each question opens to the answer and the reason, and where a table settles it, the table is a real query result.</span>
+  <span class="ar" lang="ar" dir="rtl">أجب على الورق أولًا. كل سؤال يُفتح على الإجابة والسبب، وحيث يحسم جدول الأمر فالجدول نتيجة استعلام حقيقية.</span></p>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">Classify: <code class="ic">CREATE TABLE</code>, <code class="ic">INSERT</code>, <code class="ic">SELECT</code>, <code class="ic">DELETE</code>, <code class="ic">DROP TABLE</code>, <code class="ic">REVOKE</code>.</span><span class="ar" lang="ar" dir="rtl">صنّف: <code class="ic">CREATE TABLE</code>، <code class="ic">INSERT</code>، <code class="ic">SELECT</code>، <code class="ic">DELETE</code>، <code class="ic">DROP TABLE</code>، <code class="ic">REVOKE</code>.</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en">DDL: CREATE TABLE, DROP TABLE. DML: INSERT, DELETE. Query: SELECT. DCL: REVOKE. The test is what the statement touches, not how long it is.</span>
+      <span class="ar" lang="ar" dir="rtl">DDL: CREATE TABLE و DROP TABLE. DML: INSERT و DELETE. استعلام: SELECT. DCL: REVOKE. والاختبار هو ما يلمسه الأمر لا طوله.</span></p></div></div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">Why can a UNIQUE column hold several NULLs in Oracle?</span><span class="ar" lang="ar" dir="rtl">لماذا يمكن لعمود UNIQUE أن يحمل عدة قيم NULL في أوراكل؟</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en">Because UNIQUE forbids two equal values, and NULL is never equal to anything, including another NULL. Only PRIMARY KEY adds NOT NULL. A column that must be both unique and present needs both constraints.</span>
+      <span class="ar" lang="ar" dir="rtl">لأن UNIQUE يمنع قيمتين متساويتين، و NULL لا يساوي شيئًا أبدًا ولا حتى NULL آخر. والمفتاح الأساسي وحده يضيف NOT NULL. والعمود الذي يجب أن يكون فريدًا ومملوءًا يحتاج القيدين معًا.</span></p></div></div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">What does <span class="ra"><span class="op">σ</span><sub>SALARY&gt;30000</sub>(<span class="op">σ</span><sub>DNO=5</sub>(<span class="rel">EMPLOYEE</span>))</span> return, and how many rows?</span><span class="ar" lang="ar" dir="rtl">ماذا تعيد <span class="ra"><span class="op">σ</span><sub>SALARY&gt;30000</sub>(<span class="op">σ</span><sub>DNO=5</sub>(<span class="rel">EMPLOYEE</span>))</span>، وكم صفًا؟</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body">
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">σ</span><span class="rel-title"><span class="en">Two employees satisfy both conditions</span><span class="ar" lang="ar" dir="rtl">موظفان يحققان الشرطين</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>LNAME</th><th>DNO</th><th>SALARY</th></tr></thead><tbody><tr><td>Franklin</td><td>Wong</td><td class="num">5</td><td class="num">40000</td></tr><tr><td>Ramesh</td><td>Narayan</td><td class="num">5</td><td class="num">38000</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">Wong at 40000 and Narayan at 38000. Smith at exactly 30000 does not qualify.</span><span class="ar" lang="ar" dir="rtl">وونغ بـ ٤٠٠٠٠ ونارايان بـ ٣٨٠٠٠. وسميث بـ ٣٠٠٠٠ بالضبط لا يستحق.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT FNAME, LNAME, DNO, SALARY FROM EMPLOYEE WHERE DNO = 5 AND SALARY > 30000;</code></pre></details></figure>
+      <div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Two rows, and the same answer as <span class="ra"><span class="op">σ</span><sub>DNO=5 AND SALARY&gt;30000</sub></span>, because a cascade of selections equals one selection with the conditions ANDed.</span>
+        <span class="ar" lang="ar" dir="rtl">صفان، وهي الإجابة نفسها التي تعطيها <span class="ra"><span class="op">σ</span><sub>DNO=5 AND SALARY&gt;30000</sub></span>، لأن تسلسل الاختيارات يساوي اختيارًا واحدًا بشروط موصولة بـ AND.</span></p></div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">4</span><span class="ex-q"><span class="en">Why is <span class="ra"><span class="op">π</span><sub>DNO</sub>(<span class="rel">EMPLOYEE</span>)</span> not commutative with <span class="ra"><span class="op">π</span><sub>LNAME</sub></span>?</span><span class="ar" lang="ar" dir="rtl">لماذا لا تكون <span class="ra"><span class="op">π</span><sub>DNO</sub>(<span class="rel">EMPLOYEE</span>)</span> تبديلية مع <span class="ra"><span class="op">π</span><sub>LNAME</sub></span>؟</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en">Because projection removes columns for good. <span class="ra"><span class="op">π</span><sub>LNAME</sub>(<span class="op">π</span><sub>DNO</sub>(R))</span> asks for a column the inner projection already dropped, so it is undefined. Projections compose only when the inner list contains everything the outer one needs.</span>
+      <span class="ar" lang="ar" dir="rtl">لأن الإسقاط يحذف الأعمدة نهائيًا. فـ <span class="ra"><span class="op">π</span><sub>LNAME</sub>(<span class="op">π</span><sub>DNO</sub>(R))</span> يطلب عمودًا حذفه الإسقاط الداخلي، فهو غير معرّف. والإسقاطات تتراكب فقط عندما تحتوي القائمة الداخلية كل ما تحتاجه الخارجية.</span></p></div></div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">5</span><span class="ex-q"><span class="en">Express <span class="ra">R <span class="op">∩</span> S</span> using only the complete set of operations.</span><span class="ar" lang="ar" dir="rtl">عبّر عن <span class="ra">R <span class="op">∩</span> S</span> باستخدام المجموعة الكاملة من العمليات فقط.</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en"><span class="ra">R <span class="op">∩</span> S = (R <span class="op">∪</span> S) <span class="op">−</span> ((R <span class="op">−</span> S) <span class="op">∪</span> (S <span class="op">−</span> R))</span>. Everything in either, minus everything in exactly one. The same reduction is why the join can be written as a product plus a selection.</span>
+      <span class="ar" lang="ar" dir="rtl"><span class="ra">R <span class="op">∩</span> S = (R <span class="op">∪</span> S) <span class="op">−</span> ((R <span class="op">−</span> S) <span class="op">∪</span> (S <span class="op">−</span> R))</span>. كل ما في أي منهما، ناقص كل ما في أحدهما فقط. والاختصار نفسه هو سبب إمكان كتابة الربط ضربًا زائد اختيار.</span></p></div></div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">6</span><span class="ex-q"><span class="en">A join of a relation with 8 tuples and one with 3 tuples: what is the maximum number of result tuples, and why is the real number usually smaller?</span><span class="ar" lang="ar" dir="rtl">ربط علاقة فيها ٨ صفوف بأخرى فيها ٣: ما أقصى عدد صفوف للناتج، ولماذا العدد الفعلي أصغر عادة؟</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en">24, the size of the product, and it is reached only when every left tuple matches every right tuple, which happens when the join condition is trivially true. A real join condition is selective: it keeps the pairs whose values agree, so the result is generally far smaller.</span>
+      <span class="ar" lang="ar" dir="rtl">٢٤، وهو حجم الضرب، ولا يُبلغ إلا عندما يطابق كل صف يسار كل صف يمين، وهذا يحدث عندما يكون شرط الربط صحيحًا دائمًا. أما شرط الربط الحقيقي فانتقائي: يحتفظ بالأزواج المتوافقة القيم، فالناتج أصغر بكثير عادة.</span></p></div></div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">7</span><span class="ex-q"><span class="en">Write the algebra for: the names of employees who work on the Computerization project.</span><span class="ar" lang="ar" dir="rtl">اكتب الجبر لـ: أسماء الموظفين الذين يعملون على مشروع Computerization.</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body">
+      <p class="ra-big"><span class="op">π</span><sub>LNAME</sub>(<span class="op">σ</span><sub>PNAME='Computerization'</sub>(<span class="rel">PROJECT</span>) <span class="op">⋈</span><sub>PNUMBER=PNO</sub> <span class="rel">WORKS_ON</span> <span class="op">⋈</span><sub>ESSN=SSN</sub> <span class="rel">EMPLOYEE</span>)</p>
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">answer</span><span class="rel-title"><span class="en">Three employees</span><span class="ar" lang="ar" dir="rtl">ثلاثة موظفين</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>LNAME</th></tr></thead><tbody><tr><td>Wong</td></tr><tr><td>Jabbar</td></tr><tr><td>Zelaya</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">3 rows</span><span class="en">Three relations, two join conditions, one selection, one projection.</span><span class="ar" lang="ar" dir="rtl">ثلاث علاقات وشرطا ربط واختيار واحد وإسقاط واحد.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT E.LNAME
+FROM   PROJECT P
+JOIN   WORKS_ON W ON P.PNUMBER = W.PNO
+JOIN   EMPLOYEE E ON W.ESSN = E.SSN
+WHERE  P.PNAME = 'Computerization';</code></pre></details></figure>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">8</span><span class="ex-q"><span class="en">What is the difference between <code class="ic">WHERE</code> and <code class="ic">HAVING</code>?</span><span class="ar" lang="ar" dir="rtl">ما الفرق بين <code class="ic">WHERE</code> و <code class="ic">HAVING</code>؟</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en">WHERE filters rows before grouping; HAVING filters groups after it, so HAVING is the only place an aggregate condition can live. A query with no GROUP BY has one group, and HAVING can still be used on it.</span>
+      <span class="ar" lang="ar" dir="rtl">WHERE يرشّح الصفوف قبل التجميع؛ و HAVING يرشّح المجموعات بعده، فهو المكان الوحيد الذي يمكن أن يوجد فيه شرط على دالة تجميع. والاستعلام بلا GROUP BY له مجموعة واحدة، ويمكن استخدام HAVING عليها.</span></p></div></div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">9</span><span class="ex-q"><span class="en">In Oracle, you INSERT a row, then run <code class="ic">CREATE TABLE x (a NUMBER);</code>, then ROLLBACK. Is the row gone?</span><span class="ar" lang="ar" dir="rtl">في أوراكل، أدخلت صفًا ثم نفّذت <code class="ic">CREATE TABLE x (a NUMBER);</code> ثم ROLLBACK. هل ذهب الصف؟</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en">No. The CREATE TABLE is DDL, so it committed the INSERT on the way in. The ROLLBACK has nothing left to undo. In SQLite the same sequence would remove both the row and the table, because DDL there is part of the transaction.</span>
+      <span class="ar" lang="ar" dir="rtl">لا. فأمر CREATE TABLE هو DDL، فثبّت الإدخال أثناء تنفيذه. ولم يبقَ للتراجع شيء يلغيه. وفي SQLite كان التسلسل نفسه سيزيل الصف والجدول معًا، لأن DDL هناك جزء من المعاملة.</span></p></div></div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">10</span><span class="ex-q"><span class="en">Which operation do you need for "employees who work on all projects in Stafford", and why is a selection not enough?</span><span class="ar" lang="ar" dir="rtl">أي عملية تحتاج لـ«الموظفين الذين يعملون على كل مشروعات Stafford»، ولماذا لا يكفي الاختيار؟</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en">Division. A selection judges one row at a time, and "works on all of them" is a statement about a set of rows belonging to one employee. Division compares the set of projects an employee covers against the set the question requires, and it returns the employees whose coverage is a superset.</span>
+      <span class="ar" lang="ar" dir="rtl">القسمة. فالاختيار يحكم على صف واحد في كل مرة، و«يعمل على كلها» عبارة عن مجموعة صفوف تخص موظفًا واحدًا. والقسمة تقارن مجموعة المشروعات التي يغطيها الموظف بالمجموعة التي يطلبها السؤال، وتعيد الموظفين الذين تغطيتهم تشمل المطلوب.</span></p></div></div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">11</span><span class="ex-q"><span class="en">Write the SQL for the number of employees per department, sorted from most to fewest, showing only departments with more than one employee.</span><span class="ar" lang="ar" dir="rtl">اكتب SQL لعدد الموظفين في كل قسم، مرتبًا من الأكثر إلى الأقل، مع إظهار الأقسام التي فيها أكثر من موظف فقط.</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body">
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">answer</span><span class="rel-title"><span class="en">Every department with more than one employee, largest first</span><span class="ar" lang="ar" dir="rtl">كل قسم فيه أكثر من موظف، الأكبر أولًا</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPARTMENT_ID</th><th>EMPLOYEES</th></tr></thead><tbody><tr><td class="num">110</td><td class="num">7</td></tr><tr><td class="num">60</td><td class="num">5</td></tr><tr><td class="num">30</td><td class="num">3</td></tr><tr><td class="num">80</td><td class="num">3</td></tr><tr><td class="num">90</td><td class="num">3</td></tr><tr><td class="num">20</td><td class="num">2</td></tr><tr><td class="num">50</td><td class="num">2</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">7 rows</span><span class="en">HAVING removed the single-employee departments after the grouping, so department 10 (Whalen alone) is gone.</span><span class="ar" lang="ar" dir="rtl">أزال HAVING أقسام الموظف الواحد بعد التجميع، فذهب القسم ١٠ (ويلين وحدها).</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DEPARTMENT_ID, COUNT(*) AS EMPLOYEES
+FROM   EMPLOYEES
+GROUP  BY DEPARTMENT_ID
+HAVING COUNT(*) > 1
+ORDER  BY EMPLOYEES DESC, DEPARTMENT_ID;</code></pre></details></figure>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">12</span><span class="ex-q"><span class="en">What does <code class="ic">ON DELETE SET NULL</code> do, and what must be true of the child column for it to work?</code></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en">It converts the dependent foreign key values to NULL when the parent row is deleted, instead of deleting the child rows or refusing the delete. The child column must allow NULL, or the delete fails anyway: the action cannot write a value the column forbids.</span>
+      <span class="ar" lang="ar" dir="rtl">يحوّل قيم المفتاح الخارجي التابعة إلى NULL عند حذف صف الأب، بدلًا من حذف صفوف الابن أو رفض الحذف. ويجب أن يقبل عمود الابن NULL، وإلا فشل الحذف رغم ذلك: فالإجراء لا يستطيع كتابة قيمة يمنعها العمود.</span></p></div></div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">13</span><span class="ex-q"><span class="en">Why does <code class="ic">π</code> remove duplicates but <code class="ic">SELECT col</code> does not?</code></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en">Because a relation is a set of tuples, and a set cannot contain the same element twice, so the algebra has no choice. SQL tables are bags by default, which keeps duplicates and makes counting and averaging cheaper. DISTINCT is how you ask SQL for the algebra's behaviour.</span>
+      <span class="ar" lang="ar" dir="rtl">لأن العلاقة مجموعة صفوف، والمجموعة لا تحتوي العنصر نفسه مرتين، فليس للجبر خيار. أما جداول SQL فأكياس افتراضيًا، تحتفظ بالتكرار وتجعل العدّ والمتوسط أرخص. و DISTINCT هي طريقتك لطلب سلوك الجبر من SQL.</span></p></div></div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">14</span><span class="ex-q"><span class="en">Which of the five constraints can be written only at table level, and why?</span><span class="ar" lang="ar" dir="rtl">أي القيود الخمسة لا يُكتب إلا على مستوى الجدول، ولماذا؟</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en">None of them, individually: all five can be column-level when they involve one column. The table level becomes compulsory as soon as a constraint spans more than one column, which happens with a composite primary key, a composite foreign key, or a composite unique key.</span>
+      <span class="ar" lang="ar" dir="rtl">لا شيء منها بمفرده: الخمسة كلها يمكن أن تكون على مستوى العمود إذا تعلقت بعمود واحد. ويصبح مستوى الجدول إلزاميًا بمجرد أن يمتد القيد على أكثر من عمود، وهذا يحدث في المفتاح الأساسي المركّب أو المفتاح الخارجي المركّب أو المفتاح الفريد المركّب.</span></p></div></div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">15</span><span class="ex-q"><span class="en">One sentence each: what does a view hold, what does an index hold, and what does a sequence hold?</span><span class="ar" lang="ar" dir="rtl">بجملة لكل: ماذا يحمل العرض، وماذا يحمل الفهرس، وماذا يحمل التسلسل؟</span></span><span class="ex-mark">answer</span></summary>
+    <div class="ex-body"><div class="box note"><p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+      <p class="p" style="margin-bottom:0"><span class="en">A view holds a query definition. An index holds a sorted copy of values already in a table, kept for speed. A sequence holds a counter. Only the table holds the rows.</span>
+      <span class="ar" lang="ar" dir="rtl">العرض يحمل تعريف استعلام. والفهرس يحمل نسخة مرتبة من قيم موجودة أصلًا في جدول، تُحفظ للسرعة. والتسلسل يحمل عدّادًا. والجدول وحده يحمل الصفوف.</span></p></div></div>
+  </details>
+</section>
+
+<section class="sec-block">
+  <h2 class="sec-h"><span class="sec-num">6</span> Where the material comes from<span class="ar" lang="ar" dir="rtl">من أين جاءت المادة</span></h2>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>Source</th><th>Pages</th><th>Lessons here</th></tr></thead>
+    <tbody>
+      <tr><td>W7, Introduction to SQL, DDL and DML</td><td>3 to 7</td><td>S01</td></tr>
+      <tr><td>W7, Using DDL statements</td><td>9 to 18</td><td>S02</td></tr>
+      <tr><td>W7, Constraints</td><td>19 to 34</td><td>S03</td></tr>
+      <tr><td>W7, ALTER TABLE and DROP TABLE</td><td>35 to 40</td><td>S04</td></tr>
+      <tr><td>W7, Manipulating data: INSERT</td><td>42 to 48</td><td>S05</td></tr>
+      <tr><td>W7, UPDATE and DELETE</td><td>49 to 54</td><td>S06</td></tr>
+      <tr><td>W7, Transactions</td><td>55 to 63</td><td>S07</td></tr>
+      <tr><td>Chapter 6, The Relational Algebra</td><td>1 to 8</td><td>R01</td></tr>
+      <tr><td>Chapter 6, SELECT, PROJECT, RENAME</td><td>9 to 20</td><td>R02</td></tr>
+      <tr><td>Chapter 6, Set theory operations</td><td>21 to 32</td><td>R03</td></tr>
+      <tr><td>Chapter 6, JOIN</td><td>33 to 42</td><td>R04</td></tr>
+      <tr><td>Chapter 6, DIVISION</td><td>listed in the outline, worked here</td><td>R05</td></tr>
+      <tr><td>Chapter 6, Aggregates, outer operations</td><td>43 to 50</td><td>R06</td></tr>
+      <tr><td>Chapter 6, Examples of queries</td><td>51 to 52</td><td>R07</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="sandbox.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">SB</span><span class="en">SQL Sandbox</span><span class="pg-ar" lang="ar" dir="rtl">متجر SQL</span></span></a>
+  <a class="pg next" href="index.html"><span class="pg-k"><span class="en">Back to</span><span class="ar" lang="ar" dir="rtl">رجوع إلى</span></span><span class="pg-t"><span class="en">Home</span><span class="pg-ar" lang="ar" dir="rtl">الرئيسية</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

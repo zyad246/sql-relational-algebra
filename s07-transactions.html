@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="COMMIT, ROLLBACK, SAVEPOINT, and the commits you did not ask for.">
+<title>Transactions · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="s07-transactions.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item is-current" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t1">Track 1 · Lesson 07</span><span class="en">W7 lecture, pages 55 to 63</span><span class="ar" lang="ar" dir="rtl">محاضرة W7، الصفحات ٥٥ إلى ٦٣</span></p>
+  <h1 class="lab-title"><span class="en">Transactions</span><span class="ar h1-ar" lang="ar" dir="rtl">المعاملات</span></h1>
+  <p class="lead"><span class="en">A transaction is a collection of DML statements that form one logical unit of work. It begins when the first DML statement runs and ends at COMMIT, at ROLLBACK, at a DDL statement, or when you close the tool. This lesson makes each of those endings happen and shows what survives.</span>
+  <span class="ar" lang="ar" dir="rtl">المعاملة مجموعة أوامر DML تشكّل وحدة عمل منطقية واحدة. تبدأ عند تنفيذ أول أمر DML وتنتهي بـ COMMIT أو ROLLBACK أو عند أمر DDL أو عند إغلاق الأداة. هذا الدرس يجعل كل نهاية من هذه تحدث، ويُظهر ما يبقى.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">What starts and ends a transaction</span><span class="ar" lang="ar" dir="rtl">ما يبدأ المعاملة وما ينهيها</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">ROLLBACK</span><span class="ar" lang="ar" dir="rtl">التراجع</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">COMMIT</span><span class="ar" lang="ar" dir="rtl">التثبيت</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">SAVEPOINT</span><span class="ar" lang="ar" dir="rtl">نقاط الحفظ</span></a></li>
+    <li><a href="#s5"><span class="toc-n">5</span><span class="en">The commit you did not ask for</span><span class="ar" lang="ar" dir="rtl">التثبيت الذي لم تطلبه</span></a></li>
+    <li><a href="#ex"><span class="toc-n">6</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> What starts and ends a transaction<span class="ar" lang="ar" dir="rtl">ما يبدأ المعاملة وما ينهيها</span></h2>
+  <p class="p"><span class="en">A database transaction consists of one of three things: DML statements that constitute one consistent change to the data, one DDL statement, or one DCL statement. It begins with the first DML statement and ends with one of these events: a COMMIT or ROLLBACK, the execution of a DDL or DCL statement (an automatic commit), the user exiting SQL Developer or SQL*Plus, or a system crash.</span>
+  <span class="ar" lang="ar" dir="rtl">تتكون المعاملة من أحد ثلاثة: أوامر DML تشكّل تغييرًا متسقًا واحدًا في البيانات، أو أمر DDL واحد، أو أمر DCL واحد. وتبدأ بأول أمر DML وتنتهي بأحد هذه الأحداث: COMMIT أو ROLLBACK، أو تنفيذ أمر DDL أو DCL (تثبيت تلقائي)، أو خروج المستخدم من SQL Developer أو SQL*Plus، أو انهيار النظام.</span></p>
+  <p class="p"><span class="en">COMMIT and ROLLBACK are the two advantages the lecture names: they ensure data consistency, let you preview data changes before making them permanent, and let you group logically related operations.</span>
+  <span class="ar" lang="ar" dir="rtl">و COMMIT و ROLLBACK هما الميزتان التي تذكرها المحاضرة: يضمنان اتساق البيانات، ويتيحان معاينة تغييرات البيانات قبل تثبيتها، ويسمحان بتجميع العمليات المترابطة منطقيًا.</span></p>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> ROLLBACK<span class="ar" lang="ar" dir="rtl">التراجع</span></h2>
+  <p class="p"><span class="en">Do the update, look at it, then take it back. The middle SELECT inside the transaction shows the new value because the transaction can see its own work; the last SELECT shows the old value because the rollback undid it.</span>
+  <span class="ar" lang="ar" dir="rtl">نفّذ التعديل، وانظر إليه، ثم ارجعه. الاستعلام الأوسط داخل المعاملة يُظهر القيمة الجديدة لأن المعاملة ترى عملها؛ والاستعلام الأخير يُظهر القيمة القديمة لأن التراجع ألغاه.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">rollback-demo.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE TRANS_DEMO AS SELECT * FROM EMPLOYEES;
+
+SELECT EMPLOYEE_ID, SALARY FROM TRANS_DEMO WHERE EMPLOYEE_ID = 100;
+
+BEGIN;
+UPDATE TRANS_DEMO SET SALARY = 99999 WHERE EMPLOYEE_ID = 100;
+SELECT EMPLOYEE_ID, SALARY AS INSIDE_THE_TRANSACTION FROM TRANS_DEMO WHERE EMPLOYEE_ID = 100;
+ROLLBACK;
+
+SELECT EMPLOYEE_ID, SALARY AS AFTER_ROLLBACK FROM TRANS_DEMO WHERE EMPLOYEE_ID = 100;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">3 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>SALARY</th></tr></thead><tbody><tr><td class="num">100</td><td class="num">24000</td></tr></tbody></table></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>INSIDE_THE_TRANSACTION</th></tr></thead><tbody><tr><td class="num">100</td><td class="num">99999</td></tr></tbody></table></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>AFTER_ROLLBACK</th></tr></thead><tbody><tr><td class="num">100</td><td class="num">24000</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">24000, then 99999, then 24000 again. Nothing was lost and nothing was kept: the rollback wrote the old values back. This is the safety net that makes the mistake in lesson 06 survivable, and it only exists while the transaction is open.</span>
+  <span class="ar" lang="ar" dir="rtl">٢٤٠٠٠ ثم ٩٩٩٩٩ ثم ٢٤٠٠٠ مرة أخرى. لم يُفقد شيء ولم يُحتفظ بشيء: التراجع أعاد القيم القديمة. وهذه هي شبكة الأمان التي تجعل خطأ الدرس ٠٦ قابلًا للنجاة، وهي موجودة فقط ما دامت المعاملة مفتوحة.</span></p>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> COMMIT<span class="ar" lang="ar" dir="rtl">التثبيت</span></h2>
+  <p class="p"><span class="en">The same shape, ending differently. This time the change survives the end of the transaction, and a rollback afterwards cannot bring it back.</span>
+  <span class="ar" lang="ar" dir="rtl">الشكل نفسه، ونهاية مختلفة. هذه المرة يبقى التغيير بعد انتهاء المعاملة، ولا يمكن لتراجع لاحق أن يعيده.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">commit-demo.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>BEGIN;
+INSERT INTO TRANS_DEMO (EMPLOYEE_ID, LAST_NAME, SALARY, DEPARTMENT_ID)
+VALUES (900, 'Committed', 5000, 90);
+COMMIT;
+
+SELECT EMPLOYEE_ID, LAST_NAME, SALARY FROM TRANS_DEMO WHERE EMPLOYEE_ID = 900;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>LAST_NAME</th><th>SALARY</th></tr></thead><tbody><tr><td class="num">900</td><td>Committed</td><td class="num">5000</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Now try to take it back. The transaction ended at the COMMIT, so there is nothing open to roll back, and the engine says exactly that.</span>
+  <span class="ar" lang="ar" dir="rtl">والآن حاول أن ترجعه. انتهت المعاملة عند COMMIT، فلا شيء مفتوح ليُلغى، والمحرك يقول ذلك بصراحة.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">after-commit-rollback.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>ROLLBACK;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">cannot rollback - no transaction is active</pre></div></figure>
+
+  <p class="p"><span class="en">Oracle would not raise that error: a ROLLBACK with no open transaction simply reports that it is done, because there is nothing to do. SQLite tells you instead. Either way the row below survives, and that is the point.</span>
+  <span class="ar" lang="ar" dir="rtl">أوراكل لا تطلق هذا الخطأ: فالتراجع بلا معاملة مفتوحة يبلّغ فقط بأنه تم، لأنه لا يوجد ما يُفعل. أما SQLite فتخبرك. وفي الحالتين يبقى الصف أدناه، وهذا هو المقصود.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">after-commit-count.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>SELECT COUNT(*) AS STILL_THERE FROM TRANS_DEMO WHERE EMPLOYEE_ID = 900;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>STILL_THERE</th></tr></thead><tbody><tr><td class="num">1</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">The row is still there, because the COMMIT had already ended the transaction and made the insert permanent. A rollback only reaches back to the start of the current transaction, and there is no current transaction any more.</span>
+  <span class="ar" lang="ar" dir="rtl">الصف ما زال موجودًا، لأن COMMIT كان قد أنهى المعاملة وجعل الإدخال دائمًا. فالتراجع لا يصل إلا إلى بداية المعاملة الحالية، ولا توجد معاملة حالية بعد الآن.</span></p>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> SAVEPOINT<span class="ar" lang="ar" dir="rtl">نقاط الحفظ</span></h2>
+  <p class="p"><span class="en">A savepoint is a marker inside the current transaction. You create it with SAVEPOINT, and you go back to it with ROLLBACK TO SAVEPOINT, which undoes only the work done after the marker. The lecture's diagram shows one transaction with two savepoints and three possible rollbacks.</span>
+  <span class="ar" lang="ar" dir="rtl">نقطة الحفظ علامة داخل المعاملة الحالية. تُنشئها بـ SAVEPOINT، وتعود إليها بـ ROLLBACK TO SAVEPOINT، وهو يلغي فقط العمل الذي جرى بعد العلامة. ويوضح رسم المحاضرة معاملة واحدة فيها نقطتا حفظ وثلاثة تراجعات ممكنة.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">savepoint-demo.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>BEGIN;
+
+UPDATE TRANS_DEMO SET SALARY = 1000 WHERE EMPLOYEE_ID = 100;
+SAVEPOINT update_done;
+
+UPDATE TRANS_DEMO SET SALARY = 2000 WHERE EMPLOYEE_ID = 101;
+ROLLBACK TO SAVEPOINT update_done;
+
+SELECT EMPLOYEE_ID, SALARY FROM TRANS_DEMO WHERE EMPLOYEE_ID IN (100, 101) ORDER BY EMPLOYEE_ID;
+COMMIT;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>SALARY</th></tr></thead><tbody><tr><td class="num">100</td><td class="num">1000</td></tr><tr><td class="num">101</td><td class="num">17000</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Employee 100 keeps 1000 because that update happened before the marker; employee 101 is back to 17000 because that update happened after it. The transaction is still open after the partial rollback, so the COMMIT at the end keeps the first change. That is the whole use of savepoints: undo part of the work without throwing away all of it.</span>
+  <span class="ar" lang="ar" dir="rtl">يحتفظ الموظف ١٠٠ بـ ١٠٠٠ لأن تعديله جرى قبل العلامة؛ ويعود الموظف ١٠١ إلى ١٧٠٠٠ لأن تعديله جرى بعدها. والمعاملة ما زالت مفتوحة بعد التراجع الجزئي، فيحفظ COMMIT في النهاية التغيير الأول. وهذا هو استخدام نقاط الحفظ كله: إلغاء جزء من العمل دون التخلي عن كله.</span></p>
+</section>
+
+<section class="sec-block" id="s5">
+  <h2 class="sec-h"><span class="sec-num">5</span> The commit you did not ask for<span class="ar" lang="ar" dir="rtl">التثبيت الذي لم تطلبه</span></h2>
+  <p class="p"><span class="en">This is the part of the lecture that costs people data. An automatic commit occurs when a DDL statement is issued, when a DCL statement is issued, and on a normal exit from SQL Developer or SQL*Plus. An automatic rollback occurs on an abnormal termination or a system failure.</span>
+  <span class="ar" lang="ar" dir="rtl">هذا هو الجزء من المحاضرة الذي يكلف الناس بياناتهم. التثبيت التلقائي يحدث عند إصدار أمر DDL، وعند إصدار أمر DCL، وعند الخروج الطبيعي من SQL Developer أو SQL*Plus. والتراجع التلقائي يحدث عند إنهاء غير طبيعي أو فشل النظام.</span></p>
+  <p class="p"><span class="en">In Oracle, then, a CREATE TABLE in the middle of your transaction commits everything you did before it. SQLite does not behave that way: there, DDL is part of the transaction like any other statement. Run the panel below here, read the result, and then read the difference.</span>
+  <span class="ar" lang="ar" dir="rtl">إذن في أوراكل، أمر CREATE TABLE في وسط معاملتك يُثبّت كل ما فعلته قبله. أما SQLite فلا تتصرف هكذا: فيها DDL جزء من المعاملة كأي أمر آخر. شغّل اللوحة أدناه، واقرأ الناتج، ثم اقرأ الفرق.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">ddl-in-transaction.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>BEGIN;
+
+INSERT INTO TRANS_DEMO (EMPLOYEE_ID, LAST_NAME, SALARY, DEPARTMENT_ID)
+VALUES (901, 'HalfDone', 5000, 90);
+
+CREATE TABLE TRANSIENT (ID INTEGER);
+
+ROLLBACK;
+
+SELECT COUNT(*) AS INSERT_SURVIVED FROM TRANS_DEMO WHERE EMPLOYEE_ID = 901;
+SELECT COUNT(*) AS TABLE_SURVIVED FROM sqlite_master WHERE name = 'TRANSIENT';</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>INSERT_SURVIVED</th></tr></thead><tbody><tr><td class="num">0</td></tr></tbody></table></div><div class="table-wrap"><table class="tbl"><thead><tr><th>TABLE_SURVIVED</th></tr></thead><tbody><tr><td class="num">0</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Both counts are 0 here: the insert was undone and the table was undone, because in SQLite the CREATE TABLE joined the transaction instead of committing it. In Oracle the first count would be 1 and the table would exist, because the CREATE TABLE would have committed the insert and then been its own transaction. Same statements, different rule, and the exam asks about Oracle's rule.</span>
+  <span class="ar" lang="ar" dir="rtl">العددان صفر هنا: أُلغي الإدخال وأُلغي الجدول، لأن CREATE TABLE في SQLite انضم إلى المعاملة بدلًا من تثبيتها. أما في أوراكل فسيكون العدد الأول ١ والجدول موجودًا، لأن CREATE TABLE كان سيثبّت الإدخال ثم يصبح معاملة مستقلة. الأوامر نفسها والقاعدة مختلفة، والامتحان يسأل عن قاعدة أوراكل.</span></p>
+
+  <div class="box hint">
+    <p class="box-title"><span class="en">The habit this buys you</span><span class="ar" lang="ar" dir="rtl">العادة التي يمنحها لك هذا</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">Before you run any DDL in Oracle, commit or roll back whatever you have open, on purpose, so that you know what is being committed. The database will do it for you either way; the difference is whether you decided it.</span>
+    <span class="ar" lang="ar" dir="rtl">قبل أن تنفّذ أي DDL في أوراكل، ثبّت أو ارجع عن كل ما هو مفتوح عندك، عن قصد، حتى تعرف ما الذي يُثبَّت. فقاعدة البيانات ستفعلها لك في الحالتين؛ والفرق أنك قررت.</span></p>
+  </div>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">6</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">Insert two rows, save the first one with a savepoint, insert a third, then roll back to the savepoint. How many of the three rows are in the table, and are they committed?</span><span class="ar" lang="ar" dir="rtl">أدخل صفين، واحفظ الأول بنقطة حفظ، ثم أدخل ثالثًا، ثم ارجع إلى نقطة الحفظ. كم صفًا من الثلاثة في الجدول، وهل هي مثبّتة؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="cb"><div class="cb-bar"><span class="cb-name">ex-savepoint.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE SP_TEST (ID INTEGER PRIMARY KEY, NOTE TEXT);
+
+BEGIN;
+INSERT INTO SP_TEST VALUES (1, 'first');
+SAVEPOINT after_first;
+INSERT INTO SP_TEST VALUES (2, 'second');
+INSERT INTO SP_TEST VALUES (3, 'third');
+ROLLBACK TO SAVEPOINT after_first;
+
+SELECT * FROM SP_TEST;
+COMMIT;
+SELECT COUNT(*) AS AFTER_COMMIT FROM SP_TEST;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>ID</th><th>NOTE</th></tr></thead><tbody><tr><td class="num">1</td><td>first</td></tr></tbody></table></div><div class="table-wrap"><table class="tbl"><thead><tr><th>AFTER_COMMIT</th></tr></thead><tbody><tr><td class="num">1</td></tr></tbody></table></div></div></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">One row, id 1. Both later inserts were undone by the partial rollback, and the transaction stayed open, so at that moment nothing was committed. The COMMIT at the end then made that single row permanent. The count after the commit is 1 as well, which is the proof that the row was already in the table and only needed committing.</span>
+        <span class="ar" lang="ar" dir="rtl">صف واحد، المعرّف ١. كلا الإدخالين المتأخرين أُلغي بالتراجع الجزئي، والمعاملة بقيت مفتوحة، فلم يكن شيء مثبّتًا في تلك اللحظة. ثم جعل COMMIT في النهاية ذلك الصف الواحد دائمًا. والعدد بعد التثبيت ١ أيضًا، وهذا إثبات أن الصف كان في الجدول بالفعل وكان يحتاج التثبيت فقط.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">In Oracle: you run an INSERT, then an UPDATE, then <code class="ic">CREATE INDEX</code>, then ROLLBACK. What is rolled back?</span><span class="ar" lang="ar" dir="rtl">في أوراكل: نفّذت INSERT ثم UPDATE ثم <code class="ic">CREATE INDEX</code> ثم ROLLBACK. ما الذي يُلغى؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Nothing. The CREATE INDEX is DDL, so it committed the INSERT and the UPDATE on its way in, and it became a transaction of its own which was also committed. The ROLLBACK afterwards finds an empty transaction and has nothing to undo. This is the trap the lecture is warning about, and it is why the habit in section 5 exists.</span>
+        <span class="ar" lang="ar" dir="rtl">لا شيء. أمر CREATE INDEX هو DDL، فثبّت الإدخال والتعديل أثناء تنفيذه، وصار معاملة مستقلة مثبّتة أيضًا. ثم يجد ROLLBACK بعده معاملة فارغة ولا شيء يلغيه. وهذا هو الفخ الذي تحذّر منه المحاضرة، ولهذا توجد العادة في القسم ٥.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">Why does a transaction that is never committed disappear when the tool closes abnormally, but stay when you exit normally?</span><span class="ar" lang="ar" dir="rtl">لماذا تختفي معاملة لم تُثبّت عند إغلاق الأداة بشكل غير طبيعي، وتبقى عند الخروج الطبيعي؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Because a normal exit is defined as an automatic commit, and an abnormal termination is defined as an automatic rollback. The rule is about the session ending cleanly, not about the data: SQL Developer closes, the session ends normally, and the server commits what the session still had open. A crash ends the session without that handshake, so the server rolls the open transaction back.</span>
+        <span class="ar" lang="ar" dir="rtl">لأن الخروج الطبيعي معرّف كتثبيت تلقائي، والإنهاء غير الطبيعي معرّف كتراجع تلقائي. والقاعدة عن انتهاء الجلسة بشكل سليم لا عن البيانات: SQL Developer تُغلق، فتنتهي الجلسة طبيعيًا، فيثبّت الخادم ما بقي مفتوحًا في الجلسة. أما الانهيار فينهي الجلسة دون هذه المصافحة، فيرجع الخادم المعاملة المفتوحة.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="s06-update-delete.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">06</span><span class="en">UPDATE and DELETE</span><span class="pg-ar" lang="ar" dir="rtl">التعديل والحذف</span></span></a>
+  <a class="pg next" href="r01-overview.html"><span class="pg-k"><span class="en">Next track</span><span class="ar" lang="ar" dir="rtl">المسار التالي</span></span><span class="pg-t"><span class="pg-n">R01</span><span class="en">The Idea of an Algebra</span><span class="pg-ar" lang="ar" dir="rtl">فكرة الجبر</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

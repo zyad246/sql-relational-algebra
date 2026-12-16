@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Theta join, equijoin and natural join, and the SQL for each.">
+<title>Joins · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="r04-joins.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item is-current" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t2">Track 2 · Lesson 04</span><span class="en">Chapter 6, pages 33 to 42</span><span class="ar" lang="ar" dir="rtl">الفصل ٦، الصفحات ٣٣ إلى ٤٢</span></p>
+  <h1 class="lab-title"><span class="en">Joins</span><span class="ar h1-ar" lang="ar" dir="rtl">الربط</span></h1>
+  <p class="lead"><span class="en">The product puts two relations side by side; a selection keeps the pairs that belong together. A join is those two steps in one operation, and it is the operation that makes a relational database more than a pile of separate tables.</span>
+  <span class="ar" lang="ar" dir="rtl">الضرب يضع علاقتين جنبًا إلى جنب؛ والاختيار يحتفظ بالأزواج المترابطة. والربط هاتان الخطوتان في عملية واحدة، وهو العملية التي تجعل قاعدة البيانات العلائقية أكثر من كومة جداول منفصلة.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">The join, defined from the product</span><span class="ar" lang="ar" dir="rtl">الربط، معرّفًا من الضرب</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">Theta join and equijoin</span><span class="ar" lang="ar" dir="rtl">ربط ثيتا وربط التساوي</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">Natural join</span><span class="ar" lang="ar" dir="rtl">الربط الطبيعي</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">Joining a relation to itself</span><span class="ar" lang="ar" dir="rtl">ربط العلاقة بنفسها</span></a></li>
+    <li><a href="#ex"><span class="toc-n">5</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> The join, defined from the product<span class="ar" lang="ar" dir="rtl">الربط، معرّفًا من الضرب</span></h2>
+  <p class="p"><span class="en">The sequence CARTESIAN PRODUCT followed by SELECT is used so commonly to identify related tuples from two relations that it has its own operation. A join combines that sequence into one, and the lecture calls it very important for any relational database with more than a single relation, because it is how you combine related tuples from various relations.</span>
+  <span class="ar" lang="ar" dir="rtl">تسلسل الضرب الديكارتي ثم الاختيار يُستخدم كثيرًا لتحديد الصفوف المترابطة من علاقتين حتى صارت له عملية خاصة. والربط يجمع ذلك التسلسل في عملية واحدة، وتصفه المحاضرة بأنه مهم جدًا لأي قاعدة بيانات علائقية فيها أكثر من علاقة، لأنه طريقك إلى جمع الصفوف المترابطة من علاقات متعددة.</span></p>
+  <p class="p"><span class="en">The general form on R(A1 … An) and S(B1 … Bm) is <span class="ra">R <span class="op">⋈</span><sub>&lt;join condition&gt;</sub> S</span>, where R and S can be any relations, including results of earlier expressions. The result has degree n + m, attributes A1 … An, B1 … Bm in that order, and one tuple for each pair that satisfies the condition, so it generally holds fewer tuples than nR * nS.</span>
+  <span class="ar" lang="ar" dir="rtl">الصيغة العامة على R(A1 … An) و S(B1 … Bm) هي <span class="ra">R <span class="op">⋈</span><sub>&lt;join condition&gt;</sub> S</span>، حيث R و S أي علاقتين، بما في ذلك نتائج تعبيرات سابقة. وللناتج درجة n + m، وسمات A1 … An ثم B1 … Bm بهذا الترتيب، وصف واحد لكل زوج يحقق الشرط، فعدد صفوفه عمومًا أقل من nR * nS.</span></p>
+  <p class="ra-big">R <span class="op">⋈</span><sub>cond</sub> S &nbsp;=&nbsp; <span class="op">σ</span><sub>cond</sub>(R <span class="op">×</span> S)</p>
+  <p class="p"><span class="en">The lecture's example retrieves the name of the manager of each department. The manager's name is in <code class="ic">EMPLOYEE</code>; the link is the department's <code class="ic">MGRSSN</code> matching the employee's <code class="ic">SSN</code>.</span>
+  <span class="ar" lang="ar" dir="rtl">مثال المحاضرة يسترجع اسم مدير كل قسم. اسم المدير في <code class="ic">EMPLOYEE</code>، والرابط هو <code class="ic">MGRSSN</code> في القسم مطابقًا لـ <code class="ic">SSN</code> في الموظف.</span></p>
+  <p class="ra-big">DEPT_MGR <span class="op">←</span> <span class="rel">DEPARTMENT</span> <span class="op">⋈</span><sub>MGRSSN=SSN</sub> <span class="rel">EMPLOYEE</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">⋈</span><span class="rel-title"><span class="en">DEPT_MGR: three departments, three managers, and the two key columns are identical</span><span class="ar" lang="ar" dir="rtl">DEPT_MGR: ثلاثة أقسام وثلاثة مديرين، والعمودان المفتاحيان متطابقان</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>DNAME</th><th>MGRSSN</th><th>FNAME</th><th>LNAME</th><th>SSN</th><th>SALARY</th></tr></thead><tbody><tr><td>Administration</td><td>987654321</td><td>Jennifer</td><td>Wallace</td><td>987654321</td><td class="num">43000</td></tr><tr><td>Headquarters</td><td>888665555</td><td>James</td><td>Borg</td><td>888665555</td><td class="num">55000</td></tr><tr><td>Research</td><td>333445555</td><td>Franklin</td><td>Wong</td><td>333445555</td><td class="num">40000</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">3 rows</span><span class="en">MGRSSN and SSN agree in every row, which is exactly what the join condition asked for.</span><span class="ar" lang="ar" dir="rtl">MGRSSN و SSN متساويان في كل صف، وهذا بالضبط ما طلبه شرط الربط.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT D.DNAME, D.MGRSSN, E.FNAME, E.LNAME, E.SSN, E.SALARY
+FROM   DEPARTMENT D
+JOIN   EMPLOYEE E ON D.MGRSSN = E.SSN
+ORDER  BY D.DNAME;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Why the result is three rows and not twenty-four: the product made every department pair with every employee, and the condition kept the three pairs where the numbers agree. A join is a product with an opinion.</span>
+  <span class="ar" lang="ar" dir="rtl">لماذا الناتج ثلاثة صفوف لا أربعة وعشرين: صنع الضرب لكل قسم زوجًا مع كل موظف، واحتفظ الشرط بالأزواج الثلاثة التي تتساوى فيها الأرقام. فالربط ضرب له رأي.</span></p>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> Theta join and equijoin<span class="ar" lang="ar" dir="rtl">ربط ثيتا وربط التساوي</span></h2>
+  <p class="p"><span class="en">The general case of join is called a theta join: the condition, called theta, can be any Boolean expression on the attributes of R and S, for example <span class="ra">R.Ai &lt; S.Bj AND (R.Ak = S.Bl OR R.Ap &lt; S.Bq)</span>.</span>
+  <span class="ar" lang="ar" dir="rtl">الحالة العامة للربط تُسمى ربط ثيتا: فالشرط، ويُسمى ثيتا، يمكن أن يكون أي تعبير منطقي على سمات R و S، مثل <span class="ra">R.Ai &lt; S.Bj AND (R.Ak = S.Bl OR R.Ap &lt; S.Bq)</span>.</span></p>
+  <p class="p"><span class="en">Most join conditions are one or more equalities ANDed together, and such a join, where the only comparison operator used is =, is called an equijoin. In the result of an equijoin there are always one or more pairs of attributes that have identical values in every tuple, which is why the same value appears twice in the table above.</span>
+  <span class="ar" lang="ar" dir="rtl">معظم شروط الربط مساواة واحدة أو أكثر موصولة بـ AND، وهذا الربط، حيث معامل المقارنة الوحيد هو =، يُسمى ربط التساوي. وفي ناتج ربط التساوي يوجد دائمًا زوج أو أكثر من السمات بقيم متطابقة في كل صف، ولهذا تظهر القيمة نفسها مرتين في الجدول أعلاه.</span></p>
+
+  <p class="p"><span class="en">An easier theta join, with an inequality instead of an equality: every pair of employees where one earns more than the other. It answers nothing useful, and that is the point: a theta join with a comparison other than equality multiplies rows instead of matching them.</span>
+  <span class="ar" lang="ar" dir="rtl">ربط ثيتا أسهل، بمتباينة بدل المساواة: كل زوج من الموظفين يكسب أحدهما أكثر من الآخر. وهو لا يجيب عن شيء مفيد، وهذا هو المقصود: ربط ثيتا بمقارنة غير المساواة يضاعف الصفوف بدل مطابقتها.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">⋈</span><span class="rel-title"><span class="en">A theta join on a comparison: 25 pairs where one salary beats another</span><span class="ar" lang="ar" dir="rtl">ربط ثيتا على مقارنة: ٢٥ زوجًا يتفوق راتب أحدهما على الآخر</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>EARNER</th><th>HIGHER</th><th>OTHER</th><th>LOWER</th></tr></thead><tbody><tr><td>Borg</td><td class="num">55000</td><td>Wallace</td><td class="num">43000</td></tr><tr><td>Borg</td><td class="num">55000</td><td>Wong</td><td class="num">40000</td></tr><tr><td>Borg</td><td class="num">55000</td><td>Narayan</td><td class="num">38000</td></tr><tr><td>Borg</td><td class="num">55000</td><td>Smith</td><td class="num">30000</td></tr><tr><td>Borg</td><td class="num">55000</td><td>Zelaya</td><td class="num">25000</td></tr><tr><td>Borg</td><td class="num">55000</td><td>English</td><td class="num">25000</td></tr><tr><td>Borg</td><td class="num">55000</td><td>Jabbar</td><td class="num">25000</td></tr><tr><td>Wallace</td><td class="num">43000</td><td>Wong</td><td class="num">40000</td></tr><tr><td>Wallace</td><td class="num">43000</td><td>Narayan</td><td class="num">38000</td></tr><tr><td>Wallace</td><td class="num">43000</td><td>Smith</td><td class="num">30000</td></tr><tr><td>Wallace</td><td class="num">43000</td><td>Zelaya</td><td class="num">25000</td></tr><tr><td>Wallace</td><td class="num">43000</td><td>English</td><td class="num">25000</td></tr><tr><td>Wallace</td><td class="num">43000</td><td>Jabbar</td><td class="num">25000</td></tr><tr><td>Wong</td><td class="num">40000</td><td>Narayan</td><td class="num">38000</td></tr><tr><td>Wong</td><td class="num">40000</td><td>Smith</td><td class="num">30000</td></tr><tr><td>Wong</td><td class="num">40000</td><td>Zelaya</td><td class="num">25000</td></tr><tr><td>Wong</td><td class="num">40000</td><td>English</td><td class="num">25000</td></tr><tr><td>Wong</td><td class="num">40000</td><td>Jabbar</td><td class="num">25000</td></tr><tr><td>Narayan</td><td class="num">38000</td><td>Smith</td><td class="num">30000</td></tr><tr><td>Narayan</td><td class="num">38000</td><td>Zelaya</td><td class="num">25000</td></tr><tr><td>Narayan</td><td class="num">38000</td><td>English</td><td class="num">25000</td></tr><tr><td>Narayan</td><td class="num">38000</td><td>Jabbar</td><td class="num">25000</td></tr><tr><td>Smith</td><td class="num">30000</td><td>Zelaya</td><td class="num">25000</td></tr><tr><td>Smith</td><td class="num">30000</td><td>English</td><td class="num">25000</td></tr><tr><td>Smith</td><td class="num">30000</td><td>Jabbar</td><td class="num">25000</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">25 rows</span><span class="en">Two employees at 25000 do not pair with each other, because the comparison is strict.</span><span class="ar" lang="ar" dir="rtl">موظفان براتب ٢٥٠٠٠ لا يتزاوجان، لأن المقارنة صارمة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT A.LNAME AS EARNER, A.SALARY AS HIGHER,
+       B.LNAME AS OTHER, B.SALARY AS LOWER
+FROM   EMPLOYEE A
+JOIN   EMPLOYEE B ON A.SALARY > B.SALARY
+ORDER  BY A.SALARY DESC, B.SALARY DESC;</code></pre></details></figure>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> Natural join<span class="ar" lang="ar" dir="rtl">الربط الطبيعي</span></h2>
+  <p class="p"><span class="en">A natural join, denoted by <span class="ra">*</span>, was created to get rid of the second, superfluous attribute in an equijoin condition, because one of each pair of identical attributes adds nothing. The standard definition requires the two join attributes, or each pair of corresponding attributes, to have the same name in both relations; if not, a renaming is applied first.</span>
+  <span class="ar" lang="ar" dir="rtl">الربط الطبيعي، ويُرمز له بـ <span class="ra">*</span>، وُجد للتخلص من السمة الثانية الزائدة في شرط ربط التساوي، لأن واحدة من كل زوج متطابق لا تضيف شيئًا. ويشترط التعريف القياسي أن تكون سمتا الربط، أو كل زوج من السمات المتقابلة، بالاسم نفسه في العلاقتين؛ وإلا فتُطبَّق إعادة تسمية أولًا.</span></p>
+  <p class="p"><span class="en">The lecture's example joins <code class="ic">DEPARTMENT</code> and <code class="ic">DEPT_LOCATIONS</code> on <code class="ic">DNUMBER</code>, the only attribute with the same name in both, so the implicit join condition is <code class="ic">DEPARTMENT.DNUMBER = DEPT_LOCATIONS.DNUMBER</code> and the result keeps that column once.</span>
+  <span class="ar" lang="ar" dir="rtl">مثال المحاضرة يربط <code class="ic">DEPARTMENT</code> مع <code class="ic">DEPT_LOCATIONS</code> على <code class="ic">DNUMBER</code>، وهي السمة الوحيدة بالاسم نفسه في الاثنتين، فالشرط الضمني <code class="ic">DEPARTMENT.DNUMBER = DEPT_LOCATIONS.DNUMBER</code> ويحتفظ الناتج بالعمود مرة واحدة.</span></p>
+  <p class="ra-big">DEPT_LOCS <span class="op">←</span> <span class="rel">DEPARTMENT</span> <span class="op">*</span> <span class="rel">DEPT_LOCATIONS</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">*</span><span class="rel-title"><span class="en">DEPARTMENT * DEPT_LOCATIONS: six rows, one DNUMBER column</span><span class="ar" lang="ar" dir="rtl">DEPARTMENT * DEPT_LOCATIONS: ستة صفوف وعمود DNUMBER واحد</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>DNAME</th><th>DNUMBER</th><th>DLOCATION</th></tr></thead><tbody><tr><td>Administration</td><td class="num">4</td><td>Stafford</td></tr><tr><td>Administration</td><td class="num">4</td><td>Sugarland</td></tr><tr><td>Headquarters</td><td class="num">1</td><td>Houston</td></tr><tr><td>Research</td><td class="num">5</td><td>Bellaire</td></tr><tr><td>Research</td><td class="num">5</td><td>Houston</td></tr><tr><td>Research</td><td class="num">5</td><td>Sugarland</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">6 rows</span><span class="en">Research has three locations, so it appears three times. The department name is repeated, which is normal: a relation is a set of tuples, not a tree.</span><span class="ar" lang="ar" dir="rtl">للقسم Research ثلاثة مواقع فيظهر ثلاث مرات. واسم القسم يتكرر، وهذا طبيعي: العلاقة مجموعة صفوف لا شجرة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT D.DNAME, D.DNUMBER, L.DLOCATION
+FROM   DEPARTMENT D
+NATURAL JOIN DEPT_LOCATIONS L
+ORDER  BY D.DNAME, L.DLOCATION;</code></pre></details></figure>
+
+  <p class="p"><span class="en">The lecture's second example is the general rule: <span class="ra">Q <span class="op">←</span> R(A,B,C,D) * S(C,D,E)</span>. The implicit condition includes each pair of same-named attributes ANDed together, so it is <span class="ra">R.C = S.C AND R.D = S.D</span>, and the result keeps only one of each such pair: <span class="ra">Q(A,B,C,D,E)</span>. Degree 4 + 3 − 2 = 5, not 7.</span>
+  <span class="ar" lang="ar" dir="rtl">المثال الثاني في المحاضرة هو القاعدة العامة: <span class="ra">Q <span class="op">←</span> R(A,B,C,D) * S(C,D,E)</span>. الشرط الضمني يشمل كل زوج من السمات المتشابهة الأسماء موصولًا بـ AND، فهو <span class="ra">R.C = S.C AND R.D = S.D</span>، ويحتفظ الناتج بواحدة من كل زوج: <span class="ra">Q(A,B,C,D,E)</span>. فالدرجة ٤ + ٣ − ٢ = ٥ لا ٧.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">*</span><span class="rel-title"><span class="en">Employees with the name of the department they work in</span><span class="ar" lang="ar" dir="rtl">الموظفون مع اسم القسم الذي يعملون فيه</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>LNAME</th><th>DNO</th><th>DNAME</th></tr></thead><tbody><tr><td>James</td><td>Borg</td><td class="num">1</td><td>Headquarters</td></tr><tr><td>Joyce</td><td>English</td><td class="num">5</td><td>Research</td></tr><tr><td>Ahmad</td><td>Jabbar</td><td class="num">4</td><td>Administration</td></tr><tr><td>Ramesh</td><td>Narayan</td><td class="num">5</td><td>Research</td></tr><tr><td>John</td><td>Smith</td><td class="num">5</td><td>Research</td></tr><tr><td>Jennifer</td><td>Wallace</td><td class="num">4</td><td>Administration</td></tr><tr><td>Franklin</td><td>Wong</td><td class="num">5</td><td>Research</td></tr><tr><td>Alicia</td><td>Zelaya</td><td class="num">4</td><td>Administration</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">8 rows</span><span class="en">Eight rows: every employee has a department, and the join found it.</span><span class="ar" lang="ar" dir="rtl">ثمانية صفوف: كل موظف له قسم، والربط وجده.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT E.FNAME, E.LNAME, E.DNO, D.DNAME
+FROM   EMPLOYEE E
+JOIN   DEPARTMENT D ON E.DNO = D.DNUMBER
+ORDER  BY E.LNAME;</code></pre></details></figure>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> Joining a relation to itself<span class="ar" lang="ar" dir="rtl">ربط العلاقة بنفسها</span></h2>
+  <p class="p"><span class="en">Here is why RENAME exists. To show each employee next to their supervisor's name, <code class="ic">EMPLOYEE</code> must be joined to <code class="ic">EMPLOYEE</code>, and the two copies need different names or the attributes become ambiguous. The lecture writes that as a rename of the second copy.</span>
+  <span class="ar" lang="ar" dir="rtl">ولهذا توجد إعادة التسمية. لعرض كل موظف بجوار اسم مشرفه، يجب ربط <code class="ic">EMPLOYEE</code> بـ <code class="ic">EMPLOYEE</code>، وتحتاج النسختان اسمين مختلفين وإلا صارت السمات ملتبسة. وتكتب المحاضرة ذلك كإعادة تسمية للنسخة الثانية.</span></p>
+  <p class="ra-big">SUP <span class="op">←</span> <span class="op">ρ</span><sub>SUP_EMP (SUPER_SSN, SUP_NAME)</sub>(<span class="op">π</span><sub>SSN, LNAME</sub>(<span class="rel">EMPLOYEE</span>))<br>RESULT <span class="op">←</span> <span class="op">π</span><sub>FNAME, LNAME, SUP_NAME</sub>(<span class="rel">EMPLOYEE</span> <span class="op">⋈</span><sub>SUPERSSN=SUPER_SSN</sub> SUP)</p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">⋈ ρ</span><span class="rel-title"><span class="en">Seven employees with their supervisor's name: the top of the company has none</span><span class="ar" lang="ar" dir="rtl">سبعة موظفين مع اسم مشرفهم: رأس الشركة بلا مشرف</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE</th><th>SUPERVISOR</th></tr></thead><tbody><tr><td>Wallace</td><td>Borg</td></tr><tr><td>Wong</td><td>Borg</td></tr><tr><td>Jabbar</td><td>Wallace</td></tr><tr><td>Zelaya</td><td>Wallace</td></tr><tr><td>English</td><td>Wong</td></tr><tr><td>Narayan</td><td>Wong</td></tr><tr><td>Smith</td><td>Wong</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">7 rows</span><span class="en">Borg supervises nobody and has no supervisor, so the inner join drops him. Lesson 06 brings him back with an outer join.</span><span class="ar" lang="ar" dir="rtl">بورغ لا يشرف على أحد ولا مشرف له، فالربط الداخلي يسقطه. والدرس ٠٦ يعيده بربط خارجي.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT E.LNAME AS EMPLOYEE, S.LNAME AS SUPERVISOR
+FROM   EMPLOYEE E
+JOIN   EMPLOYEE S ON E.SUPERSSN = S.SSN
+ORDER  BY S.LNAME, E.LNAME;</code></pre></details></figure>
+
+  <div class="box hint">
+    <p class="box-title"><span class="en">The lesson in one line</span><span class="ar" lang="ar" dir="rtl">الدرس في سطر</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">A join needs three things: two relations, a condition that compares attributes from both, and a reason. If you cannot say which attribute in one table should equal which in the other, you do not have a join yet, you have a product.</span>
+    <span class="ar" lang="ar" dir="rtl">الربط يحتاج ثلاثة: علاقتين، وشرطًا يقارن سمات من الاثنتين، وسببًا. فإن لم تستطع تحديد أي سمة في جدول تساوي أي سمة في الآخر، فليس عندك ربط بعد، بل ضرب.</span></p>
+  </div>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">5</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">Write the join that lists each project's name with the name of the department that controls it.</span><span class="ar" lang="ar" dir="rtl">اكتب الربط الذي يسرد اسم كل مشروع مع اسم القسم الذي يديره.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <p class="ra-big"><span class="op">π</span><sub>PNAME, DNAME</sub>(<span class="rel">PROJECT</span> <span class="op">⋈</span><sub>DNUM=DNUMBER</sub> <span class="rel">DEPARTMENT</span>)</p>
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">answer</span><span class="rel-title"><span class="en">Six projects, and the department each one belongs to</span><span class="ar" lang="ar" dir="rtl">ستة مشروعات، والقسم الذي يتبع له كل واحد</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>PNAME</th><th>DNUM</th><th>DNAME</th></tr></thead><tbody><tr><td>ProductX</td><td class="num">5</td><td>Research</td></tr><tr><td>ProductY</td><td class="num">5</td><td>Research</td></tr><tr><td>ProductZ</td><td class="num">5</td><td>Research</td></tr><tr><td>Computerization</td><td class="num">4</td><td>Administration</td></tr><tr><td>Reorganization</td><td class="num">1</td><td>Headquarters</td></tr><tr><td>Newbenefits</td><td class="num">4</td><td>Administration</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">6 rows</span><span class="en">Project 20 belongs to Headquarters, which is why the answer is not all Research.</span><span class="ar" lang="ar" dir="rtl">المشروع ٢٠ يتبع Headquarters، ولهذا ليست الإجابة كلها Research.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT P.PNAME, P.DNUM, D.DNAME
+FROM   PROJECT P
+JOIN   DEPARTMENT D ON P.DNUM = D.DNUMBER
+ORDER  BY P.PNUMBER;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Why the condition is DNUM = DNUMBER</span><span class="ar" lang="ar" dir="rtl">لماذا الشرط DNUM = DNUMBER</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">PROJECT has no department name, only a number, and the name is in DEPARTMENT. The two attributes have different names, so this is an equijoin, not a natural join: a natural join would find no common attribute name and refuse to do anything.</span>
+        <span class="ar" lang="ar" dir="rtl">PROJECT ليس فيه اسم القسم بل رقمه، والاسم في DEPARTMENT. والسمتان مختلفتا الاسم، فهذا ربط تساوي لا ربط طبيعي: فالربط الطبيعي لن يجد اسمًا مشتركًا ولن يفعل شيئًا.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">Why is <span class="ra">Q <span class="op">←</span> R(A,B,C,D) * S(C,D,E)</span> of degree 5 rather than 7?</span><span class="ar" lang="ar" dir="rtl">لماذا درجة <span class="ra">Q <span class="op">←</span> R(A,B,C,D) * S(C,D,E)</span> خمس لا سبع؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Because C and D have the same names on both sides, so the natural join uses them as the join condition and keeps one copy of each. 4 + 3 attributes, minus the 2 duplicates, is 5. An equijoin would have kept both copies and given 7, which is precisely the superfluous attribute the natural join was invented to remove.</span>
+        <span class="ar" lang="ar" dir="rtl">لأن C و D لهما الاسمان نفسهما في الطرفين، فيستخدمهما الربط الطبيعي شرطًا ويحتفظ بنسخة واحدة من كل. ٤ + ٣ سمة ناقص ٢ مكررة تساوي ٥. أما ربط التساوي فكان سيحتفظ بالنسختين ويعطي ٧، وهي بالضبط السمة الزائدة التي وُجد الربط الطبيعي لإزالتها.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">List the employees who work on the ProductX project, with the hours each one puts in.</span><span class="ar" lang="ar" dir="rtl">اسرد الموظفين العاملين على مشروع ProductX، مع عدد ساعات كل واحد.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <p class="ra-big"><span class="op">π</span><sub>LNAME, HOURS</sub>(<span class="op">σ</span><sub>PNAME='ProductX'</sub>(<span class="rel">PROJECT</span>) <span class="op">⋈</span><sub>PNUMBER=PNO</sub> <span class="rel">WORKS_ON</span> <span class="op">⋈</span><sub>ESSN=SSN</sub> <span class="rel">EMPLOYEE</span>)</p>
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">answer</span><span class="rel-title"><span class="en">Two employees on ProductX</span><span class="ar" lang="ar" dir="rtl">موظفان على ProductX</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>LNAME</th><th>HOURS</th></tr></thead><tbody><tr><td>English</td><td class="num">20</td></tr><tr><td>Smith</td><td class="num">32.5</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">The filter on the project name had to happen before the joins, so that only one project's rows were being matched.</span><span class="ar" lang="ar" dir="rtl">ترشيح اسم المشروع كان لا بد أن يسبق الربطين، حتى تُطابق صفوف مشروع واحد فقط.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT E.LNAME, W.HOURS
+FROM   PROJECT P
+JOIN   WORKS_ON W ON P.PNUMBER = W.PNO
+JOIN   EMPLOYEE E ON W.ESSN = E.SSN
+WHERE  P.PNAME = 'ProductX'
+ORDER  BY E.LNAME;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Smith with 32.5 hours and English with 20.0. Three relations, two join conditions, one filter: the number of relations in the FROM line is one more than the number of join conditions you need, and that rule holds for every query in this course.</span>
+        <span class="ar" lang="ar" dir="rtl">سميث بـ ٣٢.٥ ساعة وإنجليش بـ ٢٠.٠. ثلاث علاقات وشرطا ربط ومرشّح واحد: عدد العلاقات في سطر FROM يزيد واحدًا عن عدد شروط الربط التي تحتاجها، وهذه القاعدة تصح لكل استعلام في هذا المقرر.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="r03-set-ops.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">R03</span><span class="en">∪, ∩, −, ×</span><span class="pg-ar" lang="ar" dir="rtl">عمليات نظرية المجموعات</span></span></a>
+  <a class="pg next" href="r05-division.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">R05</span><span class="en">Division</span><span class="pg-ar" lang="ar" dir="rtl">القسمة</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

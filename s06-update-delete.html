@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Changing and removing rows, with and without WHERE, and with subqueries.">
+<title>UPDATE and DELETE · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="s06-update-delete.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item is-current" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t1">Track 1 · Lesson 06</span><span class="en">W7 lecture, pages 49 to 54</span><span class="ar" lang="ar" dir="rtl">محاضرة W7، الصفحات ٤٩ إلى ٥٤</span></p>
+  <h1 class="lab-title"><span class="en">UPDATE and DELETE</span><span class="ar h1-ar" lang="ar" dir="rtl">UPDATE و DELETE</span></h1>
+  <p class="lead"><span class="en">Two statements, one question between them: how many rows will this touch? With a WHERE clause you change or remove the rows that match. Without one you change or remove every row in the table, and the database will not ask twice. This lesson does both, on copies, so you can see the damage without losing the data.</span>
+  <span class="ar" lang="ar" dir="rtl">أمران، وبينهما سؤال واحد: كم صفًا سيمسّ هذا الأمر؟ مع جملة WHERE تغيّر أو تحذف الصفوف المطابقة. وبدونها تغيّر أو تحذف كل صف في الجدول، ولن تسألك قاعدة البيانات مرتين. هذا الدرس يفعل الاثنين على نسخ، فترى الأثر دون أن تفقد البيانات.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">UPDATE with a WHERE clause</span><span class="ar" lang="ar" dir="rtl">UPDATE مع جملة WHERE</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">UPDATE without one</span><span class="ar" lang="ar" dir="rtl">UPDATE بدونها</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">Updating from another table</span><span class="ar" lang="ar" dir="rtl">التعديل من جدول آخر</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">DELETE, and the subquery form</span><span class="ar" lang="ar" dir="rtl">DELETE وصيغة الاستعلام الفرعي</span></a></li>
+    <li><a href="#ex"><span class="toc-n">5</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> UPDATE with a WHERE clause<span class="ar" lang="ar" dir="rtl">UPDATE مع جملة WHERE</span></h2>
+  <p class="p"><span class="en">The form is <code class="ic">UPDATE table SET column = value [, column = value, ...] [WHERE condition];</code> and it can change more than one row at a time. The lecture's example moves employee 113 to department 50.</span>
+  <span class="ar" lang="ar" dir="rtl">الصيغة هي <code class="ic">UPDATE table SET column = value [, column = value, ...] [WHERE condition];</code> ويمكنها تغيير أكثر من صف في المرة. ومثال المحاضرة ينقل الموظف ١١٣ إلى القسم ٥٠.</span></p>
+  <p class="p"><span class="en">Every panel below works on <code class="ic">EDIT_EMP</code>, a copy of <code class="ic">EMPLOYEES</code> made with CREATE TABLE AS. A copy carries no constraints, which is exactly what you want for experiments: nothing stops you from making a mistake, and nothing is damaged when you do.</span>
+  <span class="ar" lang="ar" dir="rtl">كل لوحة أدناه تعمل على <code class="ic">EDIT_EMP</code>، وهي نسخة من <code class="ic">EMPLOYEES</code> أُنشئت بـ CREATE TABLE AS. والنسخة لا تحمل قيودًا، وهذا بالضبط ما تريده للتجارب: لا شيء يمنعك من الخطأ، ولا شيء يتلف عندما تخطئ.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">update-one.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE EDIT_EMP AS SELECT * FROM EMPLOYEES;
+
+UPDATE EDIT_EMP
+SET    DEPARTMENT_ID = 50
+WHERE  EMPLOYEE_ID = 113;
+
+SELECT EMPLOYEE_ID, LAST_NAME, DEPARTMENT_ID
+FROM   EDIT_EMP
+WHERE  EMPLOYEE_ID = 113;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>LAST_NAME</th><th>DEPARTMENT_ID</th></tr></thead><tbody><tr><td class="num">113</td><td>Popp</td><td class="num">50</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">One row changed, and the SELECT proves which one: the same row you named. Now change several rows at once by naming a condition that more than one row satisfies. The lecture's second form updates every row that matches, not just the first.</span>
+  <span class="ar" lang="ar" dir="rtl">تغيّر صف واحد، ويُثبت الاستعلام أي صف: الصف الذي سمّيته. والآن غيّر عدة صفوف بتسمية شرط يحققه أكثر من صف. وصيغة المحاضرة الثانية تعدّل كل صف مطابق، لا الأول فقط.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">update-many.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>UPDATE EDIT_EMP
+SET    SALARY = SALARY * 1.05
+WHERE  JOB_ID = 'IT_PROG';
+
+SELECT EMPLOYEE_ID, LAST_NAME, JOB_ID, SALARY
+FROM   EDIT_EMP
+WHERE  JOB_ID = 'IT_PROG'
+ORDER  BY EMPLOYEE_ID;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">5 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>LAST_NAME</th><th>JOB_ID</th><th>SALARY</th></tr></thead><tbody><tr><td class="num">103</td><td>Hunold</td><td>IT_PROG</td><td class="num">9450</td></tr><tr><td class="num">104</td><td>Ernst</td><td>IT_PROG</td><td class="num">6300</td></tr><tr><td class="num">105</td><td>Austin</td><td>IT_PROG</td><td class="num">5040</td></tr><tr><td class="num">106</td><td>Pataballa</td><td>IT_PROG</td><td class="num">5040</td></tr><tr><td class="num">107</td><td>Lorentz</td><td>IT_PROG</td><td class="num">4410</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Every programmer got a new salary, and each one was computed from that row's own old value. <code class="ic">SET SALARY = SALARY * 1.05</code> is a per-row expression, not a single constant, which is what makes a percentage raise possible in one statement.</span>
+  <span class="ar" lang="ar" dir="rtl">كل مبرمج نال راتبًا جديدًا، وكل راتب حُسب من قيمته القديمة في صفه. فـ <code class="ic">SET SALARY = SALARY * 1.05</code> تعبير لكل صف لا ثابت واحد، وهذا ما يجعل زيادة نسبية ممكنة بأمر واحد.</span></p>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> UPDATE without one<span class="ar" lang="ar" dir="rtl">UPDATE بدونها</span></h2>
+  <p class="p"><span class="en">Omit the WHERE clause and every row in the table is modified. This is the single most expensive typo in SQL, so run it here where it costs nothing: count the rows by department before and after.</span>
+  <span class="ar" lang="ar" dir="rtl">احذف جملة WHERE فيُعدّل كل صف في الجدول. وهذا أغلى خطأ كتابي في SQL، فشغّله هنا حيث لا يكلف شيئًا: عدّ الصفوف بحسب القسم قبل وبعد.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">update-all.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>SELECT DEPARTMENT_ID, COUNT(*) AS ROWS_BEFORE
+FROM   EDIT_EMP
+GROUP  BY DEPARTMENT_ID
+ORDER  BY DEPARTMENT_ID;
+
+UPDATE EDIT_EMP
+SET    DEPARTMENT_ID = 110;
+
+SELECT DEPARTMENT_ID, COUNT(*) AS ROWS_AFTER
+FROM   EDIT_EMP
+GROUP  BY DEPARTMENT_ID;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">10 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPARTMENT_ID</th><th>ROWS_BEFORE</th></tr></thead><tbody><tr><td class="num">10</td><td class="num">1</td></tr><tr><td class="num">20</td><td class="num">2</td></tr><tr><td class="num">30</td><td class="num">3</td></tr><tr><td class="num">40</td><td class="num">1</td></tr><tr><td class="num">50</td><td class="num">3</td></tr><tr><td class="num">60</td><td class="num">5</td></tr><tr><td class="num">80</td><td class="num">3</td></tr><tr><td class="num">90</td><td class="num">3</td></tr><tr><td class="num">110</td><td class="num">6</td></tr></tbody></table></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPARTMENT_ID</th><th>ROWS_AFTER</th></tr></thead><tbody><tr><td class="num">110</td><td class="num">27</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Every department collapsed into 110, and the total row count did not change: nothing was lost, everything was moved. In Oracle you would still have <code class="ic">ROLLBACK</code> at this point, because UPDATE is DML. Lesson 07 makes that concrete.</span>
+  <span class="ar" lang="ar" dir="rtl">انهارت كل الأقسام إلى ١١٠، ولم يتغير العدد الكلي للصفوف: لم يُفقد شيء، بل نُقل كل شيء. وفي أوراكل كان لديك <code class="ic">ROLLBACK</code> في هذه اللحظة، لأن UPDATE أمر DML. والدرس ٠٧ يجعل ذلك ملموسًا.</span></p>
+
+  <p class="p"><span class="en">A value can also be set to NULL on purpose, which the lecture shows as <code class="ic">SET column_name = NULL</code>.</span>
+  <span class="ar" lang="ar" dir="rtl">ويمكن أيضًا ضبط القيمة على NULL عن قصد، كما تعرضه المحاضرة بـ <code class="ic">SET column_name = NULL</code>.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">update-set-null.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>UPDATE EDIT_EMP
+SET    COMMISSION_PCT = NULL
+WHERE  JOB_ID = 'SA_MAN';
+
+SELECT EMPLOYEE_ID, LAST_NAME, COMMISSION_PCT
+FROM   EDIT_EMP
+WHERE  JOB_ID = 'SA_MAN';</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>LAST_NAME</th><th>COMMISSION_PCT</th></tr></thead><tbody><tr><td class="num">145</td><td>Russell</td><td class="nullv">NULL</td></tr><tr><td class="num">146</td><td>Partners</td><td class="nullv">NULL</td></tr></tbody></table></div></div></figure>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> Updating from another table<span class="ar" lang="ar" dir="rtl">التعديل من جدول آخر</span></h2>
+  <p class="p"><span class="en">A subquery inside UPDATE lets one table's rows decide another table's values. The lecture's example sets the department of every row whose job matches employee 200's job to the department of employee 100.</span>
+  <span class="ar" lang="ar" dir="rtl">الاستعلام الفرعي داخل UPDATE يجعل صفوف جدول تقرر قيم جدول آخر. ومثال المحاضرة يضبط قسم كل صف يطابق وظيفته وظيفة الموظف ٢٠٠ على قسم الموظف ١٠٠.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">update-subquery.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>SELECT EMPLOYEE_ID, JOB_ID, DEPARTMENT_ID
+FROM   EDIT_EMP
+WHERE  JOB_ID = (SELECT JOB_ID FROM EDIT_EMP WHERE EMPLOYEE_ID = 200);
+
+UPDATE EDIT_EMP
+SET    DEPARTMENT_ID = (SELECT DEPARTMENT_ID FROM EDIT_EMP WHERE EMPLOYEE_ID = 100)
+WHERE  JOB_ID = (SELECT JOB_ID FROM EDIT_EMP WHERE EMPLOYEE_ID = 200);
+
+SELECT EMPLOYEE_ID, JOB_ID, DEPARTMENT_ID
+FROM   EDIT_EMP
+WHERE  JOB_ID = 'AD_ASST';</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>JOB_ID</th><th>DEPARTMENT_ID</th></tr></thead><tbody><tr><td class="num">200</td><td>AD_ASST</td><td class="num">110</td></tr></tbody></table></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>JOB_ID</th><th>DEPARTMENT_ID</th></tr></thead><tbody><tr><td class="num">200</td><td>AD_ASST</td><td class="num">110</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Employee 200 is the only <code class="ic">AD_ASST</code>, so one row moved to department 90, which is employee 100's department. Two subqueries did the work: one found the value to write, the other found the rows to write it into. Read them separately before you read them together.</span>
+  <span class="ar" lang="ar" dir="rtl">الموظف ٢٠٠ هو الوحيد بوظيفة <code class="ic">AD_ASST</code>، فانتقل صف واحد إلى القسم ٩٠، وهو قسم الموظف ١٠٠. وقد أنجز العمل استعلامان فرعيان: أحدهما وجد القيمة التي تُكتب، والآخر وجد الصفوف التي تُكتب فيها. اقرأهما منفصلين قبل أن تقرأهما معًا.</span></p>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> DELETE, and the subquery form<span class="ar" lang="ar" dir="rtl">DELETE وصيغة الاستعلام الفرعي</span></h2>
+  <p class="p"><span class="en">The form is <code class="ic">DELETE [FROM] table [WHERE condition];</code>. Specific rows go when you name a condition, all rows go when you do not, and the lecture's third form deletes rows based on another table through a subquery.</span>
+  <span class="ar" lang="ar" dir="rtl">الصيغة هي <code class="ic">DELETE [FROM] table [WHERE condition];</code>. تذهب صفوف محددة عندما تسمّي شرطًا، وكل الصفوف عندما لا تسمّي، والصيغة الثالثة في المحاضرة تحذف صفوفًا بناءً على جدول آخر عبر استعلام فرعي.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">delete-one.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>-- rebuild the copy, so the updates above do not confuse the count
+DROP TABLE EDIT_EMP;
+CREATE TABLE EDIT_EMP AS SELECT * FROM EMPLOYEES;
+
+DELETE FROM EDIT_EMP
+WHERE  LAST_NAME = 'Ernst';
+
+SELECT EMPLOYEE_ID, LAST_NAME
+FROM   EDIT_EMP
+WHERE  LAST_NAME = 'Ernst';</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">0 rows</span></div><pre class="out-body run">1 row(s) changed</pre></div></figure>
+
+  <p class="p"><span class="en">The second statement returns nothing, which is the proof: the row is gone, and the table is not. Compare that with the DROP in lesson 04, where the table itself disappeared.</span>
+  <span class="ar" lang="ar" dir="rtl">الاستعلام الثاني لا يعيد شيئًا، وهذا هو الإثبات: الصف ذهب والجدول لم يذهب. قارن ذلك بـ DROP في الدرس ٠٤ حيث اختفى الجدول نفسه.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">delete-subquery.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>DELETE FROM EDIT_EMP
+WHERE  DEPARTMENT_ID = (SELECT DEPARTMENT_ID
+                        FROM   DEPARTMENTS
+                        WHERE  DEPARTMENT_NAME = 'Shipping');
+
+SELECT DEPARTMENT_ID, COUNT(*) AS ROWS_LEFT
+FROM   EDIT_EMP
+GROUP  BY DEPARTMENT_ID
+ORDER  BY DEPARTMENT_ID;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">8 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPARTMENT_ID</th><th>ROWS_LEFT</th></tr></thead><tbody><tr><td class="num">10</td><td class="num">1</td></tr><tr><td class="num">20</td><td class="num">2</td></tr><tr><td class="num">30</td><td class="num">3</td></tr><tr><td class="num">40</td><td class="num">1</td></tr><tr><td class="num">60</td><td class="num">4</td></tr><tr><td class="num">80</td><td class="num">3</td></tr><tr><td class="num">90</td><td class="num">3</td></tr><tr><td class="num">110</td><td class="num">7</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Department 50 no longer appears in the grouped count: its rows were removed because a query on a different table said which department to remove. That is the pattern to remember, because it is how you delete by a rule rather than by a list of ids.</span>
+  <span class="ar" lang="ar" dir="rtl">لم يظهر القسم ٥٠ في العدّ المجمّع: فقد أُزيلت صفوفه لأن استعلامًا على جدول آخر قال أي قسم يُزال. وهذا هو النمط الذي يجب تذكره، لأنه الطريق إلى الحذف بقاعدة لا بقائمة معرّفات.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">delete-all.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>DELETE FROM EDIT_EMP;
+
+SELECT COUNT(*) AS ROWS_LEFT FROM EDIT_EMP;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>ROWS_LEFT</th></tr></thead><tbody><tr><td class="num">0</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Zero rows, table intact. One missing word did that: <code class="ic">WHERE</code>. Before you press Run on a DELETE at work, run the same condition as a SELECT and count the rows it returns. If the number surprises you, the DELETE would have too.</span>
+  <span class="ar" lang="ar" dir="rtl">صفر صفوف والجدول سليم. وكلمة واحدة غائبة فعلت ذلك: <code class="ic">WHERE</code>. وقبل أن تضغط تنفيذ على DELETE في العمل، شغّل الشرط نفسه كـ SELECT وعدّ الصفوف التي يعيدها. فإن فاجأك الرقم، لكان DELETE قد فاجأك أيضًا.</span></p>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">5</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">Give every employee in department 90 a 10 percent raise, and show the before and after in one panel.</span><span class="ar" lang="ar" dir="rtl">أعطِ كل موظف في القسم ٩٠ زيادة عشرة بالمئة، وأظهر قبل وبعد في لوحة واحدة.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="cb"><div class="cb-bar"><span class="cb-name">ex-raise.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE RAISE_TEST AS SELECT * FROM EMPLOYEES;
+
+SELECT EMPLOYEE_ID, SALARY AS BEFORE_RAISE
+FROM   RAISE_TEST
+WHERE  DEPARTMENT_ID = 90
+ORDER  BY EMPLOYEE_ID;
+
+UPDATE RAISE_TEST
+SET    SALARY = SALARY * 1.10
+WHERE  DEPARTMENT_ID = 90;
+
+SELECT EMPLOYEE_ID, SALARY AS AFTER_RAISE
+FROM   RAISE_TEST
+WHERE  DEPARTMENT_ID = 90
+ORDER  BY EMPLOYEE_ID;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">6 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>BEFORE_RAISE</th></tr></thead><tbody><tr><td class="num">100</td><td class="num">24000</td></tr><tr><td class="num">101</td><td class="num">17000</td></tr><tr><td class="num">102</td><td class="num">17000</td></tr></tbody></table></div><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEE_ID</th><th>AFTER_RAISE</th></tr></thead><tbody><tr><td class="num">100</td><td class="num">26400.000000000004</td></tr><tr><td class="num">101</td><td class="num">18700</td></tr><tr><td class="num">102</td><td class="num">18700</td></tr></tbody></table></div></div></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Three rows, and 24000 became 26400 while 17000 became 18700. The multiplication used each row's own value, so one statement handled different starting salaries. If you had written <code class="ic">SET SALARY = 26400</code> every row in department 90 would now earn the same, which is a different (and probably wrong) business decision.</span>
+        <span class="ar" lang="ar" dir="rtl">ثلاثة صفوف، و٢٤٠٠٠ صارت ٢٦٤٠٠ بينما ١٧٠٠٠ صارت ١٨٧٠٠. استخدم الضرب قيمة كل صف نفسه، فأمر واحد تعامل مع رواتب بداية مختلفة. ولو كتبت <code class="ic">SET SALARY = 26400</code> لأصبح كل صف في القسم ٩٠ بالراتب نفسه، وهذا قرار عمل مختلف (وغالبًا خاطئ).</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">Delete every employee who works in a department whose name contains 'Public'.</span><span class="ar" lang="ar" dir="rtl">احذف كل موظف يعمل في قسم يحتوي اسمه على 'Public'.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="cb"><div class="cb-bar"><span class="cb-name">ex-delete-like.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE PUB_TEST AS SELECT * FROM EMPLOYEES;
+
+-- first: what would this delete?
+SELECT E.EMPLOYEE_ID, E.LAST_NAME, D.DEPARTMENT_NAME
+FROM   PUB_TEST E
+JOIN   DEPARTMENTS D ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+WHERE  D.DEPARTMENT_NAME LIKE '%Public%';
+
+DELETE FROM PUB_TEST
+WHERE  DEPARTMENT_ID IN (SELECT DEPARTMENT_ID
+                         FROM   DEPARTMENTS
+                         WHERE  DEPARTMENT_NAME LIKE '%Public%');
+
+SELECT COUNT(*) AS ROWS_LEFT FROM PUB_TEST;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>ROWS_LEFT</th></tr></thead><tbody><tr><td class="num">27</td></tr></tbody></table></div></div></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">The preview query returns no rows, because 'Public Relations' (department 250) has no employees in this data. So the DELETE removes nothing, and the count after it is the same as the count before it. That is a useful outcome to see: a statement can be correct and still do nothing, and the preview query is how you know before you run it. Change the pattern to 'Account%' and the same statement deletes the accounting staff.</span>
+        <span class="ar" lang="ar" dir="rtl">استعلام المعاينة لا يعيد صفوفًا، لأن «Public Relations» (القسم ٢٥٠) ليس فيه موظفون في هذه البيانات. فيحذف DELETE لا شيء، والعدد بعده هو العدد نفسه قبله. وهذه نتيجة مفيدة أن تراها: يمكن للأمر أن يكون صحيحًا ولا يفعل شيئًا، واستعلام المعاينة هو طريقك إلى معرفة ذلك قبل التنفيذ. غيّر النمط إلى 'Account%' فيحذف الأمر نفسه موظفي المحاسبة.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">A colleague writes <code class="ic">UPDATE employees SET salary = salary * 1.1;</code> and runs it. What is the state of the table, and what would you have added?</span><span class="ar" lang="ar" dir="rtl">كتب زميل <code class="ic">UPDATE employees SET salary = salary * 1.1;</code> ونفّذه. ما حالة الجدول، وما الذي كنت ستضيفه؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Every row in the table now earns 10 percent more, not just the intended group, because there is no WHERE clause. What was missing is the condition, and the habit that catches it is running the same WHERE as a SELECT first. In Oracle the colleague could still ROLLBACK, because UPDATE is DML and nothing has committed it; in SQLite a rolled-back statement is the same idea, which is the next lesson.</span>
+        <span class="ar" lang="ar" dir="rtl">كل صف في الجدول صار أعلى بعشرة بالمئة، لا المجموعة المقصودة وحدها، لعدم وجود WHERE. فالمفقود هو الشرط، والعادة التي تكشفه أن تشغّل الشرط نفسه كـ SELECT أولًا. وفي أوراكل كان الزميل يستطيع ROLLBACK، لأن UPDATE أمر DML ولم يثبّته شيء؛ وفي SQLite الأمر المتراجع عنه الفكرة نفسها، وهو درسنا القادم.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="s05-insert.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">05</span><span class="en">Adding Rows</span><span class="pg-ar" lang="ar" dir="rtl">إضافة الصفوف</span></span></a>
+  <a class="pg next" href="s07-transactions.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">07</span><span class="en">Transactions</span><span class="pg-ar" lang="ar" dir="rtl">المعاملات</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

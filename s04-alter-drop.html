@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Changing a table after it exists, and removing it.">
+<title>ALTER, DROP and read-only tables · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="s04-alter-drop.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item is-current" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t1">Track 1 · Lesson 04</span><span class="en">W7 lecture, pages 35 to 40</span><span class="ar" lang="ar" dir="rtl">محاضرة W7، الصفحات ٣٥ إلى ٤٠</span></p>
+  <h1 class="lab-title"><span class="en">ALTER, DROP and read-only tables</span><span class="ar h1-ar" lang="ar" dir="rtl">ALTER و DROP والجداول للقراءة فقط</span></h1>
+  <p class="lead"><span class="en">A table is not frozen once it exists. ALTER TABLE changes it in place: add a column, change a column's definition, set a default, drop a column, rename a column, or put the whole table into read-only mode for maintenance. DROP removes it, and TRUNCATE empties it. This lesson runs each of those that the sandbox supports, and marks the ones that are Oracle-only.</span>
+  <span class="ar" lang="ar" dir="rtl">الجدول لا يتجمد بعد إنشائه. أمر ALTER TABLE يغيّره في مكانه: يضيف عمودًا، أو يغيّر تعريف عمود، أو يضبط قيمة افتراضية، أو يحذف عمودًا، أو يعيد تسمية عمود، أو يضع الجدول كله في وضع القراءة فقط للصيانة. و DROP يزيله، و TRUNCATE يفرّغه. هذا الدرس ينفّذ كل ما يدعمه المتجر، ويوضح ما هو خاص بأوراكل.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">The six things ALTER TABLE can do</span><span class="ar" lang="ar" dir="rtl">ستة أشياء يفعلها ALTER TABLE</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">Adding, renaming and dropping columns</span><span class="ar" lang="ar" dir="rtl">إضافة الأعمدة وإعادة تسميتها وحذفها</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">MODIFY and read-only (Oracle only)</span><span class="ar" lang="ar" dir="rtl">MODIFY والقراءة فقط (أوراكل فقط)</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">DROP and TRUNCATE</span><span class="ar" lang="ar" dir="rtl">DROP و TRUNCATE</span></a></li>
+    <li><a href="#ex"><span class="toc-n">5</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> The six things ALTER TABLE can do<span class="ar" lang="ar" dir="rtl">ستة أشياء يفعلها ALTER TABLE</span></h2>
+  <p class="p"><span class="en">The lecture lists them: add a new column, modify an existing column definition, define a default value for the new column, drop a column, rename a column, and change the table to read-only status.</span>
+  <span class="ar" lang="ar" dir="rtl">تعددها المحاضرة: إضافة عمود جديد، وتعديل تعريف عمود موجود، وتعريف قيمة افتراضية للعمود الجديد، وحذف عمود، وإعادة تسمية عمود، وتحويل الجدول إلى وضع القراءة فقط.</span></p>
+  <p class="p"><span class="en">Every one of these is DDL, which matters for the next lesson on transactions: in Oracle a DDL statement commits the work you did before it, whether you wanted that or not.</span>
+  <span class="ar" lang="ar" dir="rtl">كل واحدة من هذه DDL، وهذا مهم للدرس القادم عن المعاملات: في أوراكل يُثبّت أمر DDL العمل الذي فعلته قبله، شئت أم أبيت.</span></p>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> Adding, renaming and dropping columns<span class="ar" lang="ar" dir="rtl">إضافة الأعمدة وإعادة تسميتها وحذفها</span></h2>
+  <p class="p"><span class="en">Start from a small table with two rows in it, so that every change below is visible against real data.</span>
+  <span class="ar" lang="ar" dir="rtl">ابدأ من جدول صغير فيه صفان، حتى يكون كل تغيير أدناه ظاهرًا على بيانات حقيقية.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">alter-base.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE DEPT_EDIT (
+  DEPT_NO   INTEGER PRIMARY KEY,
+  DEPT_NAME TEXT NOT NULL
+);
+INSERT INTO DEPT_EDIT VALUES (10, 'Accounting');
+INSERT INTO DEPT_EDIT VALUES (20, 'Research');
+SELECT * FROM DEPT_EDIT;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPT_NO</th><th>DEPT_NAME</th></tr></thead><tbody><tr><td class="num">10</td><td>Accounting</td></tr><tr><td class="num">20</td><td>Research</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Add a column. The new column appears in every existing row, and its value in those rows is NULL unless you give it a default. That is the reason the third line exists: <code class="ic">DEFAULT 'Cairo'</code> fills the rows that were already there, not only the future ones.</span>
+  <span class="ar" lang="ar" dir="rtl">أضف عمودًا. يظهر العمود الجديد في كل صف موجود، وقيمته في تلك الصفوف NULL إلا إذا أعطيته قيمة افتراضية. وهذا سبب وجود السطر الثالث: <code class="ic">DEFAULT 'Cairo'</code> يملأ الصفوف الموجودة أصلًا، لا الصفوف القادمة فقط.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">alter-add.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>ALTER TABLE DEPT_EDIT ADD COLUMN LOC TEXT DEFAULT 'Cairo';
+SELECT * FROM DEPT_EDIT;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPT_NO</th><th>DEPT_NAME</th><th>LOC</th></tr></thead><tbody><tr><td class="num">10</td><td>Accounting</td><td>Cairo</td></tr><tr><td class="num">20</td><td>Research</td><td>Cairo</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Rename it. Only the name changes: the data and the position stay where they were, and nothing that already refers to the old name is rewritten for you.</span>
+  <span class="ar" lang="ar" dir="rtl">أعد تسميته. الاسم وحده يتغير: البيانات والموضع يبقيان كما هما، ولا شيء يعيد كتابة ما يشير إلى الاسم القديم بدلًا عنك.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">alter-rename.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>ALTER TABLE DEPT_EDIT RENAME COLUMN LOC TO CITY;
+SELECT * FROM DEPT_EDIT;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPT_NO</th><th>DEPT_NAME</th><th>CITY</th></tr></thead><tbody><tr><td class="num">10</td><td>Accounting</td><td>Cairo</td></tr><tr><td class="num">20</td><td>Research</td><td>Cairo</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Drop it. The column and its values are gone from every row, and the rows themselves stay. This is the operation to think twice about, because it is the one that destroys data with a statement that looks like housekeeping.</span>
+  <span class="ar" lang="ar" dir="rtl">احذفه. يذهب العمود وقيمه من كل صف، وتبقى الصفوف نفسها. وهذه هي العملية التي تستحق التفكير مرتين، لأنها العملية التي تدمّر بيانات بأمر يشبه ترتيب المنزل.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">alter-dropcol.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>ALTER TABLE DEPT_EDIT DROP COLUMN CITY;
+SELECT * FROM DEPT_EDIT;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPT_NO</th><th>DEPT_NAME</th></tr></thead><tbody><tr><td class="num">10</td><td>Accounting</td></tr><tr><td class="num">20</td><td>Research</td></tr></tbody></table></div></div></figure>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> MODIFY and read-only, which need Oracle<span class="ar" lang="ar" dir="rtl">MODIFY والقراءة فقط، وهما يحتاجان أوراكل</span></h2>
+  <p class="p"><span class="en">Two of the six are not in SQLite: changing a column's definition, and the read-only switch. Both are exam material, so learn them here as Oracle statements, and know why the sandbox cannot run them.</span>
+  <span class="ar" lang="ar" dir="rtl">اثنتان من الست ليستا في SQLite: تغيير تعريف العمود، ومفتاح القراءة فقط. كلتاهما مادة امتحان، فتعلمهما هنا كأوامر أوراكل، واعرف لماذا لا يستطيع المتجر تنفيذهما.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">alter-modify.sql</span><span class="cb-chip shell">Oracle only</span></div><pre class="cb-code" tabindex="0"><code>-- Oracle: widen a column, then give it a new default
+ALTER TABLE employees
+  MODIFY (last_name VARCHAR2(50));
+
+ALTER TABLE employees
+  MODIFY (salary NUMBER(8,2) DEFAULT 0);</code></pre></figure>
+
+  <p class="p"><span class="en">MODIFY rewrites the column's definition in the data dictionary and, for a widening change, leaves the data alone. Narrowing a column, or changing its type, is a different matter: Oracle refuses if existing rows would not fit, and the check happens on real data, not on your intentions.</span>
+  <span class="ar" lang="ar" dir="rtl">MODIFY تعيد كتابة تعريف العمود في قاموس البيانات، وفي حالة التوسيع تترك البيانات كما هي. أما تضييق العمود أو تغيير نوعه فأمر آخر: ترفضه أوراكل إذا لم تكن الصفوف الموجودة لتتسع، والفحص يحدث على البيانات الحقيقية لا على نواياك.</span></p>
+
+  <p class="p"><span class="en">Read-only mode exists so that you can do maintenance on a table without anyone writing to it. It prevents DDL and DML changes while it is on, and you switch it back the same way.</span>
+  <span class="ar" lang="ar" dir="rtl">وضع القراءة فقط موجود لتنفّذ صيانة على جدول دون أن يكتب فيه أحد. فهو يمنع تغييرات DDL و DML ما دام مفعّلًا، وتُرجعه بالطريقة نفسها.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">read-only.sql</span><span class="cb-chip shell">Oracle only</span></div><pre class="cb-code" tabindex="0"><code>ALTER TABLE employees READ ONLY;
+
+-- perform table maintenance, then return it to read/write mode
+ALTER TABLE employees READ WRITE;</code></pre></figure>
+
+  <div class="box note">
+    <p class="box-title"><span class="en">Why SQLite has neither</span><span class="ar" lang="ar" dir="rtl">لماذا لا يوجد أي منهما في SQLite</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">SQLite stores each row as it likes and keeps only the declared type name, so there is no column definition to modify in place. Its alternative is the table rebuild you saw in lesson 03: create the new table, copy the rows, drop, rename. Read-only is a property of the file in SQLite, not of a table, so the switch has nothing to attach to.</span>
+    <span class="ar" lang="ar" dir="rtl">SQLite تخزّن كل صف كما تشاء وتحتفظ باسم النوع المعلن فقط، فلا يوجد تعريف عمود تُعدّله في مكانه. وبديلها هو إعادة بناء الجدول التي رأيتها في الدرس ٠٣: أنشئ الجديد، وانسخ الصفوف، واحذف، وأعد التسمية. والقراءة فقط في SQLite خاصية للملف لا للجدول، فلا شيء يتعلق به المفتاح.</span></p>
+  </div>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> DROP and TRUNCATE<span class="ar" lang="ar" dir="rtl">DROP و TRUNCATE</span></h2>
+  <p class="p"><span class="en">DROP TABLE moves a table to the recycle bin in Oracle, or removes it and all its data entirely if <code class="ic">PURGE</code> is specified. It invalidates dependent objects and removes object privileges on the table.</span>
+  <span class="ar" lang="ar" dir="rtl">أمر DROP TABLE ينقل الجدول إلى سلة المحذوفات في أوراكل، أو يزيله وكل بياناته نهائيًا إذا ذُكر <code class="ic">PURGE</code>. وهو يبطل الكائنات التابعة ويزيل صلاحيات الكائن على الجدول.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">drop-demo.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>DROP TABLE DEPT_EDIT;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">0 rows</span></div><pre class="out-body run">1 row(s) changed</pre></div></figure>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">drop-confirm.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>SELECT * FROM DEPT_EDIT;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">no such table: DEPT_EDIT</pre></div></figure>
+
+  <p class="p"><span class="en">The second panel proves the first: the table is not empty, it is absent. That distinction is worth holding on to, because "no rows" and "no such table" are different problems with different fixes.</span>
+  <span class="ar" lang="ar" dir="rtl">اللوحة الثانية تثبت الأولى: الجدول ليس فارغًا بل غير موجود. وهذا التمييز يستحق التثبيت، لأن «لا صفوف» و«لا جدول» مشكلتان مختلفتان ولحلهما طريقان مختلفان.</span></p>
+
+  <div class="box hint">
+    <p class="box-title"><span class="en">No recycle bin here</span><span class="ar" lang="ar" dir="rtl">لا سلة محذوفات هنا</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">In Oracle you could still recover that table with <code class="ic">FLASHBACK TABLE dept_edit TO BEFORE DROP</code>, because DROP only renamed it. In the sandbox the drop is final. The habit to build is the same either way: know which one you are on before you type it.</span>
+    <span class="ar" lang="ar" dir="rtl">في أوراكل كان يمكنك استرجاع الجدول بـ <code class="ic">FLASHBACK TABLE dept_edit TO BEFORE DROP</code>، لأن DROP أعاد تسميته فقط. أما في المتجر فالحذف نهائي. والعادة المطلوبة واحدة في الحالتين: اعرف على أي نظام أنت قبل أن تكتبه.</span></p>
+  </div>
+
+  <p class="p"><span class="en">TRUNCATE removes all rows, leaving the table empty and its structure intact. It is a DDL statement rather than DML, and it cannot easily be undone. Note the consequence in Oracle: because it is DDL, it commits.</span>
+  <span class="ar" lang="ar" dir="rtl">TRUNCATE يزيل كل الصفوف، ويترك الجدول فارغًا وبنيته سليمة. وهو أمر DDL لا DML، ولا يمكن التراجع عنه بسهولة. ولاحظ النتيجة في أوراكل: لأنه DDL فهو يُثبّت (commit).</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">truncate-oracle.sql</span><span class="cb-chip shell">Oracle only</span></div><pre class="cb-code" tabindex="0"><code>TRUNCATE TABLE copy_emp;</code></pre></figure>
+
+  <p class="p"><span class="en">SQLite has no TRUNCATE. The equivalent is <code class="ic">DELETE FROM</code> with no WHERE, and the difference is not cosmetic: in Oracle that DELETE is DML, so it can be rolled back; the TRUNCATE cannot. Run both lines below on a fresh copy and check the row count in between.</span>
+  <span class="ar" lang="ar" dir="rtl">SQLite ليس فيها TRUNCATE. والمكافئ هو <code class="ic">DELETE FROM</code> بلا WHERE، والفرق ليس شكليًا: في أوراكل ذلك DELETE أمر DML فيمكن التراجع عنه، بينما TRUNCATE لا يمكن. شغّل السطرين أدناه على نسخة جديدة وتحقق من عدد الصفوف بينهما.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">empty-it.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE COPY_EMP AS SELECT * FROM EMPLOYEES;
+
+SELECT COUNT(*) AS BEFORE_DELETE FROM COPY_EMP;
+
+DELETE FROM COPY_EMP;
+
+SELECT COUNT(*) AS AFTER_DELETE FROM COPY_EMP;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">2 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>BEFORE_DELETE</th></tr></thead><tbody><tr><td class="num">27</td></tr></tbody></table></div><div class="table-wrap"><table class="tbl"><thead><tr><th>AFTER_DELETE</th></tr></thead><tbody><tr><td class="num">0</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Twenty-seven rows, then zero, and the table still answers <code class="ic">COUNT(*)</code>: it exists and is empty. That is exactly the state TRUNCATE leaves in Oracle, reached by a different route.</span>
+  <span class="ar" lang="ar" dir="rtl">سبعة وعشرون صفًا ثم صفر، والجدول ما زال يجيب على <code class="ic">COUNT(*)</code>: فهو موجود وفارغ. وهذه بالضبط الحالة التي يتركها TRUNCATE في أوراكل، لكن بطريق مختلف.</span></p>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">5</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">You add a column <code class="ic">BONUS INTEGER</code> to a table that already holds 500 rows, with no default. What is <code class="ic">BONUS</code> in those 500 rows?</span><span class="ar" lang="ar" dir="rtl">أضفت عمودًا <code class="ic">BONUS INTEGER</code> إلى جدول فيه ٥٠٠ صف، بلا قيمة افتراضية. ما قيمة <code class="ic">BONUS</code> في تلك الصفوف الخمسمئة؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">NULL in all 500. A new column with no default has no value to give the rows that already exist, and NULL is what "no value" means. If the column must be filled, add it with a DEFAULT, or add it, fill it with an UPDATE, then add NOT NULL.</span>
+        <span class="ar" lang="ar" dir="rtl">NULL في الخمسمئة كلها. العمود الجديد بلا قيمة افتراضية لا يملك قيمة يعطيها للصفوف الموجودة، و NULL هو معنى «لا قيمة». وإذا وجب ملؤه فأضفه بـ DEFAULT، أو أضفه ثم املأه بـ UPDATE ثم أضف NOT NULL.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">Write the statements that rename <code class="ic">DEPT_EDIT.DEPT_NAME</code> to <code class="ic">NAME</code>, then remove the whole table.</span><span class="ar" lang="ar" dir="rtl">اكتب الأوامر التي تعيد تسمية <code class="ic">DEPT_EDIT.DEPT_NAME</code> إلى <code class="ic">NAME</code>، ثم تزيل الجدول كله.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="cb"><div class="cb-bar"><span class="cb-name">ex-alter-drop.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE DEPT_EDIT (
+  DEPT_NO INTEGER PRIMARY KEY,
+  DEPT_NAME TEXT
+);
+INSERT INTO DEPT_EDIT VALUES (10, 'Accounting');
+
+ALTER TABLE DEPT_EDIT RENAME COLUMN DEPT_NAME TO NAME;
+SELECT * FROM DEPT_EDIT;
+
+DROP TABLE DEPT_EDIT;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPT_NO</th><th>NAME</th></tr></thead><tbody><tr><td class="num">10</td><td>Accounting</td></tr></tbody></table></div></div></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Why this order</span><span class="ar" lang="ar" dir="rtl">لماذا هذا الترتيب</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">The table had to exist for the rename to have a target, which is why the panel builds it again: the DROP in section 4 removed the earlier one. After the rename, the select proves the data survived the name change. Then DROP removes the container.</span>
+        <span class="ar" lang="ar" dir="rtl">كان لا بد أن يوجد الجدول ليكون لإعادة التسمية هدف، ولهذا تعيد اللوحة بناءه: فأمر DROP في القسم ٤ أزال السابق. وبعد إعادة التسمية يثبت الاستعلام أن البيانات نجت من تغيير الاسم. ثم يزيل DROP الحاوية.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">Which statement cannot be rolled back in Oracle: <code class="ic">DELETE FROM t;</code> or <code class="ic">TRUNCATE TABLE t;</code>? And what does that tell you about which one to use on a table you might need again?</span><span class="ar" lang="ar" dir="rtl">أي أمر لا يمكن التراجع عنه في أوراكل: <code class="ic">DELETE FROM t;</code> أم <code class="ic">TRUNCATE TABLE t;</code>؟ وماذا يخبرك ذلك عن أيّهما تستخدم في جدول قد تحتاجه مرة أخرى؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">TRUNCATE cannot be rolled back: it is DDL, so it commits, and it does not write undo for the rows it removes. DELETE is DML, writes undo, and a ROLLBACK brings every row back. Use DELETE when the data might be needed again, and TRUNCATE when you are emptying a staging table you can rebuild. Speed is the reason TRUNCATE exists: it does not have to record what it deleted.</span>
+        <span class="ar" lang="ar" dir="rtl">TRUNCATE لا يمكن التراجع عنه: فهو DDL فيُثبّت، ولا يكتب بيانات تراجع للصفوف التي يزيلها. أما DELETE فهو DML ويكتب تراجعًا، و ROLLBACK يعيد كل صف. استخدم DELETE عندما قد تحتاج البيانات مرة أخرى، و TRUNCATE عندما تفرّغ جدولًا مرحليًا يمكن إعادة بنائه. والسرعة هي سبب وجود TRUNCATE: فهو لا يسجّل ما حذفه.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="s03-constraints.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">03</span><span class="en">Constraints</span><span class="pg-ar" lang="ar" dir="rtl">القيود</span></span></a>
+  <a class="pg next" href="s05-insert.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">05</span><span class="en">Adding Rows</span><span class="pg-ar" lang="ar" dir="rtl">إضافة الصفوف</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="The ℱ operator with and without grouping, plus outer joins and outer union.">
+<title>Aggregate functions and outer joins · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="r06-aggregate.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item is-current" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t2">Track 2 · Lesson 06</span><span class="en">Chapter 6, pages 43 to 50 · outer operations added here</span><span class="ar" lang="ar" dir="rtl">الفصل ٦، الصفحات ٤٣ إلى ٥٠ · العمليات الخارجية مضافة هنا</span></p>
+  <h1 class="lab-title"><span class="en">Aggregates and outer joins</span><span class="ar h1-ar" lang="ar" dir="rtl">التجميع والربط الخارجي</span></h1>
+  <p class="lead"><span class="en">Two ideas that break the rules of the operations before them. Aggregate functions turn a set of tuples into a summary, so the result is not a subset of the input any more. Outer joins keep the tuples that a normal join throws away, and fill the gap with NULL.</span>
+  <span class="ar" lang="ar" dir="rtl">فكرتان تكسران قواعد العمليات قبلهما. دوال التجميع تحوّل مجموعة صفوف إلى ملخص، فلم يعد الناتج مجموعة جزئية من المدخل. والربط الخارجي يحتفظ بالصفوف التي يرميها الربط العادي، ويملأ الفراغ بـ NULL.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">The aggregate operator, ℱ</span><span class="ar" lang="ar" dir="rtl">معامل التجميع ℱ</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">Grouping</span><span class="ar" lang="ar" dir="rtl">التجميع بحسب مجموعة</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">Counting and NULL</span><span class="ar" lang="ar" dir="rtl">العدّ و NULL</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">Outer joins</span><span class="ar" lang="ar" dir="rtl">الربط الخارجي</span></a></li>
+    <li><a href="#s5"><span class="toc-n">5</span><span class="en">Outer union</span><span class="ar" lang="ar" dir="rtl">الاتحاد الخارجي</span></a></li>
+    <li><a href="#ex"><span class="toc-n">6</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> The aggregate operator, <span class="ra"><span class="op">ℱ</span></span><span class="ar" lang="ar" dir="rtl">معامل التجميع ℱ</span></h2>
+  <p class="p"><span class="en">The lecture writes aggregates as <span class="ra"><span class="op">ℱ</span><sub>MAX Salary</sub>(<span class="rel">EMPLOYEE</span>)</span> for the maximum salary, and the same form for MIN, SUM, and for several at once: <span class="ra"><span class="op">ℱ</span><sub>COUNT SSN, AVERAGE Salary</sub>(<span class="rel">EMPLOYEE</span>)</span> computes the number of employees and their average salary in one operation. Note the lecture's reminder: count just counts the number of rows, without removing duplicates.</span>
+  <span class="ar" lang="ar" dir="rtl">تكتب المحاضرة التجميع على صورة <span class="ra"><span class="op">ℱ</span><sub>MAX Salary</sub>(<span class="rel">EMPLOYEE</span>)</span> للراتب الأكبر، والصورة نفسها لـ MIN و SUM، ولعدة دوال معًا: <span class="ra"><span class="op">ℱ</span><sub>COUNT SSN, AVERAGE Salary</sub>(<span class="rel">EMPLOYEE</span>)</span> تحسب عدد الموظفين ومتوسط رواتبهم في عملية واحدة. ولاحظ تنبيه المحاضرة: العدّ يعدّ الصفوف دون حذف المكرر.</span></p>
+  <p class="ra-big"><span class="op">ℱ</span><sub>COUNT SSN, AVERAGE Salary</sub>(<span class="rel">EMPLOYEE</span>)</p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">ℱ</span><span class="rel-title"><span class="en">All five aggregates over EMPLOYEE, in one row</span><span class="ar" lang="ar" dir="rtl">الدوال الخمس على EMPLOYEE في صف واحد</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>EMPLOYEES</th><th>COUNT_SSN</th><th>MIN_SALARY</th><th>MAX_SALARY</th><th>TOTAL_SALARY</th><th>AVG_SALARY</th></tr></thead><tbody><tr><td class="num">8</td><td class="num">8</td><td class="num">25000</td><td class="num">55000</td><td class="num">281000</td><td class="num">35125</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">1 row</span><span class="en">One row, because the whole relation was summarised. The degree changed too: five columns instead of ten.</span><span class="ar" lang="ar" dir="rtl">صف واحد، لأن العلاقة كلها لُخّصت. والدرجة تغيرت أيضًا: خمسة أعمدة بدل عشرة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT COUNT(*) AS EMPLOYEES,
+       COUNT(SSN) AS COUNT_SSN,
+       MIN(SALARY) AS MIN_SALARY,
+       MAX(SALARY) AS MAX_SALARY,
+       SUM(SALARY) AS TOTAL_SALARY,
+       ROUND(AVG(SALARY), 2) AS AVG_SALARY
+FROM   EMPLOYEE;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Why this is different from everything before it: <span class="ra"><span class="op">σ</span></span> and <span class="ra"><span class="op">π</span></span> return rows that were already in the input. <span class="ra"><span class="op">ℱ</span></span> returns a value that was in no row at all: 55000 exists, but 354000, the total, does not. Aggregates are the first operation in this track that creates new information.</span>
+  <span class="ar" lang="ar" dir="rtl">ولماذا هذا مختلف عن كل ما سبقه: <span class="ra"><span class="op">σ</span></span> و<span class="ra"><span class="op">π</span></span> تعيدان صفوفًا كانت في المدخل. أما <span class="ra"><span class="op">ℱ</span></span> فتعيد قيمة لم تكن في أي صف: الرقم ٥٥٠٠٠ موجود، أما ٣٥٤٠٠٠ أي المجموع فغير موجود. فالتجميع أول عملية في هذا المسار تُنشئ معلومة جديدة.</span></p>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> Grouping<span class="ar" lang="ar" dir="rtl">التجميع بحسب مجموعة</span></h2>
+  <p class="p"><span class="en">The previous examples summarise attributes for a set of tuples. Grouping combines that with aggregate functions: put the grouping attribute to the left of the symbol and the functions to the right. For each department, retrieve DNO, COUNT SSN and AVERAGE Salary.</span>
+  <span class="ar" lang="ar" dir="rtl">الأمثلة السابقة تلخّص سمات لمجموعة صفوف. والتجميع بحسب مجموعة يدمج ذلك مع دوال التجميع: ضع سمة التجميع يسار الرمز والدوال يمينه. ولكل قسم، استرجع DNO و COUNT SSN و AVERAGE Salary.</span></p>
+  <p class="ra-big">DNO <span class="op">ℱ</span><sub>COUNT SSN, AVERAGE Salary</sub>(<span class="rel">EMPLOYEE</span>)</p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">ℱ</span><span class="rel-title"><span class="en">Three groups, three rows: one per department</span><span class="ar" lang="ar" dir="rtl">ثلاث مجموعات وثلاثة صفوف: واحد لكل قسم</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>DNO</th><th>EMP_COUNT</th><th>AVG_SALARY</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1</td><td class="num">55000</td></tr><tr><td class="num">4</td><td class="num">3</td><td class="num">31000</td></tr><tr><td class="num">5</td><td class="num">4</td><td class="num">33250</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">3 rows</span><span class="en">One row per distinct DNO, and the row count is the number of groups, not the number of employees.</span><span class="ar" lang="ar" dir="rtl">صف واحد لكل DNO مختلف، وعدد الصفوف هو عدد المجموعات لا عدد الموظفين.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DNO,
+       COUNT(SSN) AS EMP_COUNT,
+       ROUND(AVG(SALARY), 2) AS AVG_SALARY
+FROM   EMPLOYEE
+GROUP  BY DNO
+ORDER  BY DNO;</code></pre></details></figure>
+
+  <p class="p"><span class="en">The mistake to avoid is printing a column that is neither grouped nor aggregated. In Oracle that is an error; SQLite will quietly pick one row's value for you, which is worse, because it looks like an answer.</span>
+  <span class="ar" lang="ar" dir="rtl">الخطأ الذي يجب تجنبه أن تطبع عمودًا ليس مجمّعًا ولا داخل دالة. في أوراكل هذا خطأ؛ أما SQLite فتختار لك قيمة صف واحد بصمت، وهذا أسوأ لأنه يشبه الإجابة.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">ℱ</span><span class="rel-title"><span class="en">A grouped summary after a join: hours per project</span><span class="ar" lang="ar" dir="rtl">ملخص مجمّع بعد ربط: الساعات لكل مشروع</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>PNAME</th><th>WORKERS</th><th>TOTAL_HOURS</th></tr></thead><tbody><tr><td>ProductX</td><td class="num">2</td><td class="num">52.5</td></tr><tr><td>ProductY</td><td class="num">3</td><td class="num">37.5</td></tr><tr><td>ProductZ</td><td class="num">2</td><td class="num">50</td></tr><tr><td>Computerization</td><td class="num">3</td><td class="num">55</td></tr><tr><td>Reorganization</td><td class="num">3</td><td class="num">25</td></tr><tr><td>Newbenefits</td><td class="num">3</td><td class="num">55</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">6 rows</span><span class="en">Grouping happens after the join, so the summary is over the joined rows, not over one table.</span><span class="ar" lang="ar" dir="rtl">التجميع يحدث بعد الربط، فالملخص على الصفوف المربوطة لا على جدول واحد.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT P.PNAME,
+       COUNT(W.ESSN) AS WORKERS,
+       SUM(W.HOURS) AS TOTAL_HOURS
+FROM   PROJECT P
+LEFT   JOIN WORKS_ON W ON P.PNUMBER = W.PNO
+GROUP  BY P.PNUMBER, P.PNAME
+ORDER  BY P.PNUMBER;</code></pre></details></figure>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> Counting and NULL<span class="ar" lang="ar" dir="rtl">العدّ و NULL</span></h2>
+  <p class="p"><span class="en">Two counts that look the same and are not. <code class="ic">COUNT(*)</code> counts rows. <code class="ic">COUNT(column)</code> counts rows where that column is not NULL. The lecture's <span class="ra"><span class="op">ℱ</span><sub>COUNT SSN</sub></span> counts rows, because SSN is a key and cannot be NULL; on a nullable column the difference is real.</span>
+  <span class="ar" lang="ar" dir="rtl">عدّان يبدوان واحدًا وليسا كذلك. <code class="ic">COUNT(*)</code> يعدّ الصفوف. و<code class="ic">COUNT(column)</code> يعدّ الصفوف التي لا تكون قيمة ذلك العمود فيها NULL. و<span class="ra"><span class="op">ℱ</span><sub>COUNT SSN</sub></span> في المحاضرة يعدّ الصفوف، لأن SSN مفتاح ولا يكون NULL؛ أما على عمود يقبل NULL فالفرق حقيقي.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">ℱ</span><span class="rel-title"><span class="en">Eight rows, but only seven have a supervisor</span><span class="ar" lang="ar" dir="rtl">ثمانية صفوف، وسبعة فقط لها مشرف</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>ALL_ROWS</th><th>WITH_A_SUPERVISOR</th><th>WITHOUT_ONE</th></tr></thead><tbody><tr><td class="num">8</td><td class="num">7</td><td class="num">1</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">1 row</span><span class="en">Borg has no SUPERSSN, so COUNT(SUPERSSN) skips him while COUNT(*) counts him.</span><span class="ar" lang="ar" dir="rtl">بورغ بلا SUPERSSN، فيتجاوزه COUNT(SUPERSSN) ويعدّه COUNT(*).</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT COUNT(*) AS ALL_ROWS,
+       COUNT(SUPERSSN) AS WITH_A_SUPERVISOR,
+       COUNT(*) - COUNT(SUPERSSN) AS WITHOUT_ONE
+FROM   EMPLOYEE;</code></pre></details></figure>
+
+  <p class="p"><span class="en">The same asymmetry appears in AVG: it divides by the number of non-NULL values, not by the number of rows. That is usually what you want, and it is always what you should know.</span>
+  <span class="ar" lang="ar" dir="rtl">وعدم التماثل نفسه يظهر في AVG: فهو يقسم على عدد القيم غير الفارغة لا على عدد الصفوف. وهذا غالبًا ما تريده، وهو دائمًا ما يجب أن تعرفه.</span></p>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> Outer joins<span class="ar" lang="ar" dir="rtl">الربط الخارجي</span></h2>
+  <p class="p"><span class="en">The lecture lists OUTER JOINS among the additional operations, and the idea is simple once you have seen what a join throws away. In the self join in lesson 04, Borg disappeared, because he has no supervisor to match. An outer join keeps him and puts NULL where the supervisor's name would be.</span>
+  <span class="ar" lang="ar" dir="rtl">تذكر المحاضرة الربط الخارجي بين العمليات الإضافية، والفكرة بسيطة بعد أن ترى ما يرميه الربط. في ربط العلاقة بنفسها في الدرس ٠٤ اختفى بورغ لأنه لا مشرف له ليطابقه. والربط الخارجي يحتفظ به ويضع NULL مكان اسم المشرف.</span></p>
+  <ul class="bullets">
+    <li><div class="bi-item"><span class="en"><strong>Left outer join</strong> <span class="ra">⟕</span>: keep every tuple of the left relation, match where possible, NULL where not.</span><span class="ar" lang="ar" dir="rtl"><strong>الربط الخارجي الأيسر</strong> <span class="ra">⟕</span>: احتفظ بكل صفوف العلاقة اليسرى، وطابق حيث يمكن، وضع NULL حيث لا يمكن.</span></div></li>
+    <li><div class="bi-item"><span class="en"><strong>Right outer join</strong> <span class="ra">⟖</span>: the same with the right relation kept.</span><span class="ar" lang="ar" dir="rtl"><strong>الأيمن</strong> <span class="ra">⟖</span>: الشيء نفسه مع الاحتفاظ بالعلاقة اليمنى.</span></div></li>
+    <li><div class="bi-item"><span class="en"><strong>Full outer join</strong> <span class="ra">⟗</span>: keep both sides, NULL on whichever side has no match.</span><span class="ar" lang="ar" dir="rtl"><strong>الكامل</strong> <span class="ra">⟗</span>: احتفظ بالطرفين، و NULL في الطرف الذي لا مطابقة له.</span></div></li>
+  </ul>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">⟕</span><span class="rel-title"><span class="en">Every employee, with a dependent's name where one exists</span><span class="ar" lang="ar" dir="rtl">كل موظف، مع اسم التابع حيث يوجد</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>LNAME</th><th>DEPENDENT_NAME</th><th>RELATIONSHIP</th></tr></thead><tbody><tr><td>Borg</td><td class="nullv">NULL</td><td class="nullv">NULL</td></tr><tr><td>English</td><td class="nullv">NULL</td><td class="nullv">NULL</td></tr><tr><td>Jabbar</td><td class="nullv">NULL</td><td class="nullv">NULL</td></tr><tr><td>Narayan</td><td class="nullv">NULL</td><td class="nullv">NULL</td></tr><tr><td>Smith</td><td>Alice</td><td>Daughter</td></tr><tr><td>Smith</td><td>Elizabeth</td><td>Spouse</td></tr><tr><td>Smith</td><td>Michael</td><td>Son</td></tr><tr><td>Wallace</td><td>Abner</td><td>Spouse</td></tr><tr><td>Wong</td><td>Alice</td><td>Daughter</td></tr><tr><td>Wong</td><td>Joy</td><td>Spouse</td></tr><tr><td>Wong</td><td>Theodore</td><td>Son</td></tr><tr><td>Zelaya</td><td class="nullv">NULL</td><td class="nullv">NULL</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">12 rows</span><span class="en">Borg and Jabbar have NULL dependent names: they have no dependents, and the outer join says so instead of hiding them.</span><span class="ar" lang="ar" dir="rtl">بورغ وجبار لهما اسم تابع NULL: لا توابع لهما، والربط الخارجي يقول ذلك بدل إخفائهما.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT E.LNAME, D.DEPENDENT_NAME, D.RELATIONSHIP
+FROM   EMPLOYEE E
+LEFT   JOIN DEPENDENT D ON E.SSN = D.ESSN
+ORDER  BY E.LNAME, D.DEPENDENT_NAME;</code></pre></details></figure>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">⟗</span><span class="rel-title"><span class="en">A full outer join: departments and their managers, with no side dropped</span><span class="ar" lang="ar" dir="rtl">ربط خارجي كامل: الأقسام ومديروها، بلا إسقاط أي طرف</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>DNAME</th><th>MGRSSN</th><th>MANAGER</th></tr></thead><tbody><tr><td class="nullv">NULL</td><td class="nullv">NULL</td><td>Smith</td></tr><tr><td class="nullv">NULL</td><td class="nullv">NULL</td><td>Zelaya</td></tr><tr><td class="nullv">NULL</td><td class="nullv">NULL</td><td>Narayan</td></tr><tr><td class="nullv">NULL</td><td class="nullv">NULL</td><td>English</td></tr><tr><td class="nullv">NULL</td><td class="nullv">NULL</td><td>Jabbar</td></tr><tr><td>Administration</td><td>987654321</td><td>Wallace</td></tr><tr><td>Headquarters</td><td>888665555</td><td>Borg</td></tr><tr><td>Research</td><td>333445555</td><td>Wong</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">8 rows</span><span class="en">Nothing is lost from either side; a department with no manager would appear with NULL, and a manager with no department too.</span><span class="ar" lang="ar" dir="rtl">لا يُفقد شيء من أي طرف؛ فقسم بلا مدير يظهر بـ NULL، ومدير بلا قسم كذلك.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT D.DNAME, D.MGRSSN, E.LNAME AS MANAGER
+FROM   DEPARTMENT D
+FULL   OUTER JOIN EMPLOYEE E ON D.MGRSSN = E.SSN
+ORDER  BY D.DNAME;</code></pre></details></figure>
+
+  <div class="box note">
+    <p class="box-title"><span class="en">Why the count changes</span><span class="ar" lang="ar" dir="rtl">لماذا يتغير العدد</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">A left outer join returns at least as many rows as the left relation has. That is the property to use when you need "every department, even the empty ones": the left side is the list you must not lose, and the aggregate on the right side returns 0 for the unmatched rows because <code class="ic">COUNT(column)</code> ignores NULLs.</span>
+    <span class="ar" lang="ar" dir="rtl">الربط الخارجي الأيسر يعيد عددًا من الصفوف لا يقل عن عدد صفوف العلاقة اليسرى. وهذه هي الخاصية التي تستخدمها عندما تحتاج «كل قسم، حتى الفارغة»: فالطرف الأيسر قائمة لا يجوز فقدانها، والتجميع على الطرف الأيمن يعيد ٠ للصفوف غير المطابقة لأن <code class="ic">COUNT(column)</code> يتجاهل NULL.</span></p>
+  </div>
+</section>
+
+<section class="sec-block" id="s5">
+  <h2 class="sec-h"><span class="sec-num">5</span> Outer union<span class="ar" lang="ar" dir="rtl">الاتحاد الخارجي</span></h2>
+  <p class="p"><span class="en">Union needs type compatibility, which is why you cannot stack employees and departments. Outer union relaxes that: the two relations need not have the same attributes, the result takes the union of both sets of attributes, and a tuple that does not have one of them gets NULL there.</span>
+  <span class="ar" lang="ar" dir="rtl">الاتحاد يحتاج توافق الأنواع، ولهذا لا تستطيع تكديس الموظفين والأقسام. والاتحاد الخارجي يخفف ذلك: لا يلزم أن تكون للعلاقتين السمات نفسها، ويأخذ الناتج اتحاد مجموعتي السمات، والصف الذي لا يملك سمة يأخذ فيها NULL.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">⟗∪</span><span class="rel-title"><span class="en">An outer union shape: employee names and dependent names in one column, NULL where the row has no amount</span><span class="ar" lang="ar" dir="rtl">اتحاد خارجي: أسماء الموظفين وأسماء التوابع في عمود واحد، و NULL حيث لا توجد</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>PERSON</th><th>FROM_TABLE</th><th>AMOUNT</th></tr></thead><tbody><tr><td>Abner</td><td>DEPENDENT</td><td class="nullv">NULL</td></tr><tr><td>Alice</td><td>DEPENDENT</td><td class="nullv">NULL</td></tr><tr><td>Borg</td><td>EMPLOYEE</td><td class="num">55000</td></tr><tr><td>Elizabeth</td><td>DEPENDENT</td><td class="nullv">NULL</td></tr><tr><td>English</td><td>EMPLOYEE</td><td class="num">25000</td></tr><tr><td>Jabbar</td><td>EMPLOYEE</td><td class="num">25000</td></tr><tr><td>Joy</td><td>DEPENDENT</td><td class="nullv">NULL</td></tr><tr><td>Michael</td><td>DEPENDENT</td><td class="nullv">NULL</td></tr><tr><td>Narayan</td><td>EMPLOYEE</td><td class="num">38000</td></tr><tr><td>Smith</td><td>EMPLOYEE</td><td class="num">30000</td></tr><tr><td>Theodore</td><td>DEPENDENT</td><td class="nullv">NULL</td></tr><tr><td>Wallace</td><td>EMPLOYEE</td><td class="num">43000</td></tr><tr><td>Wong</td><td>EMPLOYEE</td><td class="num">40000</td></tr><tr><td>Zelaya</td><td>EMPLOYEE</td><td class="num">25000</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">14 rows</span><span class="en">Fourteen rows: eight employee surnames and six distinct dependent names. UNION removed the duplicate Alice, which is the one place this SQL differs from the outer union.</span><span class="ar" lang="ar" dir="rtl">أربعة عشر صفًا: ثمانية أسماء عائلات للموظفين وستة أسماء توابع مختلفة. وقد حذف UNION تكرار Alice، وهنا يختلف SQL عن الاتحاد الخارجي.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT LNAME AS PERSON, 'EMPLOYEE' AS FROM_TABLE, SALARY AS AMOUNT
+FROM   EMPLOYEE
+UNION
+SELECT DEPENDENT_NAME, 'DEPENDENT', NULL
+FROM   DEPENDENT
+ORDER  BY PERSON;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Strictly, union would also remove a name that appears in both lists, because a union is a set. The outer union keeps both tuples, since they came from different relations and are not the same tuple. That is a fine distinction, and it is the kind of line an exam uses to check whether you read the definition.</span>
+  <span class="ar" lang="ar" dir="rtl">بدقة، الاتحاد العادي سيحذف اسمًا يظهر في القائمتين، لأن الاتحاد مجموعة. أما الاتحاد الخارجي فيحتفظ بالصفين، لأنهما جاءا من علاقتين مختلفتين وليسا الصف نفسه. وهذا فرق دقيق، وهو من نوع السطور التي يستخدمها الامتحان ليتحقق أنك قرأت التعريف.</span></p>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">6</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">For each department, show the number of employees and the highest salary, and make sure a department with no employees still appears with 0.</span><span class="ar" lang="ar" dir="rtl">لكل قسم، اعرض عدد الموظفين وأعلى راتب، واحرص على ظهور قسم بلا موظفين بالعدد ٠.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">⟕ ℱ</span><span class="rel-title"><span class="en">Every department, with counts that survive an empty department</span><span class="ar" lang="ar" dir="rtl">كل قسم، بعدد يبقى حتى مع قسم فارغ</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPARTMENT_ID</th><th>DEPARTMENT_NAME</th><th>EMP_COUNT</th><th>TOP_SALARY</th></tr></thead><tbody><tr><td class="num">10</td><td>Administration</td><td class="num">1</td><td class="num">4400</td></tr><tr><td class="num">20</td><td>Marketing</td><td class="num">2</td><td class="num">13000</td></tr><tr><td class="num">30</td><td>Purchasing</td><td class="num">3</td><td class="num">11000</td></tr><tr><td class="num">40</td><td>Human Resources</td><td class="num">1</td><td class="num">6500</td></tr><tr><td class="num">50</td><td>Shipping</td><td class="num">2</td><td class="num">8200</td></tr><tr><td class="num">60</td><td>IT</td><td class="num">5</td><td class="num">9000</td></tr><tr><td class="num">70</td><td>Public Relations</td><td class="num">0</td><td class="nullv">NULL</td></tr><tr><td class="num">80</td><td>Sales</td><td class="num">3</td><td class="num">14000</td></tr><tr><td class="num">90</td><td>Executive</td><td class="num">3</td><td class="num">24000</td></tr><tr><td class="num">110</td><td>Accounting</td><td class="num">7</td><td class="num">12008</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">10 rows</span><span class="en">COUNT(E.SSN) returns 0 for an unmatched department, which COUNT(*) would not: COUNT(*) would count the NULL row as a row and say 1.</span><span class="ar" lang="ar" dir="rtl">COUNT(E.SSN) يعيد ٠ لقسم غير مطابق، بخلاف COUNT(*): فـ COUNT(*) سيعدّ صف NULL صفًا ويقول ١.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT D.DEPARTMENT_ID, D.DEPARTMENT_NAME,
+       COUNT(E.EMPLOYEE_ID) AS EMP_COUNT,
+       MAX(E.SALARY) AS TOP_SALARY
+FROM   DEPARTMENTS D
+LEFT   JOIN EMPLOYEES E ON D.DEPARTMENT_ID = E.DEPARTMENT_ID
+GROUP  BY D.DEPARTMENT_ID, D.DEPARTMENT_NAME
+ORDER  BY D.DEPARTMENT_ID;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Why the left join is the whole answer</span><span class="ar" lang="ar" dir="rtl">لماذا الربط الأيسر هو الإجابة كلها</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">An inner join would drop a department with no employees, and the report would silently lose a row. The left join keeps it, and the aggregate then reports 0 and NULL. This is the pattern behind every "list all X with their count" report you will ever write.</span>
+        <span class="ar" lang="ar" dir="rtl">الربط الداخلي كان سيسقط قسمًا بلا موظفين، ويخسر التقرير صفًا بصمت. والربط الأيسر يحتفظ به، ثم يبلّغ التجميع ٠ و NULL. وهذا هو النمط وراء كل تقرير «اسرد كل X مع عدده» ستكتبه.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">Write the algebra for the total hours worked on each project, then the SQL.</span><span class="ar" lang="ar" dir="rtl">اكتب الجبر لإجمالي الساعات على كل مشروع، ثم SQL.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <p class="ra-big">PNO <span class="op">ℱ</span><sub>SUM HOURS</sub>(<span class="rel">WORKS_ON</span>)</p>
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">ℱ</span><span class="rel-title"><span class="en">Total hours per project number</span><span class="ar" lang="ar" dir="rtl">إجمالي الساعات لكل رقم مشروع</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>PNO</th><th>WORKERS</th><th>TOTAL_HOURS</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">2</td><td class="num">52.5</td></tr><tr><td class="num">2</td><td class="num">3</td><td class="num">37.5</td></tr><tr><td class="num">3</td><td class="num">2</td><td class="num">50</td></tr><tr><td class="num">10</td><td class="num">3</td><td class="num">55</td></tr><tr><td class="num">20</td><td class="num">3</td><td class="num">25</td></tr><tr><td class="num">30</td><td class="num">3</td><td class="num">55</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">6 rows</span><span class="en">Six rows, one per project that has any hours recorded.</span><span class="ar" lang="ar" dir="rtl">ستة صفوف، واحد لكل مشروع له ساعات مسجلة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT PNO, COUNT(*) AS WORKERS, SUM(HOURS) AS TOTAL_HOURS
+FROM   WORKS_ON
+GROUP  BY PNO
+ORDER  BY PNO;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">The algebra needs no join at all, because both the grouping attribute and the aggregated attribute live in WORKS_ON. Add the project name and you need the join, and that is when the version in section 2 becomes necessary.</span>
+        <span class="ar" lang="ar" dir="rtl">الجبر لا يحتاج ربطًا إطلاقًا، لأن سمة التجميع وسمة المجموع كلتيهما في WORKS_ON. أضف اسم المشروع فتحتاج الربط، وهنا تصبح نسخة القسم ٢ ضرورية.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">Why does <code class="ic">SELECT LNAME, COUNT(*) FROM EMPLOYEE</code> print a name at all, and why should you not trust it?</span><span class="ar" lang="ar" dir="rtl">لماذا يطبع <code class="ic">SELECT LNAME, COUNT(*) FROM EMPLOYEE</code> اسمًا أصلًا، ولماذا لا يجب أن تثق به؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">ℱ</span><span class="rel-title"><span class="en">One row, one name, and the name is arbitrary</span><span class="ar" lang="ar" dir="rtl">صف واحد واسم واحد، والاسم اعتباطي</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>LNAME</th><th>N</th></tr></thead><tbody><tr><td>Smith</td><td class="num">8</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">1 row</span><span class="en">SQLite picked the first row's LNAME. Oracle would refuse this query.</span><span class="ar" lang="ar" dir="rtl">اختارت SQLite اسم أول صف. وأوراكل كانت سترفض هذا الاستعلام رفضًا قاطعًا.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT LNAME, COUNT(*) AS N FROM EMPLOYEE;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Because the query asks for a whole-table count and also for one row's name, and those two requests cannot both be honoured. Oracle raises ORA-00937, "not a single-group group function". SQLite answers anyway, with a name from an arbitrary row. A result that looks like an answer but means nothing is more dangerous than an error, which is why the exam asks about the Oracle behaviour.</span>
+        <span class="ar" lang="ar" dir="rtl">لأن الاستعلام يطلب عدًّا للجدول كله واسم صف واحد في الوقت نفسه، والطلبان لا يمكن الوفاء بهما معًا. فأوراكل تطلق ORA-00937 «not a single-group group function». أما SQLite فتجيب رغم ذلك باسم من صف اعتباطي. والنتيجة التي تشبه الإجابة ولا تعني شيئًا أخطر من الخطأ، ولهذا يسأل الامتحان عن سلوك أوراكل.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="r05-division.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">R05</span><span class="en">Division</span><span class="pg-ar" lang="ar" dir="rtl">القسمة</span></span></a>
+  <a class="pg next" href="r07-queries.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">R07</span><span class="en">Worked Queries</span><span class="pg-ar" lang="ar" dir="rtl">استعلامات محلولة</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="CREATE TABLE, naming rules, data types, DEFAULT, and copying a table with a subquery.">
+<title>Creating Tables · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="s02-create-table.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item is-current" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t1">Track 1 · Lesson 02</span><span class="en">W7 lecture, pages 9 to 18</span><span class="ar" lang="ar" dir="rtl">محاضرة W7، الصفحات ٩ إلى ١٨</span></p>
+  <h1 class="lab-title"><span class="en">Creating Tables</span><span class="ar h1-ar" lang="ar" dir="rtl">إنشاء الجداول</span></h1>
+  <p class="lead"><span class="en">The schema is the part of a database that exists before any data does. This lesson covers the objects a schema holds, the rules a name must obey, the CREATE TABLE statement, the data types, the DEFAULT option, and the one-line trick that builds a table out of a query result.</span>
+  <span class="ar" lang="ar" dir="rtl">المخطط هو الجزء من قاعدة البيانات الموجود قبل أي بيانات. هذا الدرس يغطي الكائنات التي يحتفظ بها المخطط، والقواعد التي يجب أن يطيعها الاسم، وأمر CREATE TABLE، وأنواع البيانات، وخيار DEFAULT، والحيلة ذات السطر الواحد التي تبني جدولًا من ناتج استعلام.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">Database objects</span><span class="ar" lang="ar" dir="rtl">كائنات قاعدة البيانات</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">Naming rules, tested</span><span class="ar" lang="ar" dir="rtl">قواعد التسمية، مجرّبة</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">CREATE TABLE</span><span class="ar" lang="ar" dir="rtl">أمر إنشاء الجدول</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">Data types</span><span class="ar" lang="ar" dir="rtl">أنواع البيانات</span></a></li>
+    <li><a href="#s5"><span class="toc-n">5</span><span class="en">DEFAULT, and another user's tables</span><span class="ar" lang="ar" dir="rtl">القيمة الافتراضية وجداول مستخدم آخر</span></a></li>
+    <li><a href="#s6"><span class="toc-n">6</span><span class="en">Creating a table from a query</span><span class="ar" lang="ar" dir="rtl">إنشاء جدول من استعلام</span></a></li>
+    <li><a href="#ex"><span class="toc-n">7</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> Database objects<span class="ar" lang="ar" dir="rtl">كائنات قاعدة البيانات</span></h2>
+  <p class="p"><span class="en">A schema is a collection of objects. The lecture lists five, and the difference between them is what each one stores.</span>
+  <span class="ar" lang="ar" dir="rtl">المخطط مجموعة من الكائنات. تذكر المحاضرة خمسة، والفرق بينها هو ما يخزنه كل واحد.</span></p>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>Object</th><th>Description</th><th>Where you meet it</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Table</strong></td><td>basic unit of storage, composed of rows</td><td>every lesson here</td></tr>
+      <tr><td><strong>View</strong></td><td>logically represents subsets of data from one or more tables</td><td>a saved query that behaves like a table</td></tr>
+      <tr><td><strong>Sequence</strong></td><td>generates numeric values</td><td>Oracle; SQLite uses <code class="ic">AUTOINCREMENT</code> instead</td></tr>
+      <tr><td><strong>Index</strong></td><td>improves the performance of some queries</td><td>lookup speed, never visible in a result</td></tr>
+      <tr><td><strong>Synonym</strong></td><td>gives an alternative name to an object</td><td>Oracle only; SQLite has no synonyms</td></tr>
+    </tbody>
+  </table></div>
+  <p class="p"><span class="en">Only the table holds data. A view holds a definition, a sequence holds a counter, an index holds a sorted copy of something already in a table, and a synonym holds nothing but a name. When a question asks "which object stores the rows", the answer is always the table.</span>
+  <span class="ar" lang="ar" dir="rtl">الجدول وحده يحمل البيانات. العرض (view) يحمل تعريفًا، والتسلسل (sequence) يحمل عدّادًا، والفهرس (index) يحمل نسخة مرتبة من شيء موجود أصلًا في جدول، والمرادف (synonym) لا يحمل إلا اسمًا. وعندما يسأل سؤال «أي كائن يخزّن الصفوف» فالإجابة دائمًا هي الجدول.</span></p>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> Naming rules, tested<span class="ar" lang="ar" dir="rtl">قواعد التسمية، مجرّبة</span></h2>
+  <p class="p"><span class="en">Table names and column names follow five rules: begin with a letter; be 1 to 30 characters long; contain only <code class="ic">A–Z</code>, <code class="ic">a–z</code>, <code class="ic">0–9</code>, <code class="ic">_</code>, <code class="ic">$</code> and <code class="ic">#</code>; not duplicate the name of another object owned by the same user; and not be an Oracle server reserved word.</span>
+  <span class="ar" lang="ar" dir="rtl">أسماء الجداول والأعمدة تتبع خمس قواعد: أن تبدأ بحرف؛ وأن يكون طولها من ١ إلى ٣٠ حرفًا؛ وأن تحتوي فقط على <code class="ic">A–Z</code> و<code class="ic">a–z</code> و<code class="ic">0–9</code> و<code class="ic">_</code> و<code class="ic">$</code> و<code class="ic">#</code>؛ وألا تكرر اسم كائن آخر يملكه المستخدم نفسه؛ وألا تكون كلمة محجوزة في خادم أوراكل.</span></p>
+  <p class="p"><span class="en">The rule that bites first is the first one. A name that starts with a digit is not a bad name, it is a syntax error, and the parser stops before it ever looks at your columns.</span>
+  <span class="ar" lang="ar" dir="rtl">القاعدة التي تعضّ أولًا هي الأولى. الاسم الذي يبدأ برقم ليس اسمًا سيئًا، بل خطأ صياغة، والمحلل يتوقف قبل أن ينظر إلى أعمدتك.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">bad-name.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE 1ST_TRY (
+  ID  INTEGER,
+  NOTE TEXT
+);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title" style="color:var(--danger)"><span class="en">The error this statement raises</span><span class="ar" lang="ar" dir="rtl">الخطأ الذي يطلقه هذا الأمر</span></span></div><pre class="out-body run is-err">unrecognized token: "1ST_TRY"</pre></div></figure>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">good-name.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE FIRST_TRY (
+  ID    INTEGER,
+  NOTE  TEXT
+);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">0 rows</span></div><pre class="out-body run">1 row(s) changed</pre></div></figure>
+
+  <p class="p"><span class="en">One character moved and the statement runs. Note the error message: it points at <code class="ic">1ST_TRY</code> as a token it did not expect, which is the parser saying "a name cannot start here".</span>
+  <span class="ar" lang="ar" dir="rtl">حرف واحد تغيّر فنجح الأمر. لاحظ رسالة الخطأ: تشير إلى <code class="ic">1ST_TRY</code> كرمز لم تتوقعه، وهذا هو المحلل يقول «لا يمكن أن يبدأ اسم هنا».</span></p>
+
+  <div class="box hint">
+    <p class="box-title"><span class="en">The 30-character limit is Oracle's, not SQLite's</span><span class="ar" lang="ar" dir="rtl">حدّ الثلاثين حرفًا من أوراكل، لا من SQLite</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">SQLite accepts longer names, so the sandbox will not stop you at 31 characters. Write as if it would: your exam and your APEX workspace are Oracle, where the limit is real.</span>
+    <span class="ar" lang="ar" dir="rtl">SQLite تقبل أسماء أطول، فالمتجر لن يوقفك عند ٣١ حرفًا. اكتب كما لو كان سيوقفك: امتحانك ومساحة APEX على أوراكل، والحد هناك حقيقي.</span></p>
+  </div>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> CREATE TABLE<span class="ar" lang="ar" dir="rtl">أمر إنشاء الجدول</span></h2>
+  <p class="p"><span class="en">To create a table you need the CREATE TABLE privilege and a storage area. You specify the table name, and for each column a name, a data type and a size. The general form is <code class="ic">CREATE TABLE [schema.]table (column datatype [DEFAULT expr][, ...]);</code></span>
+  <span class="ar" lang="ar" dir="rtl">لإنشاء جدول تحتاج صلاحية CREATE TABLE ومساحة تخزين. وتحدد اسم الجدول، ولكل عمود اسمًا ونوع بيانات وحجمًا. والصيغة العامة هي <code class="ic">CREATE TABLE [schema.]table (column datatype [DEFAULT expr][, ...]);</code></span></p>
+
+  <p class="p"><span class="en">The lecture's example, with <code class="ic">SYSDATE</code> replaced by SQLite's <code class="ic">date('now')</code> so it runs here. Everything else is unchanged.</span>
+  <span class="ar" lang="ar" dir="rtl">مثال المحاضرة، مع استبدال <code class="ic">SYSDATE</code> بـ <code class="ic">date('now')</code> في SQLite حتى يعمل هنا. وما عدا ذلك كما هو.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">create-dept.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE DEPT (
+  DEPTNO      INTEGER,
+  DNAME       TEXT,
+  LOC         TEXT,
+  CREATE_DATE TEXT DEFAULT (date('now'))
+);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">0 rows</span></div><pre class="out-body run">1 row(s) changed</pre></div></figure>
+
+  <p class="p"><span class="en">Creating it changes nothing you can see: a table with no rows prints nothing. Confirm the structure instead. Oracle's <code class="ic">DESCRIBE dept</code> is a client command, not SQL; the SQLite equivalent is a pragma, and it returns the columns, their declared types, whether NULL is allowed, the default, and which column is the primary key.</span>
+  <span class="ar" lang="ar" dir="rtl">إنشاؤه لا يغيّر شيئًا تراه: جدول بلا صفوف لا يطبع شيئًا. فأكّد البنية بدلًا من ذلك. أمر <code class="ic">DESCRIBE dept</code> في أوراكل أمر عميل لا SQL؛ ومكافئه في SQLite براغما، تعيد الأعمدة وأنواعها المعلنة وهل يُسمح بـ NULL والقيمة الافتراضية وأي عمود هو المفتاح الأساسي.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">describe.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>PRAGMA table_info(DEPT);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">4 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>cid</th><th>name</th><th>type</th><th>notnull</th><th>dflt_value</th><th>pk</th></tr></thead><tbody><tr><td class="num">0</td><td>DEPTNO</td><td>INTEGER</td><td class="num">0</td><td class="nullv">NULL</td><td class="num">0</td></tr><tr><td class="num">1</td><td>DNAME</td><td>TEXT</td><td class="num">0</td><td class="nullv">NULL</td><td class="num">0</td></tr><tr><td class="num">2</td><td>LOC</td><td>TEXT</td><td class="num">0</td><td class="nullv">NULL</td><td class="num">0</td></tr><tr><td class="num">3</td><td>CREATE_DATE</td><td>TEXT</td><td class="num">0</td><td>date('now')</td><td class="num">0</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Read the result as the table's contract: four columns, <code class="ic">notnull</code> is 0 everywhere (nothing forbids NULL yet), <code class="ic">dflt_value</code> carries the default expression for <code class="ic">CREATE_DATE</code> only, and <code class="ic">pk</code> is 0 because no primary key was declared. Lesson 03 adds those.</span>
+  <span class="ar" lang="ar" dir="rtl">اقرأ الناتج كعقد الجدول: أربعة أعمدة، و<code class="ic">notnull</code> صفر في كلها (لا شيء يمنع NULL بعد)، و<code class="ic">dflt_value</code> يحمل تعبير القيمة الافتراضية لـ <code class="ic">CREATE_DATE</code> وحده، و<code class="ic">pk</code> صفر لأن أي مفتاح أساسي لم يُعلن. الدرس ٠٣ يضيف ذلك.</span></p>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> Data types<span class="ar" lang="ar" dir="rtl">أنواع البيانات</span></h2>
+  <p class="p"><span class="en">The lecture's table of types. The middle column is what the same idea is called in the sandbox, and the last column is the part students get wrong in an exam.</span>
+  <span class="ar" lang="ar" dir="rtl">جدول الأنواع في المحاضرة. والعمود الأوسط هو اسم الفكرة نفسها في المتجر، والعمود الأخير هو الجزء الذي يخطئ فيه الطلاب في الامتحان.</span></p>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>Data type</th><th>Description</th><th>In the sandbox</th></tr></thead>
+    <tbody>
+      <tr><td><code class="ic">VARCHAR2(size)</code></td><td>variable-length character data</td><td><code class="ic">TEXT</code></td></tr>
+      <tr><td><code class="ic">CHAR(size)</code></td><td>fixed-length character data</td><td><code class="ic">TEXT</code> (padding is not enforced)</td></tr>
+      <tr><td><code class="ic">NUMBER(p,s)</code></td><td>variable-length numeric data</td><td><code class="ic">INTEGER</code> or <code class="ic">REAL</code></td></tr>
+      <tr><td><code class="ic">DATE</code></td><td>date and time values</td><td><code class="ic">TEXT</code> as <code class="ic">'YYYY-MM-DD'</code></td></tr>
+      <tr><td><code class="ic">LONG</code></td><td>variable-length character data up to 2 GB</td><td><code class="ic">TEXT</code></td></tr>
+      <tr><td><code class="ic">CLOB</code></td><td>character data up to 4 GB</td><td><code class="ic">TEXT</code></td></tr>
+      <tr><td><code class="ic">RAW</code> and <code class="ic">LONG RAW</code></td><td>raw binary data</td><td><code class="ic">BLOB</code></td></tr>
+      <tr><td><code class="ic">BLOB</code></td><td>binary data up to 4 GB</td><td><code class="ic">BLOB</code></td></tr>
+      <tr><td><code class="ic">BFILE</code></td><td>binary data stored in an external file</td><td>not available</td></tr>
+      <tr><td><code class="ic">ROWID</code></td><td>a base-64 number system representing the unique address of a row</td><td>not available; use a key</td></tr>
+    </tbody>
+  </table></div>
+  <p class="p"><span class="en">Datetime types go further than DATE: <code class="ic">TIMESTAMP</code> adds fractional seconds, <code class="ic">INTERVAL YEAR TO MONTH</code> stores an interval of years and months, and <code class="ic">INTERVAL DAY TO SECOND</code> stores days, hours, minutes and seconds.</span>
+  <span class="ar" lang="ar" dir="rtl">أنواع التاريخ والوقت تتجاوز DATE: النوع <code class="ic">TIMESTAMP</code> يضيف أجزاء الثانية، و<code class="ic">INTERVAL YEAR TO MONTH</code> يخزّن فترة بالسنوات والأشهر، و<code class="ic">INTERVAL DAY TO SECOND</code> يخزّن الأيام والساعات والدقائق والثواني.</span></p>
+
+  <p class="p"><span class="en">Here is something worth knowing before the exam, and it is visible in the output: SQLite keeps whatever type name you write, so a column declared <code class="ic">VARCHAR2(14)</code> is accepted and stored with that declaration, then treated as text by its type affinity. You can therefore practise the Oracle type names on this page.</span>
+  <span class="ar" lang="ar" dir="rtl">هناك أمر يستحق المعرفة قبل الامتحان، وهو ظاهر في الناتج: SQLite تحتفظ بأي اسم نوع تكتبه، فالعمود المعلن <code class="ic">VARCHAR2(14)</code> يُقبل ويُخزَّن بهذا التعريف، ثم تُعامله كـ نص بحسب ميول النوع. لذلك يمكنك التدرّب على أسماء أنواع أوراكل في هذه الصفحة.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">oracle-types.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE TYPE_DEMO (
+  CODE      VARCHAR2(4),
+  TITLE     VARCHAR2(14),
+  AMOUNT    NUMBER(8,2),
+  MADE_ON   DATE
+);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">0 rows</span></div><pre class="out-body run">1 row(s) changed</pre></div></figure>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">types-described.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>PRAGMA table_info(TYPE_DEMO);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">4 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>cid</th><th>name</th><th>type</th><th>notnull</th><th>dflt_value</th><th>pk</th></tr></thead><tbody><tr><td class="num">0</td><td>CODE</td><td>VARCHAR2(4)</td><td class="num">0</td><td class="nullv">NULL</td><td class="num">0</td></tr><tr><td class="num">1</td><td>TITLE</td><td>VARCHAR2(14)</td><td class="num">0</td><td class="nullv">NULL</td><td class="num">0</td></tr><tr><td class="num">2</td><td>AMOUNT</td><td>NUMBER(8,2)</td><td class="num">0</td><td class="nullv">NULL</td><td class="num">0</td></tr><tr><td class="num">3</td><td>MADE_ON</td><td>DATE</td><td class="num">0</td><td class="nullv">NULL</td><td class="num">0</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">The declared types came back exactly as written, which is convenient for practice and dangerous for assumptions: SQLite will not reject a 40-character value in <code class="ic">VARCHAR2(14)</code>. Oracle would. The habit to keep is that the size is a real constraint in the system you are marked on.</span>
+  <span class="ar" lang="ar" dir="rtl">عادت الأنواع المعلنة كما كُتبت تمامًا، وهذا مريح للتدرّب وخطر على الافتراضات: SQLite لن ترفض قيمة من ٤٠ حرفًا في <code class="ic">VARCHAR2(14)</code>، بينما أوراكل ترفضها. والعادة التي يجب الاحتفاظ بها أن الحجم قيد حقيقي في النظام الذي تُقيَّم فيه.</span></p>
+</section>
+
+<section class="sec-block" id="s5">
+  <h2 class="sec-h"><span class="sec-num">5</span> DEFAULT, and another user's tables<span class="ar" lang="ar" dir="rtl">القيمة الافتراضية وجداول مستخدم آخر</span></h2>
+  <p class="p"><span class="en">The DEFAULT option gives a column a value during an insert when the insert does not supply one. Literal values, expressions and SQL functions are legal; another column's name or a pseudocolumn are not, and the default's data type must match the column's.</span>
+  <span class="ar" lang="ar" dir="rtl">خيار DEFAULT يعطي العمود قيمة أثناء الإدخال عندما لا يوفر الإدخال قيمة له. القيم الحرفية والتعبيرات ودوال SQL جائزة؛ أما اسم عمود آخر أو عمود زائف فغير جائز، ويجب أن يطابق نوع القيمة الافتراضية نوع العمود.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">default-fills.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>INSERT INTO DEPT (DEPTNO, DNAME, LOC) VALUES (10, 'ACCOUNTING', 'NEW YORK');</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">0 rows</span></div><pre class="out-body run">1 row(s) changed</pre></div></figure>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">default-read.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>SELECT * FROM DEPT;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">1 row</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DEPTNO</th><th>DNAME</th><th>LOC</th><th>CREATE_DATE</th></tr></thead><tbody><tr><td class="num">10</td><td>ACCOUNTING</td><td>NEW YORK</td><td>2026-12-16</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Three values went in, four columns came out: <code class="ic">CREATE_DATE</code> was never mentioned, so the default filled it with today's date. That is the whole point of DEFAULT, and it is why a column list in an INSERT is a promise that the rest have defaults or may be NULL.</span>
+  <span class="ar" lang="ar" dir="rtl">دخلت ثلاث قيم وخرجت أربعة أعمدة: <code class="ic">CREATE_DATE</code> لم يُذكر، فملأته القيمة الافتراضية بتاريخ اليوم. وهذا هو مغزى DEFAULT كله، وهو سبب أن قائمة الأعمدة في INSERT وعدٌ بأن الباقي له قيم افتراضية أو يقبل NULL.</span></p>
+
+  <p class="p"><span class="en">Tables belonging to another user are not in your schema, and you reach them with the owner's name as a prefix. Both users see the same table, each through its qualified name.</span>
+  <span class="ar" lang="ar" dir="rtl">الجداول التي يملكها مستخدم آخر ليست في مخططك، وتصل إليها باسم المالك كبادئة. وكل مستخدم يرى الجدول نفسه، كلٌّ عبر اسمه المؤهَّل.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">schema-prefix.sql</span><span class="cb-chip shell">Oracle only</span></div><pre class="cb-code" tabindex="0"><code>-- user A reads user B's table, and the other way round
+SELECT * FROM userB.employees;
+SELECT * FROM userA.employees;</code></pre></figure>
+
+  <p class="p"><span class="en">This page has no second schema owner, so that panel is Oracle-only: in SQLite the equivalent is <code class="ic">ATTACH DATABASE</code> plus a schema name, which is beyond this lecture.</span>
+  <span class="ar" lang="ar" dir="rtl">هذه الصفحة ليس فيها مالك مخطط ثانٍ، لذلك تلك اللوحة لأوراكل فقط: ومكافئها في SQLite هو <code class="ic">ATTACH DATABASE</code> مع اسم مخطط، وهذا خارج هذه المحاضرة.</span></p>
+</section>
+
+<section class="sec-block" id="s6">
+  <h2 class="sec-h"><span class="sec-num">6</span> Creating a table from a query<span class="ar" lang="ar" dir="rtl">إنشاء جدول من استعلام</span></h2>
+  <p class="p"><span class="en">A table can be created and filled in one statement by writing a subquery instead of a column list. The new table takes its columns from the query's select list, and its rows from whatever the query returns.</span>
+  <span class="ar" lang="ar" dir="rtl">يمكن إنشاء جدول وتعبئته بأمر واحد بكتابة استعلام فرعي بدل قائمة الأعمدة. ويأخذ الجدول الجديد أعمدته من قائمة اختيار الاستعلام، وصفوفه مما يعيده الاستعلام.</span></p>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">ctas.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE HIGH_EARNERS AS
+SELECT FNAME, LNAME, SALARY
+FROM   EMPLOYEE
+WHERE  SALARY &gt; 30000;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">0 rows</span></div><pre class="out-body run">1 row(s) changed</pre></div></figure>
+
+  <figure class="cb"><div class="cb-bar"><span class="cb-name">ctas-read.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>SELECT * FROM HIGH_EARNERS ORDER BY SALARY DESC;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">4 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>LNAME</th><th>SALARY</th></tr></thead><tbody><tr><td>James</td><td>Borg</td><td class="num">55000</td></tr><tr><td>Jennifer</td><td>Wallace</td><td class="num">43000</td></tr><tr><td>Franklin</td><td>Wong</td><td class="num">40000</td></tr><tr><td>Ramesh</td><td>Narayan</td><td class="num">38000</td></tr></tbody></table></div></div></figure>
+
+  <p class="p"><span class="en">Four rows copied, three columns wide, and no constraints came with them: the new table has no primary key, no foreign key and no CHECK, even though the source table has several. That is the price of the shortcut, and it is the reason a copy made this way is fine for a report and wrong as a permanent table.</span>
+  <span class="ar" lang="ar" dir="rtl">نُسخت أربعة صفوف بثلاثة أعمدة، ولم تأتِ معها أي قيود: الجدول الجديد بلا مفتاح أساسي ولا مفتاح خارجي ولا CHECK، مع أن الجدول المصدر فيه عدة قيود. وهذا ثمن الاختصار، وهو سبب أن النسخة بهذه الطريقة تصلح لتقرير ولا تصلح جدولًا دائمًا.</span></p>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">7</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">Which of these names are legal in Oracle: <code class="ic">2ND_TRY</code>, <code class="ic">EMP_LIST</code>, <code class="ic">EMP-LIST</code>, <code class="ic">EMPLOYEE#2</code>, <code class="ic">SELECT</code>?</span><span class="ar" lang="ar" dir="rtl">أي هذه الأسماء جائز في أوراكل: <code class="ic">2ND_TRY</code>، <code class="ic">EMP_LIST</code>، <code class="ic">EMP-LIST</code>، <code class="ic">EMPLOYEE#2</code>، <code class="ic">SELECT</code>؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Legal: <code class="ic">EMP_LIST</code> and <code class="ic">EMPLOYEE#2</code>. Illegal: <code class="ic">2ND_TRY</code> (starts with a digit), <code class="ic">EMP-LIST</code> (the hyphen is not in the allowed set, so the parser reads it as minus), <code class="ic">SELECT</code> (a reserved word). The underscore and the <code class="ic">#</code> are the two characters people forget are allowed.</span>
+        <span class="ar" lang="ar" dir="rtl">الجائز: <code class="ic">EMP_LIST</code> و<code class="ic">EMPLOYEE#2</code>. وغير الجائز: <code class="ic">2ND_TRY</code> (يبدأ برقم)، و<code class="ic">EMP-LIST</code> (الشرطة ليست في المجموعة المسموحة، فيقرأها المحلل ناقصًا)، و<code class="ic">SELECT</code> (كلمة محجوزة). والشرطة السفلية و<code class="ic">#</code> هما الحرفان اللذان ينسى الناس أنهما مسموحان.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">Create a table <code class="ic">STUDENT</code> with an integer id, a name of up to 30 characters, a mark, and a registration date that defaults to today. Then show its structure.</span><span class="ar" lang="ar" dir="rtl">أنشئ جدول <code class="ic">STUDENT</code> فيه معرّف صحيح، واسم حتى ٣٠ حرفًا، ودرجة، وتاريخ تسجيل قيمته الافتراضية اليوم. ثم اعرض بنيته.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="cb"><div class="cb-bar"><span class="cb-name">ex-student.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE STUDENT (
+  STU_ID     INTEGER PRIMARY KEY,
+  STU_NAME   VARCHAR2(30),
+  MARK       NUMBER(4,1),
+  REG_DATE   DATE DEFAULT (date('now'))
+);
+
+PRAGMA table_info(STUDENT);</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">4 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>cid</th><th>name</th><th>type</th><th>notnull</th><th>dflt_value</th><th>pk</th></tr></thead><tbody><tr><td class="num">0</td><td>STU_ID</td><td>INTEGER</td><td class="num">0</td><td class="nullv">NULL</td><td class="num">1</td></tr><tr><td class="num">1</td><td>STU_NAME</td><td>VARCHAR2(30)</td><td class="num">0</td><td class="nullv">NULL</td><td class="num">0</td></tr><tr><td class="num">2</td><td>MARK</td><td>NUMBER(4,1)</td><td class="num">0</td><td class="nullv">NULL</td><td class="num">0</td></tr><tr><td class="num">3</td><td>REG_DATE</td><td>DATE</td><td class="num">0</td><td>date('now')</td><td class="num">0</td></tr></tbody></table></div></div></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Why the last column matters</span><span class="ar" lang="ar" dir="rtl">لماذا العمود الأخير مهم</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Two statements in one panel ran one after another, which is what a semicolon means. In the result, <code class="ic">pk</code> is 1 for <code class="ic">STU_ID</code> because it was declared the primary key, and <code class="ic">dflt_value</code> holds the default for <code class="ic">REG_DATE</code>. If you had written <code class="ic">DEFAULT date('now')</code> without the parentheses around the expression, Oracle would reject it; wrapping an expression in parentheses is the portable way to write it.</span>
+        <span class="ar" lang="ar" dir="rtl">أمران في لوحة واحدة نُفّذا واحدًا بعد الآخر، وهذا معنى الفاصلة المنقوطة. وفي الناتج <code class="ic">pk</code> يساوي ١ لـ <code class="ic">STU_ID</code> لأنه أُعلن مفتاحًا أساسيًا، و<code class="ic">dflt_value</code> يحمل القيمة الافتراضية لـ <code class="ic">REG_DATE</code>. ولو كتبت <code class="ic">DEFAULT date('now')</code> بلا أقواس حول التعبير لرفضها أوراكل؛ ووضع التعبير بين قوسين هو الطريقة المحمولة لكتابتها.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">Make a table <code class="ic">RESEARCH_STAFF</code> holding only the employees of department 5, with their names and salaries.</span><span class="ar" lang="ar" dir="rtl">أنشئ جدولًا <code class="ic">RESEARCH_STAFF</code> يحمل موظفي القسم ٥ فقط، بأسمائهم ورواتبهم.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="cb"><div class="cb-bar"><span class="cb-name">ex-ctas.sql</span><span class="cb-chip py">SQL</span><div class="cb-actions"><button class="cbtn run" type="button" data-act="run"><span class="en">Run</span><span class="ar" lang="ar" dir="rtl">شغّل</span></button><button class="cbtn ghost" type="button" data-act="edit"><span class="en">Edit</span><span class="ar" lang="ar" dir="rtl">عدّل</span></button><button class="cbtn ghost" type="button" data-act="copy"><span class="en">Copy</span><span class="ar" lang="ar" dir="rtl">انسخ</span></button></div></div><pre class="cb-code" tabindex="0"><code>CREATE TABLE RESEARCH_STAFF AS
+SELECT FNAME, LNAME, SALARY
+FROM   EMPLOYEE
+WHERE  DNO = 5;
+
+SELECT * FROM RESEARCH_STAFF;</code></pre><p class="cb-status"><span class="dot"></span><span class="en">Not run yet. Press Run to execute it yourself.</span><span class="ar" lang="ar" dir="rtl">لم يُشغّل بعد. اضغط شغّل لتنفيذه بنفسك.</span></p><div class="out"><div class="out-head"><span class="out-title"><span class="en">Result of this exact SQL, run on the sandbox data</span><span class="ar" lang="ar" dir="rtl">ناتج هذا الاستعلام نفسه على بيانات المتجر</span></span><span class="out-badge">4 rows</span></div><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>LNAME</th><th>SALARY</th></tr></thead><tbody><tr><td>John</td><td>Smith</td><td class="num">30000</td></tr><tr><td>Franklin</td><td>Wong</td><td class="num">40000</td></tr><tr><td>Ramesh</td><td>Narayan</td><td class="num">38000</td></tr><tr><td>Joyce</td><td>English</td><td class="num">25000</td></tr></tbody></table></div></div></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Four rows, because department 5 has four employees. The filter is in the subquery, so it decided which rows were copied; the select list decided which columns exist in the new table. If you had left out <code class="ic">WHERE</code>, all eight rows would have been copied and the table would be a duplicate of the source with fewer columns.</span>
+        <span class="ar" lang="ar" dir="rtl">أربعة صفوف، لأن القسم ٥ فيه أربعة موظفين. والترشيح داخل الاستعلام الفرعي، فهو الذي قرر أي صفوف تُنسخ؛ وقائمة الاختيار قررت أي أعمدة توجد في الجدول الجديد. ولو تركت <code class="ic">WHERE</code> لَنُسخت الصفوف الثمانية كلها وصار الجدول نسخة من المصدر بأعمدة أقل.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="s01-what-is-sql.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">01</span><span class="en">What SQL Is</span><span class="pg-ar" lang="ar" dir="rtl">ما هي SQL</span></span></a>
+  <a class="pg next" href="s03-constraints.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">03</span><span class="en">Constraints</span><span class="pg-ar" lang="ar" dir="rtl">القيود</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

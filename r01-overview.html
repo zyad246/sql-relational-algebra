@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Queries as expressions over relations, and why the algebra is closed.">
+<title>Relational algebra: the idea · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="r01-overview.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item is-current" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t2">Track 2 · Lesson 01</span><span class="en">Chapter 6, pages 1 to 8</span><span class="ar" lang="ar" dir="rtl">الفصل ٦، الصفحات ١ إلى ٨</span></p>
+  <h1 class="lab-title"><span class="en">The idea of an algebra</span><span class="ar h1-ar" lang="ar" dir="rtl">فكرة الجبر</span></h1>
+  <p class="lead"><span class="en">Relational algebra is the basic set of operations for the relational model. It exists so that a query can be written as an expression, and an expression is something a machine can rewrite, reorder and optimise. This lesson sets up the idea, the vocabulary and the data; the six lessons after it are the operations themselves.</span>
+  <span class="ar" lang="ar" dir="rtl">الجبر العلائقي هو مجموعة العمليات الأساسية للنموذج العلائقي. وُجد لتُكتب الاستعلامات كتعبيرات، والتعبير شيء تستطيع الآلة إعادة كتابته وترتيبه وتحسينه. هذا الدرس يضع الفكرة والمصطلحات والبيانات؛ والدروس الستة بعده هي العمليات نفسها.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">What it is, and why it is closed</span><span class="ar" lang="ar" dir="rtl">ما هو، ولماذا هو مغلق</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">Where the word comes from</span><span class="ar" lang="ar" dir="rtl">من أين جاءت الكلمة</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">The four groups of operations</span><span class="ar" lang="ar" dir="rtl">مجموعات العمليات الأربع</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">The COMPANY data</span><span class="ar" lang="ar" dir="rtl">بيانات COMPANY</span></a></li>
+    <li><a href="#ex"><span class="toc-n">5</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> What it is, and why it is closed<span class="ar" lang="ar" dir="rtl">ما هو، ولماذا هو مغلق</span></h2>
+  <p class="p"><span class="en">Relational algebra is the basic set of operations for the relational model. These operations let a user specify basic retrieval requests, which is a formal way of saying: this is how you ask a database a question. The result of an operation is a new relation, which may have been formed from one or more input relations.</span>
+  <span class="ar" lang="ar" dir="rtl">الجبر العلائقي هو مجموعة العمليات الأساسية للنموذج العلائقي. وهذه العمليات تتيح للمستخدم تحديد طلبات استرجاع أساسية، وهذا تعبير رسمي عن: هكذا تسأل قاعدة بيانات سؤالًا. وناتج أي عملية علاقة جديدة، قد تكون مكوّنة من علاقة واحدة أو أكثر مدخلة.</span></p>
+  <p class="p"><span class="en">That last sentence is the whole design. Because every result is itself a relation, the output of one operation can be the input of the next, and this property is what makes the algebra "closed": all objects in relational algebra are relations. A sequence of operations therefore forms an expression, and the result of an expression is also a relation, which represents the result of a query.</span>
+  <span class="ar" lang="ar" dir="rtl">الجملة الأخيرة هي التصميم كله. فلأن كل ناتج هو علاقة، يصبح ناتج عملية مدخلًا للعملية التالية، وهذه الخاصية هي ما يجعل الجبر «مغلقًا»: كل الكائنات في الجبر العلائقي علاقات. لذلك تشكّل سلسلة العمليات تعبيرًا، وناتج التعبير علاقة أيضًا، تمثّل ناتج الاستعلام.</span></p>
+  <p class="p"><span class="en">Why care about a closed algebra? Because it gives the database something to work with. If a query is an expression tree, the engine can push a filter down, reorder a join, or replace one expression with an equivalent cheaper one, and it can prove the two are equivalent. SQL's SELECT is a language for people; relational algebra is the language the optimiser thinks in.</span>
+  <span class="ar" lang="ar" dir="rtl">ولماذا يهمنا جبر مغلق؟ لأنه يعطي قاعدة البيانات شيئًا تعمل عليه. فإذا كان الاستعلام شجرة تعبير، أمكن للمحرك أن ينزل بالترشيح إلى الأسفل، أو يعيد ترتيب الربط، أو يستبدل تعبيرًا بتعبير مكافئ أرخص، ويستطيع إثبات التكافؤ. فـ SELECT لغة للناس، والجبر العلائقي هو اللغة التي يفكر بها المحسّن.</span></p>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> Where the word comes from<span class="ar" lang="ar" dir="rtl">من أين جاءت الكلمة</span></h2>
+  <p class="p"><span class="en">The lecture opens with the history, and it is worth keeping. Muhammad ibn Musa al-Khwarizmi (800 to 847 CE) wrote a book titled <em>al-jabr</em> about the arithmetic of variables. The book was translated into Latin, and its title gave algebra its name. Al-Khwarizmi called variables <em>shay</em>, the Arabic word for "thing"; Spanish transliterated that as <em>xay</em>, because x was pronounced sh in Spain, and in time the word was abbreviated to <em>x</em>. And the word algorithm comes from his own name.</span>
+  <span class="ar" lang="ar" dir="rtl">تفتتح المحاضرة بالتاريخ، وهو يستحق الاحتفاظ به. كتب محمد بن موسى الخوارزمي (٨٠٠ إلى ٨٤٧ م) كتابًا عنوانه <em>الجبر</em> عن حساب المتغيرات. تُرجم الكتاب إلى اللاتينية، فأعطى عنوانه للجبر اسمه. وسمّى الخوارزمي المتغيرات «شيء»، فنقلتها الإسبانية <em>xay</em> لأن حرف x كان يُلفظ sh في إسبانيا، ثم اختُصرت الكلمة إلى <em>x</em>. وكلمة algorithm نفسها من اسمه.</span></p>
+  <p class="p"><span class="en">The connection is not decoration. Both words describe the same move: replace particular numbers with names, then reason about the names. Relational algebra does exactly that with tables.</span>
+  <span class="ar" lang="ar" dir="rtl">والرابط ليس زينة. فالكلمتان تصفان الحركة نفسها: استبدل الأرقام المعينة بأسماء، ثم استنتج على الأسماء. والجبر العلائقي يفعل ذلك بالجداول تمامًا.</span></p>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> The four groups of operations<span class="ar" lang="ar" dir="rtl">مجموعات العمليات الأربع</span></h2>
+  <p class="p"><span class="en">The lecture groups the operations four ways. Learn the groups as groups: each lesson in this track takes one.</span>
+  <span class="ar" lang="ar" dir="rtl">تجمّع المحاضرة العمليات في أربع مجموعات. احفظ المجموعات كمجموعات: وكل درس في هذا المسار يأخذ واحدة.</span></p>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>Group</th><th>Operation</th><th>Symbol</th><th>Lesson</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3"><strong>Unary</strong><br><span class="note-inline">one relation in</span></td><td>SELECT</td><td><span class="ra"><span class="op">σ</span></span> (sigma)</td><td>R02</td></tr>
+      <tr><td>PROJECT</td><td><span class="ra"><span class="op">π</span></span> (pi)</td><td>R02</td></tr>
+      <tr><td>RENAME</td><td><span class="ra"><span class="op">ρ</span></span> (rho)</td><td>R02</td></tr>
+      <tr><td rowspan="4"><strong>Set theory</strong></td><td>UNION</td><td><span class="ra"><span class="op">∪</span></span></td><td>R03</td></tr>
+      <tr><td>INTERSECTION</td><td><span class="ra"><span class="op">∩</span></span></td><td>R03</td></tr>
+      <tr><td>DIFFERENCE (MINUS)</td><td><span class="ra"><span class="op">−</span></span></td><td>R03</td></tr>
+      <tr><td>CARTESIAN PRODUCT</td><td><span class="ra"><span class="op">×</span></span></td><td>R03</td></tr>
+      <tr><td rowspan="2"><strong>Binary</strong><br><span class="note-inline">two relations in</span></td><td>JOIN (several variations)</td><td><span class="ra"><span class="op">⋈</span></span></td><td>R04</td></tr>
+      <tr><td>DIVISION</td><td><span class="ra"><span class="op">÷</span></span></td><td>R05</td></tr>
+      <tr><td rowspan="2"><strong>Additional</strong></td><td>OUTER JOINS, OUTER UNION</td><td><span class="ra">⟕ ⟖ ⟗</span></td><td>R06</td></tr>
+      <tr><td>AGGREGATE FUNCTIONS</td><td><span class="ra"><span class="op">ℱ</span></span></td><td>R06</td></tr>
+    </tbody>
+  </table></div>
+  <p class="p"><span class="en">The lecture also names a complete set: SELECT, PROJECT, UNION, DIFFERENCE, RENAME and CARTESIAN PRODUCT are enough to express any other relational algebra expression. Intersection and join are therefore conveniences, not necessities, and the lecture shows both reductions: intersection as a union and two differences, and join as a product followed by a selection.</span>
+  <span class="ar" lang="ar" dir="rtl">وتذكر المحاضرة أيضًا مجموعة كاملة: الاختيار والإسقاط والاتحاد والفرق وإعادة التسمية والضرب الديكارتي تكفي للتعبير عن أي تعبير جبري علائقي آخر. فالتقاطع والربط إذن تسهيلات لا ضرورات، وتعرض المحاضرة الاختصارين: التقاطع اتحاد وفرقان، والربط ضرب ديكارتي يتبعه اختيار.</span></p>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> The COMPANY data<span class="ar" lang="ar" dir="rtl">بيانات COMPANY</span></h2>
+  <p class="p"><span class="en">Every example in this track uses the COMPANY database, and it is loaded in the sandbox so each result table below is a real query result. Six tables, and the arrows between them are the foreign keys.</span>
+  <span class="ar" lang="ar" dir="rtl">كل مثال في هذا المسار يستخدم قاعدة COMPANY، وهي محمّلة في المتجر، فكل جدول ناتج أدناه نتيجة استعلام حقيقية. ستة جداول، والأسهم بينها هي المفاتيح الخارجية.</span></p>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>Table</th><th>Columns</th><th>Key</th></tr></thead>
+    <tbody>
+      <tr><td><strong>EMPLOYEE</strong></td><td>FNAME, MINIT, LNAME, SSN, BDATE, ADDRESS, SEX, SALARY, SUPERSSN, DNO</td><td>SSN</td></tr>
+      <tr><td><strong>DEPARTMENT</strong></td><td>DNAME, DNUMBER, MGRSSN, MGRSTARTDATE</td><td>DNUMBER</td></tr>
+      <tr><td><strong>DEPT_LOCATIONS</strong></td><td>DNUMBER, DLOCATION</td><td>(DNUMBER, DLOCATION)</td></tr>
+      <tr><td><strong>PROJECT</strong></td><td>PNAME, PNUMBER, PLOCATION, DNUM</td><td>PNUMBER</td></tr>
+      <tr><td><strong>WORKS_ON</strong></td><td>ESSN, PNO, HOURS</td><td>(ESSN, PNO)</td></tr>
+      <tr><td><strong>DEPENDENT</strong></td><td>ESSN, DEPENDENT_NAME, SEX, BDATE, RELATIONSHIP</td><td>(ESSN, DEPENDENT_NAME)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="p"><span class="en">Two of these tables exist to connect the others. <code class="ic">WORKS_ON</code> links employees to projects many-to-many, with HOURS as the fact you can aggregate. <code class="ic">DEPENDENT</code> links each employee to the people who depend on them, which is why it has no key of its own: an employee can have several dependents, and the pair (ESSN, DEPENDENT_NAME) is what identifies one.</span>
+  <span class="ar" lang="ar" dir="rtl">جدولان من هذه موجودان ليربطا غيرهما. <code class="ic">WORKS_ON</code> يربط الموظفين بالمشروعات علاقة متعدد بمتعدد، و HOURS هو الحقيقة التي يمكن تجميعها. و<code class="ic">DEPENDENT</code> يربط كل موظف بمن يعتمدون عليه، ولهذا لا مفتاح له وحده: فقد يكون للموظف عدة تابعين، والزوج (ESSN, DEPENDENT_NAME) هو ما يميّز واحدًا.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">data</span><span class="rel-title"><span class="en">What is loaded, and how many rows each table holds</span><span class="ar" lang="ar" dir="rtl">ما هو محمّل، وكم صفًا في كل جدول</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>TABLE_NAME</th><th>ROWS</th></tr></thead><tbody><tr><td>EMPLOYEE</td><td class="num">8</td></tr><tr><td>DEPARTMENT</td><td class="num">3</td></tr><tr><td>DEPT_LOCATIONS</td><td class="num">6</td></tr><tr><td>PROJECT</td><td class="num">6</td></tr><tr><td>WORKS_ON</td><td class="num">16</td></tr><tr><td>DEPENDENT</td><td class="num">7</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">6 rows</span><span class="en">Read from the live database at the moment this page was built.</span><span class="ar" lang="ar" dir="rtl">مقروءة من قاعدة البيانات الحية وقت بناء هذه الصفحة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT 'EMPLOYEE' AS TABLE_NAME, COUNT(*) AS ROWS FROM EMPLOYEE
+UNION ALL SELECT 'DEPARTMENT', COUNT(*) FROM DEPARTMENT
+UNION ALL SELECT 'DEPT_LOCATIONS', COUNT(*) FROM DEPT_LOCATIONS
+UNION ALL SELECT 'PROJECT', COUNT(*) FROM PROJECT
+UNION ALL SELECT 'WORKS_ON', COUNT(*) FROM WORKS_ON
+UNION ALL SELECT 'DEPENDENT', COUNT(*) FROM DEPENDENT;</code></pre></details></figure>
+
+  <p class="p"><span class="en">One thing to fix in your head before the next lesson: in relational algebra, SELECT does not mean what SQL's SELECT means. <span class="ra"><span class="op">σ</span></span> chooses <em>rows</em>; SQL's <code class="ic">SELECT</code> chooses <em>columns</em>. The operation that chooses columns is <span class="ra"><span class="op">π</span></span>. The naming is the single most confusing thing in this chapter, and it is a historical accident, not a trick.</span>
+  <span class="ar" lang="ar" dir="rtl">شيء واحد ثبّته في ذهنك قبل الدرس القادم: في الجبر العلائقي لا تعني SELECT ما تعنيه SELECT في SQL. فـ <span class="ra"><span class="op">σ</span></span> تختار <em>الصفوف</em>، بينما <code class="ic">SELECT</code> في SQL تختار <em>الأعمدة</em>. والعملية التي تختار الأعمدة هي <span class="ra"><span class="op">π</span></span>. وهذا التسمية أكثر ما يربك في هذا الفصل، وهي حادثة تاريخية لا حيلة.</span></p>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">5</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">Which group does each operation belong to: <span class="ra"><span class="op">π</span></span>, <span class="ra"><span class="op">×</span></span>, <span class="ra"><span class="op">÷</span></span>, <span class="ra"><span class="op">ℱ</span></span>?</span><span class="ar" lang="ar" dir="rtl">إلى أي مجموعة تنتمي كل عملية: <span class="ra"><span class="op">π</span></span>، <span class="ra"><span class="op">×</span></span>، <span class="ra"><span class="op">÷</span></span>، <span class="ra"><span class="op">ℱ</span></span>؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en"><span class="ra"><span class="op">π</span></span> is unary, one relation in and one out. <span class="ra"><span class="op">×</span></span> is from set theory, and it is the only set operation that does not need type compatibility. <span class="ra"><span class="op">÷</span></span> is binary, like join. <span class="ra"><span class="op">ℱ</span></span> is in the additional group, with outer joins.</span>
+        <span class="ar" lang="ar" dir="rtl"><span class="ra"><span class="op">π</span></span> أحادية: علاقة تدخل وعلاقة تخرج. و<span class="ra"><span class="op">×</span></span> من نظرية المجموعات، وهي العملية الوحيدة فيه التي لا تحتاج توافق الأنواع. و<span class="ra"><span class="op">÷</span></span> ثنائية مثل الربط. و<span class="ra"><span class="op">ℱ</span></span> في المجموعة الإضافية مع الربط الخارجي.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">Why does the lecture say the algebra is "closed", and what does that buy the database engine?</span><span class="ar" lang="ar" dir="rtl">لماذا تقول المحاضرة إن الجبر «مغلق»، وماذا يمنح ذلك لمحرك قاعدة البيانات؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Closed because every operation takes relations and returns a relation, so results can be fed into further operations without a special case. That is what allows an expression to be a tree, and a tree is something the optimiser can rewrite: move a filter below a join, replace a product-plus-select with a join, and know the answer does not change.</span>
+        <span class="ar" lang="ar" dir="rtl">مغلق لأن كل عملية تأخذ علاقات وتعيد علاقة، فيمكن تغذية النتائج في عمليات أخرى بلا حالة خاصة. وهذا ما يجعل التعبير شجرة، والشجرة شيء يستطيع المحسّن إعادة كتابته: ينزل بالترشيح تحت الربط، ويستبدل ضربًا واختيارًا بربط، ويعرف أن الإجابة لا تتغير.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">In one sentence each: what does <span class="ra"><span class="op">σ</span></span> do, what does <span class="ra"><span class="op">π</span></span> do, and which one is the SQL SELECT?</span><span class="ar" lang="ar" dir="rtl">بجملة واحدة لكل: ماذا تفعل <span class="ra"><span class="op">σ</span></span>، وماذا تفعل <span class="ra"><span class="op">π</span></span>، وأيّهما هي SELECT في SQL؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en"><span class="ra"><span class="op">σ</span></span> keeps rows that satisfy a condition, so it filters horizontally. <span class="ra"><span class="op">π</span></span> keeps named columns and removes duplicate tuples, so it cuts vertically. SQL's <code class="ic">SELECT</code> list is <span class="ra"><span class="op">π</span></span>, and SQL's <code class="ic">WHERE</code> is <span class="ra"><span class="op">σ</span></span>.</span>
+        <span class="ar" lang="ar" dir="rtl"><span class="ra"><span class="op">σ</span></span> تحتفظ بالصفوف التي تحقق شرطًا، فهي ترشيح أفقي. و<span class="ra"><span class="op">π</span></span> تحتفظ بأعمدة مسمّاة وتحذف الصفوف المكررة، فهي قطع رأسي. وقائمة <code class="ic">SELECT</code> في SQL هي <span class="ra"><span class="op">π</span></span>، و<code class="ic">WHERE</code> في SQL هي <span class="ra"><span class="op">σ</span></span>.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="s07-transactions.html"><span class="pg-k"><span class="en">Previous track</span><span class="ar" lang="ar" dir="rtl">المسار السابق</span></span><span class="pg-t"><span class="pg-n">S07</span><span class="en">Transactions</span><span class="pg-ar" lang="ar" dir="rtl">المعاملات</span></span></a>
+  <a class="pg next" href="r02-select-project.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">R02</span><span class="en">σ, π, ρ</span><span class="pg-ar" lang="ar" dir="rtl">الاختيار والإسقاط وإعادة التسمية</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

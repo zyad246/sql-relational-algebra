@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="The lecture queries, written as a sequence of steps and as one expression, with the SQL.">
+<title>Worked queries · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="r07-queries.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item is-current" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t2">Track 2 · Lesson 07</span><span class="en">Chapter 6, pages 51 to 52</span><span class="ar" lang="ar" dir="rtl">الفصل ٦، الصفحات ٥١ إلى ٥٢</span></p>
+  <h1 class="lab-title"><span class="en">Worked queries</span><span class="ar h1-ar" lang="ar" dir="rtl">استعلامات محلولة</span></h1>
+  <p class="lead"><span class="en">The lecture closes with two queries, each written twice: once as a sequence of steps with named intermediate relations, once as a single expression. This lesson does those two, adds three more in the same style, and ends with the checklist to use when an exam question hands you a sentence and expects an expression.</span>
+  <span class="ar" lang="ar" dir="rtl">تُختم المحاضرة باستعلامين، كل واحد مكتوب مرتين: مرة كسلسلة خطوات بعلاقات وسيطة مسمّاة، ومرة كتعبير واحد. هذا الدرس يحل الاثنين، ويضيف ثلاثة أخرى بالأسلوب نفسه، وينتهي بقائمة تحقق تستخدمها عندما يعطيك سؤال الامتحان جملة وينتظر تعبيرًا.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#q1"><span class="toc-n">1</span><span class="en">Research employees: name and address</span><span class="ar" lang="ar" dir="rtl">موظفو البحث: الاسم والعنوان</span></a></li>
+    <li><a href="#q2"><span class="toc-n">2</span><span class="en">Employees with no dependents</span><span class="ar" lang="ar" dir="rtl">الموظفون بلا توابع</span></a></li>
+    <li><a href="#q3"><span class="toc-n">3</span><span class="en">Hours per project, with names</span><span class="ar" lang="ar" dir="rtl">الساعات لكل مشروع، بالأسماء</span></a></li>
+    <li><a href="#q4"><span class="toc-n">4</span><span class="en">The department with the highest average salary</span><span class="ar" lang="ar" dir="rtl">القسم الأعلى متوسطًا في الرواتب</span></a></li>
+    <li><a href="#q5"><span class="toc-n">5</span><span class="en">The checklist</span><span class="ar" lang="ar" dir="rtl">قائمة التحقق</span></a></li>
+    <li><a href="#ex"><span class="toc-n">6</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="q1">
+  <h2 class="sec-h"><span class="sec-num">1</span> Retrieve the name and address of all employees who work for the Research department<span class="ar" lang="ar" dir="rtl">استرجع اسم وعنوان كل الموظفين الذين يعملون في قسم البحث</span></h2>
+  <p class="p"><span class="en">Procedural form, one operation at a time with a name for each result:</span>
+  <span class="ar" lang="ar" dir="rtl">الصيغة الإجرائية، عملية في كل مرة مع اسم لكل ناتج:</span></p>
+  <p class="ra-big">RESEARCH_DEPT <span class="op">←</span> <span class="op">σ</span><sub>DNAME='Research'</sub>(<span class="rel">DEPARTMENT</span>)<br>RESEARCH_EMPS <span class="op">←</span> (<span class="rel">RESEARCH_DEPT</span> <span class="op">⋈</span><sub>DNUMBER=DNO</sub> <span class="rel">EMPLOYEE</span>)<br>RESULT <span class="op">←</span> <span class="op">π</span><sub>FNAME, LNAME, ADDRESS</sub>(RESEARCH_EMPS)</p>
+  <p class="p"><span class="en">Single expression, which is the same three steps written inside out:</span>
+  <span class="ar" lang="ar" dir="rtl">تعبير واحد، وهو الخطوات الثلاث نفسها مكتوبة من الداخل إلى الخارج:</span></p>
+  <p class="ra-big"><span class="op">π</span><sub>FNAME, LNAME, ADDRESS</sub>(<span class="op">σ</span><sub>DNAME='Research'</sub>(<span class="rel">DEPARTMENT</span>) <span class="op">⋈</span><sub>DNUMBER=DNO</sub> <span class="rel">EMPLOYEE</span>)</p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">step 1</span><span class="rel-title"><span class="en">RESEARCH_DEPT: one row</span><span class="ar" lang="ar" dir="rtl">RESEARCH_DEPT: صف واحد</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>DNAME</th><th>DNUMBER</th><th>MGRSSN</th><th>MGRSTARTDATE</th></tr></thead><tbody><tr><td>Research</td><td class="num">5</td><td>333445555</td><td>1988-05-22</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">1 row</span><span class="en">The department name is in DEPARTMENT; the employees' names are in EMPLOYEE. That is why a join is needed at all.</span><span class="ar" lang="ar" dir="rtl">اسم القسم في DEPARTMENT وأسماء الموظفين في EMPLOYEE. ولهذا يحتاج الأمر ربطًا.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT * FROM DEPARTMENT WHERE DNAME = 'Research';</code></pre></details></figure>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">step 2</span><span class="rel-title"><span class="en">RESEARCH_EMPS: four rows, all ten employee attributes plus the department's</span><span class="ar" lang="ar" dir="rtl">RESEARCH_EMPS: أربعة صفوف، عشر سمات الموظف وسمات القسم</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>MINIT</th><th>LNAME</th><th>SSN</th><th>BDATE</th><th>ADDRESS</th><th>SEX</th><th>SALARY</th><th>SUPERSSN</th><th>DNO</th><th>DNAME</th><th>DNUMBER</th><th>MGRSSN</th><th>MGRSTARTDATE</th></tr></thead><tbody><tr><td>John</td><td>B</td><td>Smith</td><td>123456789</td><td>1965-01-09</td><td>731 Fondren, Houston, TX</td><td>M</td><td class="num">30000</td><td>333445555</td><td class="num">5</td><td>Research</td><td class="num">5</td><td>333445555</td><td>1988-05-22</td></tr><tr><td>Franklin</td><td>T</td><td>Wong</td><td>333445555</td><td>1955-12-08</td><td>638 Voss, Houston, TX</td><td>M</td><td class="num">40000</td><td>888665555</td><td class="num">5</td><td>Research</td><td class="num">5</td><td>333445555</td><td>1988-05-22</td></tr><tr><td>Ramesh</td><td>K</td><td>Narayan</td><td>666884444</td><td>1962-09-15</td><td>975 Fire Oak, Humble, TX</td><td>M</td><td class="num">38000</td><td>333445555</td><td class="num">5</td><td>Research</td><td class="num">5</td><td>333445555</td><td>1988-05-22</td></tr><tr><td>Joyce</td><td>A</td><td>English</td><td>453453453</td><td>1972-07-31</td><td>5631 Rice, Houston, TX</td><td>F</td><td class="num">25000</td><td>333445555</td><td class="num">5</td><td>Research</td><td class="num">5</td><td>333445555</td><td>1988-05-22</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">4 rows</span><span class="en">Join condition DNUMBER = DNO, which is the foreign key in the other direction.</span><span class="ar" lang="ar" dir="rtl">شرط الربط DNUMBER = DNO، وهو المفتاح الخارجي في الاتجاه الآخر.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT E.*, D.DNAME, D.DNUMBER, D.MGRSSN, D.MGRSTARTDATE
+FROM   DEPARTMENT D
+JOIN   EMPLOYEE E ON D.DNUMBER = E.DNO
+WHERE  D.DNAME = 'Research';</code></pre></details></figure>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">result</span><span class="rel-title"><span class="en">RESULT: the three columns the question asked for</span><span class="ar" lang="ar" dir="rtl">RESULT: الأعمدة الثلاثة التي طلبها السؤال</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>LNAME</th><th>ADDRESS</th></tr></thead><tbody><tr><td>Joyce</td><td>English</td><td>5631 Rice, Houston, TX</td></tr><tr><td>Ramesh</td><td>Narayan</td><td>975 Fire Oak, Humble, TX</td></tr><tr><td>John</td><td>Smith</td><td>731 Fondren, Houston, TX</td></tr><tr><td>Franklin</td><td>Wong</td><td>638 Voss, Houston, TX</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">4 rows</span><span class="en">Projection last, because the earlier steps still needed the columns it removes.</span><span class="ar" lang="ar" dir="rtl">الإسقاط آخرًا، لأن الخطوات السابقة ما زالت تحتاج الأعمدة التي يزيلها.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT E.FNAME, E.LNAME, E.ADDRESS
+FROM   DEPARTMENT D
+JOIN   EMPLOYEE E ON D.DNUMBER = E.DNO
+WHERE  D.DNAME = 'Research'
+ORDER  BY E.LNAME;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Why the order is what it is: the filter on the department name must run before the join, so that the join has only one department to match against; the projection must run last, because the filter needed <code class="ic">DNAME</code> and the join needed <code class="ic">DNUMBER</code>, and neither survives the projection.</span>
+  <span class="ar" lang="ar" dir="rtl">لماذا هذا الترتيب: ترشيح اسم القسم يجب أن يسبق الربط ليكون أمام الربط قسم واحد فقط؛ والإسقاط يجب أن يكون أخيرًا، لأن الترشيح احتاج <code class="ic">DNAME</code> والربط احتاج <code class="ic">DNUMBER</code>، ولا يبقى أي منهما بعد الإسقاط.</span></p>
+</section>
+
+<section class="sec-block" id="q2">
+  <h2 class="sec-h"><span class="sec-num">2</span> Retrieve the names of employees who have no dependents<span class="ar" lang="ar" dir="rtl">استرجع أسماء الموظفين الذين لا توابع لهم</span></h2>
+  <p class="p"><span class="en">This is the lecture's second query and the harder of the two, because "no dependents" is an absence, and an absence is not a row you can select. The trick is to compute the employees who <em>do</em> have dependents, then subtract them from all employees.</span>
+  <span class="ar" lang="ar" dir="rtl">هذا هو استعلام المحاضرة الثاني والأصعب، لأن «لا توابع» غياب، والغياب ليس صفًا تختاره. والحيلة أن تحسب الموظفين الذين <em>لديهم</em> توابع ثم تطرحهم من كل الموظفين.</span></p>
+  <p class="ra-big">ALL_EMPS <span class="op">←</span> <span class="op">π</span><sub>SSN</sub>(<span class="rel">EMPLOYEE</span>)<br>EMPS_WITH_DEPS(SSN) <span class="op">←</span> <span class="op">π</span><sub>ESSN</sub>(<span class="rel">DEPENDENT</span>)<br>EMPS_WITHOUT_DEPS <span class="op">←</span> (ALL_EMPS <span class="op">−</span> EMPS_WITH_DEPS)<br>RESULT <span class="op">←</span> <span class="op">π</span><sub>LNAME, FNAME</sub>(EMPS_WITHOUT_DEPS <span class="op">*</span> <span class="rel">EMPLOYEE</span>)</p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">step 3</span><span class="rel-title"><span class="en">EMPS_WITHOUT_DEPS: five social security numbers</span><span class="ar" lang="ar" dir="rtl">EMPS_WITHOUT_DEPS: خمسة أرقام ضمان</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>SSN</th></tr></thead><tbody><tr><td>453453453</td></tr><tr><td>666884444</td></tr><tr><td>888665555</td></tr><tr><td>987987987</td></tr><tr><td>999887777</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">5 rows</span><span class="en">Eight employees minus the three who have dependents.</span><span class="ar" lang="ar" dir="rtl">ثمانية موظفين ناقص الثلاثة الذين لهم توابع.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT SSN FROM EMPLOYEE
+EXCEPT
+SELECT ESSN FROM DEPENDENT
+ORDER  BY SSN;</code></pre></details></figure>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">result</span><span class="rel-title"><span class="en">RESULT: five names</span><span class="ar" lang="ar" dir="rtl">RESULT: خمسة أسماء</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>LNAME</th><th>FNAME</th></tr></thead><tbody><tr><td>Borg</td><td>James</td></tr><tr><td>English</td><td>Joyce</td></tr><tr><td>Jabbar</td><td>Ahmad</td></tr><tr><td>Narayan</td><td>Ramesh</td></tr><tr><td>Zelaya</td><td>Alicia</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">5 rows</span><span class="en">The natural join on SSN brings the names back, because the previous step kept only numbers.</span><span class="ar" lang="ar" dir="rtl">الربط الطبيعي على SSN يعيد الأسماء، لأن الخطوة السابقة احتفظت بالأرقام فقط.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT E.LNAME, E.FNAME
+FROM   EMPLOYEE E
+WHERE  E.SSN NOT IN (SELECT ESSN FROM DEPENDENT)
+ORDER  BY E.LNAME;</code></pre></details></figure>
+
+  <p class="p"><span class="en">The single expression the lecture writes, with the rename made explicit because the two sides must have the same attribute name to subtract:</span>
+  <span class="ar" lang="ar" dir="rtl">التعبير الواحد الذي تكتبه المحاضرة، مع إظهار إعادة التسمية لأن الطرفين يجب أن يحملا اسم السمة نفسه للطرح:</span></p>
+  <p class="ra-big"><span class="op">π</span><sub>LNAME, FNAME</sub>((<span class="op">π</span><sub>SSN</sub>(<span class="rel">EMPLOYEE</span>) <span class="op">−</span> <span class="op">ρ</span><sub>SSN</sub>(<span class="op">π</span><sub>ESSN</sub>(<span class="rel">DEPENDENT</span>))) <span class="op">*</span> <span class="rel">EMPLOYEE</span>)</p>
+  <p class="p"><span class="en">That <span class="ra"><span class="op">ρ</span><sub>SSN</sub></span> is doing real work: without it the left side has an attribute called SSN and the right side one called ESSN, and a difference between them is not defined.</span>
+  <span class="ar" lang="ar" dir="rtl">تلك <span class="ra"><span class="op">ρ</span><sub>SSN</sub></span> تقوم بعمل حقيقي: بدونها يحمل الطرف الأيسر سمة اسمها SSN والطرف الأيمن سمة اسمها ESSN، والفرق بينهما غير معرّف.</span></p>
+</section>
+
+<section class="sec-block" id="q3">
+  <h2 class="sec-h"><span class="sec-num">3</span> Hours per project, with the project names<span class="ar" lang="ar" dir="rtl">الساعات لكل مشروع، مع أسماء المشروعات</span></h2>
+  <p class="p"><span class="en">A query the lecture does not do but an exam will: three operations, and the order matters. Join to get the names, group to summarise, then sort.</span>
+  <span class="ar" lang="ar" dir="rtl">استعلام لا تفعله المحاضرة لكن الامتحان يفعله: ثلاث عمليات، والترتيب مهم. اربط لتحصل على الأسماء، ثم جمّع للتلخيص، ثم رتّب.</span></p>
+  <p class="ra-big"><span class="op">π</span><sub>PNAME, WORKERS, TOTAL_HOURS</sub>(<br>&nbsp;&nbsp;PNAME, PNUMBER <span class="op">ℱ</span><sub>COUNT ESSN, SUM HOURS</sub>(<span class="rel">PROJECT</span> <span class="op">⋈</span><sub>PNUMBER=PNO</sub> <span class="rel">WORKS_ON</span>))</p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">ℱ ⋈</span><span class="rel-title"><span class="en">Six projects, and the total hours each one received</span><span class="ar" lang="ar" dir="rtl">ستة مشروعات، وإجمالي الساعات لكل واحد</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>PNAME</th><th>WORKERS</th><th>TOTAL_HOURS</th></tr></thead><tbody><tr><td>Computerization</td><td class="num">3</td><td class="num">55</td></tr><tr><td>Newbenefits</td><td class="num">3</td><td class="num">55</td></tr><tr><td>ProductX</td><td class="num">2</td><td class="num">52.5</td></tr><tr><td>ProductZ</td><td class="num">2</td><td class="num">50</td></tr><tr><td>ProductY</td><td class="num">3</td><td class="num">37.5</td></tr><tr><td>Reorganization</td><td class="num">3</td><td class="num">25</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">6 rows</span><span class="en">Reorganization has 25 hours from two employees; ProductX has 52.5 from two. The grouping did the summing.</span><span class="ar" lang="ar" dir="rtl">مشروع Reorganization له ٢٥ ساعة من موظفين، و ProductX له ٥٢.٥ من اثنين. والتجميع هو الذي جمع.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT P.PNAME,
+       COUNT(W.ESSN) AS WORKERS,
+       SUM(W.HOURS) AS TOTAL_HOURS
+FROM   PROJECT P
+JOIN   WORKS_ON W ON P.PNUMBER = W.PNO
+GROUP  BY P.PNUMBER, P.PNAME
+ORDER  BY TOTAL_HOURS DESC;</code></pre></details></figure>
+</section>
+
+<section class="sec-block" id="q4">
+  <h2 class="sec-h"><span class="sec-num">4</span> The department with the highest average salary<span class="ar" lang="ar" dir="rtl">القسم الأعلى متوسطًا في الرواتب</span></h2>
+  <p class="p"><span class="en">An aggregate inside an aggregate. First the average per department, then the largest of those averages. In relational algebra this is a grouped <span class="ra"><span class="op">ℱ</span></span> feeding a second <span class="ra"><span class="op">ℱ</span></span>, and in SQL it is a subquery, because you cannot put an aggregate directly inside another aggregate.</span>
+  <span class="ar" lang="ar" dir="rtl">تجميع داخل تجميع. أولًا المتوسط لكل قسم، ثم أكبر تلك المتوسطات. وفي الجبر العلائقي هذا <span class="ra"><span class="op">ℱ</span></span> مجمّع يغذّي <span class="ra"><span class="op">ℱ</span></span> ثانية، وفي SQL استعلام فرعي، لأنك لا تستطيع وضع دالة تجميع داخل أخرى مباشرة.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">ℱ ℱ</span><span class="rel-title"><span class="en">The three averages, then the winner</span><span class="ar" lang="ar" dir="rtl">المتوسطات الثلاثة، ثم الفائز</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>DNO</th><th>AVG_SALARY</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">55000</td></tr><tr><td class="num">5</td><td class="num">33250</td></tr><tr><td class="num">4</td><td class="num">31000</td></tr></tbody></table></div><div class="table-wrap"><table class="tbl"><thead><tr><th>DNAME</th><th>AVG_SALARY</th></tr></thead><tbody><tr><td>Headquarters</td><td class="num">55000</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">4 rows</span><span class="en">Headquarters wins with one employee at 55000, which is why an average can mislead on small groups.</span><span class="ar" lang="ar" dir="rtl">Headquarters يفوز بموظف واحد براتب ٥٥٠٠٠، ولهذا يمكن أن يضلل المتوسط في المجموعات الصغيرة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DNO, ROUND(AVG(SALARY), 2) AS AVG_SALARY
+FROM   EMPLOYEE
+GROUP  BY DNO
+ORDER  BY AVG_SALARY DESC;
+
+SELECT D.DNAME, ROUND(AVG(E.SALARY), 2) AS AVG_SALARY
+FROM   EMPLOYEE E
+JOIN   DEPARTMENT D ON E.DNO = D.DNUMBER
+GROUP  BY D.DNAME
+HAVING AVG(E.SALARY) = (SELECT MAX(A) FROM (SELECT AVG(SALARY) AS A FROM EMPLOYEE GROUP BY DNO));</code></pre></details></figure>
+
+  <p class="p"><span class="en">Read the two result tables together. The first ranks the departments; the second returns only the top one, by comparing each group's average against the maximum average computed in a subquery. <code class="ic">HAVING</code> is to groups what <code class="ic">WHERE</code> is to rows, which is the one new piece of vocabulary here.</span>
+  <span class="ar" lang="ar" dir="rtl">اقرأ الجدولين معًا. الأول يرتّب الأقسام، والثاني يعيد الأعلى وحده بمقارنة متوسط كل مجموعة بأعلى متوسط محسوب في استعلام فرعي. و<code class="ic">HAVING</code> للمجموعات ما <code class="ic">WHERE</code> للصفوف، وهذه هي المفردة الجديدة الوحيدة هنا.</span></p>
+</section>
+
+<section class="sec-block" id="q5">
+  <h2 class="sec-h"><span class="sec-num">5</span> The checklist<span class="ar" lang="ar" dir="rtl">قائمة التحقق</span></h2>
+  <p class="p"><span class="en">When a question arrives as an English sentence, work in this order and the expression writes itself.</span>
+  <span class="ar" lang="ar" dir="rtl">عندما يأتي السؤال جملة إنجليزية، اعمل بهذا الترتيب فيكتب التعبير نفسه.</span></p>
+  <ul class="bullets">
+    <li><div class="bi-item"><span class="en"><strong>What is printed?</strong> That is the last <span class="ra"><span class="op">π</span></span>, and it goes outermost.</span><span class="ar" lang="ar" dir="rtl"><strong>ما الذي يُطبع؟</strong> هذه آخر <span class="ra"><span class="op">π</span></span>، وتوضع في الخارج.</span></div></li>
+    <li><div class="bi-item"><span class="en"><strong>Which tables hold those columns?</strong> Every extra table needs a join condition.</span><span class="ar" lang="ar" dir="rtl"><strong>أي الجداول تحمل تلك الأعمدة؟</strong> كل جدول إضافي يحتاج شرط ربط.</span></div></li>
+    <li><div class="bi-item"><span class="en"><strong>What is being filtered?</strong> That is a <span class="ra"><span class="op">σ</span></span>, and it should be as deep in the expression as it can go.</span><span class="ar" lang="ar" dir="rtl"><strong>ما الذي يُرشّح؟</strong> هذا <span class="ra"><span class="op">σ</span></span>، ويجب أن يكون في أعمق موضع ممكن.</span></div></li>
+    <li><div class="bi-item"><span class="en"><strong>Does the sentence contain "all", "every", "none", or "only"?</strong> Then you need division or a difference, not a selection.</span><span class="ar" lang="ar" dir="rtl"><strong>هل في الجملة «كل» أو «جميع» أو «لا» أو «فقط»؟</strong> إذن تحتاج قسمة أو فرقًا، لا اختيارًا.</span></div></li>
+    <li><div class="bi-item"><span class="en"><strong>Does it contain "for each" or "per"?</strong> Then you need a grouped <span class="ra"><span class="op">ℱ</span></span>.</span><span class="ar" lang="ar" dir="rtl"><strong>هل فيها «لكل» أو «بحسب»؟</strong> إذن تحتاج <span class="ra"><span class="op">ℱ</span></span> مجمّعًا.</span></div></li>
+    <li><div class="bi-item"><span class="en"><strong>Check by hand.</strong> Write the answer you expect from the table, then run it. If the two disagree, the expression is wrong and the table is right.</span><span class="ar" lang="ar" dir="rtl"><strong>تحقق يدويًا.</strong> اكتب الإجابة التي تتوقعها من الجدول، ثم شغّل. فإن اختلفا فالتعبير خطأ والجدول صحيح.</span></div></li>
+  </ul>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">6</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">Retrieve the names of employees who work on every project controlled by department 5, and the names of those who work on at least one.</span><span class="ar" lang="ar" dir="rtl">استرجع أسماء الموظفين الذين يعملون على كل مشروعات القسم ٥، وأسماء من يعملون على واحد على الأقل.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <p class="ra-big">ALL_DEPS5 <span class="op">←</span> <span class="op">π</span><sub>ESSN</sub>(<span class="op">σ</span><sub>PNO IN ...</sub>(<span class="rel">WORKS_ON</span>)) &nbsp;— division<br>ANY_DEPS5 <span class="op">←</span> <span class="op">π</span><sub>ESSN</sub>(<span class="rel">WORKS_ON</span> <span class="op">⋈</span><sub>PNO=PNUMBER</sub> <span class="op">σ</span><sub>DNUM=5</sub>(<span class="rel">PROJECT</span>))</p>
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">answer</span><span class="rel-title"><span class="en">Two answers: nobody covers all three, five cover at least one</span><span class="ar" lang="ar" dir="rtl">إجابتان: لا أحد يغطي الثلاثة، وخمسة يغطون واحدًا على الأقل</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>COVER_ALL</th></tr></thead><tbody><tr><td class="num">0</td></tr></tbody></table></div><div class="table-wrap"><table class="tbl"><thead><tr><th>COVER_AT_LEAST_ONE</th></tr></thead><tbody><tr><td class="num">4</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">The first query is the division from lesson 05; the second is a plain join, and the difference between the two numbers is the lesson.</span><span class="ar" lang="ar" dir="rtl">الاستعلام الأول هو القسمة من الدرس ٠٥، والثاني ربط عادي، والفرق بين العددين هو الدرس.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT COUNT(*) AS COVER_ALL FROM (
+  SELECT DISTINCT W.ESSN FROM WORKS_ON W
+  WHERE NOT EXISTS (SELECT 1 FROM PROJECT P WHERE P.DNUM = 5
+    AND NOT EXISTS (SELECT 1 FROM WORKS_ON W2 WHERE W2.ESSN = W.ESSN AND W2.PNO = P.PNUMBER)));
+
+SELECT COUNT(DISTINCT W.ESSN) AS COVER_AT_LEAST_ONE
+FROM   WORKS_ON W JOIN PROJECT P ON W.PNO = P.PNUMBER
+WHERE  P.DNUM = 5;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">0 and 4. The "all" version is empty because the three department 5 projects are split between different people, and the "at least one" version has four names. If a question uses the word "all", an empty answer is a possible and correct answer; do not assume you made a mistake.</span>
+        <span class="ar" lang="ar" dir="rtl">٠ و٤. نسخة «الكل» فارغة لأن مشروعات القسم ٥ الثلاثة موزعة على أشخاص مختلفين، ونسخة «واحد على الأقل» فيها أربعة أسماء. وإذا استخدم السؤال كلمة «كل» فالإجابة الفارغة إجابة صحيحة وممكنة؛ لا تفترض أنك أخطأت.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">Retrieve the names of employees who work on no project at all.</span><span class="ar" lang="ar" dir="rtl">استرجع أسماء الموظفين الذين لا يعملون على أي مشروع.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <p class="ra-big"><span class="op">π</span><sub>LNAME</sub>((<span class="op">π</span><sub>SSN</sub>(<span class="rel">EMPLOYEE</span>) <span class="op">−</span> <span class="op">ρ</span><sub>SSN</sub>(<span class="op">π</span><sub>ESSN</sub>(<span class="rel">WORKS_ON</span>))) <span class="op">*</span> <span class="rel">EMPLOYEE</span>)</p>
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">answer</span><span class="rel-title"><span class="en">The result: no rows, because every employee works on something</span><span class="ar" lang="ar" dir="rtl">الناتج: لا صفوف، لأن كل موظف يعمل على شيء</span></span></div><div class="rel-body"></div><p class="rel-foot"><span class="rows">0 rows</span><span class="en">An empty answer here is a fact about the data, not a bug in the query.</span><span class="ar" lang="ar" dir="rtl">الإجابة الفارغة هنا حقيقة عن البيانات لا خطأ في الاستعلام.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT LNAME FROM EMPLOYEE
+WHERE  SSN NOT IN (SELECT ESSN FROM WORKS_ON);</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Zero rows: all eight employees appear in WORKS_ON. The structure is the same as the "no dependents" query, with a different table on the right, which is the point of learning the shape rather than the example.</span>
+        <span class="ar" lang="ar" dir="rtl">صفر صفوف: الموظفون الثمانية كلهم في WORKS_ON. والبنية نفسها كاستعلام «لا توابع» مع جدول مختلف على اليمين، وهذا مغزى تعلّم الشكل لا المثال.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">For each project, list its name and the number of employees on it, including projects with nobody.</span><span class="ar" lang="ar" dir="rtl">لكل مشروع، اسرد اسمه وعدد الموظفين عليه، بما في ذلك مشروعات بلا أحد.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">⟕ ℱ</span><span class="rel-title"><span class="en">Six projects, all of them present</span><span class="ar" lang="ar" dir="rtl">ستة مشروعات، كلها موجودة</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>PNAME</th><th>WORKERS</th></tr></thead><tbody><tr><td>ProductX</td><td class="num">2</td></tr><tr><td>ProductY</td><td class="num">3</td></tr><tr><td>ProductZ</td><td class="num">2</td></tr><tr><td>Computerization</td><td class="num">3</td></tr><tr><td>Reorganization</td><td class="num">3</td></tr><tr><td>Newbenefits</td><td class="num">3</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">6 rows</span><span class="en">Every project has at least one worker in this data, so the outer join changes nothing here; on other data it would keep the empty ones.</span><span class="ar" lang="ar" dir="rtl">كل مشروع له عامل واحد على الأقل في هذه البيانات، فالربط الخارجي لا يغيّر شيئًا هنا؛ ومع بيانات أخرى كان سيحتفظ بالفارغة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT P.PNAME, COUNT(W.ESSN) AS WORKERS
+FROM   PROJECT P
+LEFT   JOIN WORKS_ON W ON P.PNUMBER = W.PNO
+GROUP  BY P.PNUMBER, P.PNAME
+ORDER  BY P.PNUMBER;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Six rows, and the counts add up to sixteen assignments, which is the number of rows in WORKS_ON. That arithmetic is the best check that a grouped join did not lose or duplicate anything.</span>
+        <span class="ar" lang="ar" dir="rtl">ستة صفوف، ومجموع الأعداد ستة عشر إسنادًا، وهو عدد صفوف WORKS_ON. وهذه الحسابات أفضل تحقق من أن ربطًا مجمّعًا لم يفقد شيئًا ولم يكرره.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="r06-aggregate.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">R06</span><span class="en">Aggregates and Outer Joins</span><span class="pg-ar" lang="ar" dir="rtl">التجميع والربط الخارجي</span></span></a>
+  <a class="pg next" href="sandbox.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">SB</span><span class="en">SQL Sandbox</span><span class="pg-ar" lang="ar" dir="rtl">متجر SQL</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

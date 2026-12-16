@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Two course tracks in one place: SQL with DDL and DML, and relational algebra, bilingual English and Arabic, with a real SQLite sandbox in the browser.">
+<title>SQL and Relational Algebra · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="index.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item is-current" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<div class="home">
+<header class="hero">
+  <p class="hero-badge"><span class="en">IS1256 · 3rd level · two tracks, one site</span><span class="ar" lang="ar" dir="rtl">المستوى الثالث · مسارَان في موقع واحد</span></p>
+  <h1 class="hero-title"><span class="en">SQL and Relational Algebra</span><span class="ar hero-title-ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></h1>
+  <p class="hero-lede"><span class="en">The two lectures of the course, lesson by lesson: SQL with DDL and DML on one track, relational algebra on the other. Every operation comes with the lecture's example, an easier example of its own, an explanation of why the result looks the way it does, and the SQL that does the same job. The database under every panel is real: SQLite compiled to WebAssembly, running in this page, with the COMPANY and HR tables already loaded.</span>
+  <span class="ar hero-lede-ar" lang="ar" dir="rtl">محاضرتا المقرر، درسًا بدرس: SQL مع DDL و DML في مسار، والجبر العلائقي في مسار آخر. كل عملية معها مثال المحاضرة، ومثال أسهل من إعدادنا، وشرح لسبب ظهور الناتج بهذا الشكل، و SQL الذي يفعل الشيء نفسه. وقاعدة البيانات تحت كل لوحة حقيقية: SQLite مترجمة إلى WebAssembly وتعمل داخل هذه الصفحة، وجداول COMPANY و HR محمّلة فيها.</span></p>
+  <div class="hero-actions">
+    <a class="btn primary" href="s01-what-is-sql.html"><span class="en">Start with SQL 01</span><span class="ar" lang="ar" dir="rtl">ابدأ بـ SQL ٠١</span></a>
+    <a class="btn" href="r01-overview.html"><span class="en">Or relational algebra 01</span><span class="ar" lang="ar" dir="rtl">أو الجبر العلائقي ٠١</span></a>
+    <a class="btn" href="sandbox.html"><span class="en">Open the sandbox</span><span class="ar" lang="ar" dir="rtl">افتح المتجر</span></a>
+  </div>
+  <p class="hero-run"><span class="en">Press Run on any panel and the SQL goes to the database in this page; the rows you see come back from it. Under each panel sits the result of a real run of that exact statement, made when the page was built, so you can compare your run with it. Nothing to install and nothing to sign up for.</span>
+  <span class="ar" lang="ar" dir="rtl">اضغط شغّل على أي لوحة فيذهب الاستعلام إلى قاعدة البيانات داخل هذه الصفحة، والصفوف التي تراها راجعة منها. وأسفل كل لوحة يوجد ناتج تشغيل فعلي لنفس الأمر تم وقت بناء الصفحة، فتقارن تشغيلك به. لا تثبيت ولا تسجيل.</span></p>
+</header>
+
+<section class="block">
+  <h2 class="block-h"><span class="en">The two tracks</span><span class="ar" lang="ar" dir="rtl">المسارَان</span></h2>
+  <div class="two-track">
+    <a class="track-card" href="s01-what-is-sql.html">
+      <span class="track-k"><span class="en">Track 1 · W7 lecture</span><span class="ar" lang="ar" dir="rtl">المسار ١ · محاضرة W7</span></span>
+      <span class="track-t"><span class="en">SQL: DDL and DML</span><span class="ar" lang="ar" dir="rtl">SQL: لغة تعريف البيانات ولغة معالجة البيانات</span></span>
+      <span class="track-d"><span class="en">What SQL is, then CREATE TABLE, data types, constraints, ALTER and DROP, INSERT, UPDATE, DELETE, and transactions. Seven lessons in the order the lecture teaches them.</span><span class="ar" lang="ar" dir="rtl">ما هي SQL، ثم إنشاء الجداول وأنواع البيانات والقيود، ثم ALTER و DROP، ثم الإضافة والتعديل والحذف، ثم المعاملات. سبعة دروس بترتيب المحاضرة.</span></span>
+    </a>
+    <a class="track-card" href="r01-overview.html">
+      <span class="track-k"><span class="en">Track 2 · chapter 6</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الفصل السادس</span></span>
+      <span class="track-t"><span class="en">Relational algebra</span><span class="ar" lang="ar" dir="rtl">الجبر العلائقي</span></span>
+      <span class="track-d"><span class="en">σ, π, ρ, then union, intersection, difference and the Cartesian product, then joins, division, aggregates and outer joins, and finally the lecture's worked queries as one expression each.</span><span class="ar" lang="ar" dir="rtl">الاختيار والإسقاط وإعادة التسمية، ثم الاتحاد والتقاطع والفرق والضرب الديكارتي، ثم الربط والقسمة والتجميع والربط الخارجي، وأخيرًا استعلامات المحاضرة في تعبير واحد لكل استعلام.</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="block">
+  <h2 class="block-h"><span class="en">What is inside a lesson</span><span class="ar" lang="ar" dir="rtl">ماذا يوجد داخل الدرس</span></h2>
+  <ul class="bullets">
+    <li><div class="bi-item"><span class="en">The idea, defined the way the lecture defines it, in English and Arabic in the same block.</span><span class="ar" lang="ar" dir="rtl">الفكرة، معرّفة كما تعرّفها المحاضرة، بالإنجليزية والعربية في الكتلة نفسها.</span></div></li>
+    <li><div class="bi-item"><span class="en">The lecture's example, then an easier example built for this page, then the sentence that explains why the result has the shape it has.</span><span class="ar" lang="ar" dir="rtl">مثال المحاضرة، ثم مثال أسهل مبني لهذه الصفحة، ثم جملة تشرح سبب ظهور الناتج بهذا الشكل.</span></div></li>
+    <li><div class="bi-item"><span class="en">Every relational-algebra result table is the real output of the equivalent SQL, run on the sandbox data. Open the SQL under the table to see it and run it again.</span><span class="ar" lang="ar" dir="rtl">كل جدول ناتج في الجبر العلائقي هو الناتج الفعلي لاستعلام SQL المكافئ على بيانات المتجر. افتح SQL أسفل الجدول لتراه وتشغّله مرة أخرى.</span></div></li>
+    <li><div class="bi-item"><span class="en">Practice at the end: questions with the answer and the explanation folded behind them, so you answer first and check second.</span><span class="ar" lang="ar" dir="rtl">تطبيق في النهاية: أسئلة مع الإجابة والشرح مطويّين خلفها، فتجيب أولًا ثم تتحقق.</span></div></li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2 class="block-h"><span class="en">Oracle in the lecture, SQLite in this page</span><span class="ar" lang="ar" dir="rtl">أوراكل في المحاضرة، و SQLite في هذه الصفحة</span></h2>
+  <p class="p"><span class="en">The lecture uses Oracle: APEX, SQL Developer, SQL*Plus. This page has to run inside a static web page, so it uses SQLite. The SQL you learn is the same SQL: SELECT, CREATE TABLE, INSERT, UPDATE, DELETE, constraints, transactions. The differences are in the type names and a handful of Oracle-only statements, and every lesson marks them where they appear.</span>
+  <span class="ar" lang="ar" dir="rtl">المحاضرة تستخدم أوراكل: APEX و SQL Developer و SQL*Plus. وهذه الصفحة تعمل داخل صفحة ويب ثابتة، لذلك تستخدم SQLite. اللغة التي تتعلمها هي نفسها: SELECT و CREATE TABLE و INSERT و UPDATE و DELETE والقيود والمعاملات. الاختلاف في أسماء الأنواع وفي أوامر قليلة خاصة بأوراكل، وكل درس يوضحها عند ظهورها.</span></p>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>Oracle (the lecture)</th><th>SQLite (this page)</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td><code class="ic">VARCHAR2(50)</code></td><td><code class="ic">TEXT</code></td><td>SQLite does not limit text length</td></tr>
+      <tr><td><code class="ic">NUMBER(8,2)</code></td><td><code class="ic">INTEGER</code> or <code class="ic">REAL</code></td><td>SQLite has one numeric family</td></tr>
+      <tr><td><code class="ic">DATE</code></td><td><code class="ic">TEXT</code> as <code class="ic">'1999-02-03'</code></td><td>same idea, different storage</td></tr>
+      <tr><td><code class="ic">DESCRIBE t</code></td><td><code class="ic">PRAGMA table_info(t)</code></td><td>a command, not SQL</td></tr>
+      <tr><td><code class="ic">SYSDATE</code></td><td><code class="ic">date('now')</code></td><td>today's date</td></tr>
+      <tr><td><code class="ic">TO_DATE('FEB 3, 1999','MON DD, YYYY')</code></td><td><code class="ic">'1999-02-03'</code></td><td>write the date in ISO form</td></tr>
+      <tr><td><code class="ic">ALTER TABLE t MODIFY (c ...)</code>, <code class="ic">READ ONLY</code></td><td>not supported</td><td>shown as Oracle-only code in lesson 04</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2 class="block-h"><span class="en">The data you will be querying</span><span class="ar" lang="ar" dir="rtl">البيانات التي ستستعلم عنها</span></h2>
+  <p class="p"><span class="en">Two small databases, both loaded in the sandbox. COMPANY is the one the relational-algebra lecture uses: <code class="ic">EMPLOYEE</code>, <code class="ic">DEPARTMENT</code>, <code class="ic">DEPT_LOCATIONS</code>, <code class="ic">PROJECT</code>, <code class="ic">WORKS_ON</code>, <code class="ic">DEPENDENT</code>, with 8 employees. HR is the one the SQL lecture uses: <code class="ic">EMPLOYEES</code> and <code class="ic">DEPARTMENTS</code>, with 27 employees. Open the sandbox to see every column and row count.</span>
+  <span class="ar" lang="ar" dir="rtl">قاعدتا بيانات صغيرتان، كلتاهما محمّلة في المتجر. COMPANY هي التي يستخدمها درس الجبر العلائقي: <code class="ic">EMPLOYEE</code> و<code class="ic">DEPARTMENT</code> و<code class="ic">DEPT_LOCATIONS</code> و<code class="ic">PROJECT</code> و<code class="ic">WORKS_ON</code> و<code class="ic">DEPENDENT</code>، وفيها ٨ موظفين. و HR هي التي يستخدمها درس SQL: <code class="ic">EMPLOYEES</code> و<code class="ic">DEPARTMENTS</code>، وفيها ٢٧ موظفًا. افتح المتجر لترى كل عمود وعدد الصفوف.</span></p>
+  <div class="hero-actions">
+    <a class="btn primary" href="sandbox.html"><span class="en">Open the SQL sandbox</span><span class="ar" lang="ar" dir="rtl">افتح متجر SQL</span></a>
+    <a class="btn" href="reference.html"><span class="en">Reference and exam questions</span><span class="ar" lang="ar" dir="rtl">المرجع وأسئلة امتحانية</span></a>
+  </div>
+</section>
+</div>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

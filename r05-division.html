@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="The division operator, the all-questions it answers, and the SQL that expresses it.">
+<title>Division · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="r05-division.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item is-current" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t2">Track 2 · Lesson 05</span><span class="en">Chapter 6, division · worked example added here</span><span class="ar" lang="ar" dir="rtl">الفصل ٦، القسمة · مثال محلول مضاف هنا</span></p>
+  <h1 class="lab-title"><span class="en">Division</span><span class="ar h1-ar" lang="ar" dir="rtl">القسمة</span></h1>
+  <p class="lead"><span class="en">Division answers the "all" questions: who works on <em>all</em> the projects, who supplies <em>every</em> part, which student took <em>every</em> course. The lecture lists it as a binary operation but the slides stop before working one, so this lesson builds the example from nothing, one real table at a time.</span>
+  <span class="ar" lang="ar" dir="rtl">القسمة تجيب عن أسئلة «كل»: من يعمل على <em>كل</em> المشروعات، ومن يورّد <em>كل</em> القطع، وأي طالب أخذ <em>كل</em> المقررات. تذكرها المحاضرة كعملية ثنائية لكن الشرائح تتوقف قبل حل مثال، فهذا الدرس يبني المثال من الصفر، جدولًا حقيقيًا في كل خطوة.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">The question it answers</span><span class="ar" lang="ar" dir="rtl">السؤال الذي تجيب عنه</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">The definition, in five real steps</span><span class="ar" lang="ar" dir="rtl">التعريف في خمس خطوات حقيقية</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">The SQL that expresses it</span><span class="ar" lang="ar" dir="rtl">الاستعلام المكافئ</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">An easier case, and an empty answer</span><span class="ar" lang="ar" dir="rtl">حالة أسهل وإجابة فارغة</span></a></li>
+    <li><a href="#ex"><span class="toc-n">5</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> The question it answers<span class="ar" lang="ar" dir="rtl">السؤال الذي تجيب عنه</span></h2>
+  <p class="p"><span class="en">Write R as a relation with attributes (X, Y) and S as a relation with attribute (Y). Then R <span class="ra"><span class="op">÷</span></span> S is the set of X-values such that, for every Y-value in S, the pair (X, Y) appears in R. Read it as: the X's that are related to <em>all</em> the Y's.</span>
+  <span class="ar" lang="ar" dir="rtl">اكتب R علاقة بسمات (X, Y) و S علاقة بسمة (Y). فإن R <span class="ra"><span class="op">÷</span></span> S هي مجموعة قيم X التي لكل قيمة Y في S يظهر الزوج (X, Y) في R. اقرأها: قيم X المرتبطة بـ<em>كل</em> قيم Y.</span></p>
+  <p class="p"><span class="en">The word "all" is what makes it hard. "Works on project 10" is a selection. "Works on all the projects in Stafford" is a condition on the set of projects each employee covers, and no single row holds that set.</span>
+  <span class="ar" lang="ar" dir="rtl">كلمة «كل» هي ما يجعلها صعبة. «يعمل على المشروع ١٠» اختيار. أما «يعمل على كل مشروعات Stafford» فشرط على مجموعة المشروعات التي يغطيها كل موظف، ولا صف واحد يحمل تلك المجموعة.</span></p>
+  <p class="p"><span class="en">Our question for the rest of the lesson: the social security numbers of employees who work on all projects located in Stafford.</span>
+  <span class="ar" lang="ar" dir="rtl">سؤالنا لبقية الدرس: أرقام الضمان الاجتماعي للموظفين الذين يعملون على كل المشروعات الموجودة في Stafford.</span></p>
+  <p class="ra-big">RESULT <span class="op">←</span> <span class="op">π</span><sub>ESSN, PNO</sub>(<span class="rel">WORKS_ON</span>) <span class="op">÷</span> <span class="op">π</span><sub>PNUMBER</sub>(<span class="op">σ</span><sub>PLOCATION='Stafford'</sub>(<span class="rel">PROJECT</span>))</p>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> The definition, in five real steps<span class="ar" lang="ar" dir="rtl">التعريف في خمس خطوات حقيقية</span></h2>
+  <p class="p"><span class="en">Division is the one operation you should always expand rather than guess, because the expansion is the proof. Call the dividend R and the divisor S:</span>
+  <span class="ar" lang="ar" dir="rtl">القسمة هي العملية الوحيدة التي يجب أن تفكّها دائمًا بدل تخمينها، لأن التفكيك هو الإثبات. سمِّ المقسوم R والمقسوم عليه S:</span></p>
+  <p class="ra-big">T1 <span class="op">←</span> <span class="op">π</span><sub>X</sub>(R)<br>T2 <span class="op">←</span> <span class="op">π</span><sub>X</sub>((T1 <span class="op">×</span> S) <span class="op">−</span> R)<br>RESULT <span class="op">←</span> T1 <span class="op">−</span> T2</p>
+  <p class="p"><span class="en">In words: take every X. Build every possible pairing of X with the Y's in S. Remove the pairings that really exist in R. Whatever X is left has a missing pairing, so it does not work on all of them. Subtract those from the full list of X and the survivors are the ones you want.</span>
+  <span class="ar" lang="ar" dir="rtl">بالكلمات: خذ كل قيم X. ابنِ كل زوج ممكن بين X وقيم Y في S. احذف الأزواج الموجودة فعلًا في R. فأي X يبقى يكون لديه زوج ناقص، أي لا يعمل على الكل. اطرح هؤلاء من القائمة الكاملة لـ X، فيبقى المطلوب.</span></p>
+
+  <p class="p"><span class="en">Step 0, the divisor: the projects in Stafford.</span>
+  <span class="ar" lang="ar" dir="rtl">الخطوة صفر، المقسوم عليه: المشروعات في Stafford.</span></p>
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">S</span><span class="rel-title"><span class="en">S = π PNUMBER (σ PLOCATION='Stafford' (PROJECT)): two projects</span><span class="ar" lang="ar" dir="rtl">S = π PNUMBER (σ PLOCATION='Stafford' (PROJECT)): مشروعان</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>PNUMBER</th></tr></thead><tbody><tr><td class="num">10</td></tr><tr><td class="num">30</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">Only these two projects are in the 'all' that the question means.</span><span class="ar" lang="ar" dir="rtl">هذان المشروعان فقط هما «الكل» الذي يعنيه السؤال.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT PNUMBER FROM PROJECT WHERE PLOCATION = 'Stafford' ORDER BY PNUMBER;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Step 1, T1: every employee who works on anything at all.</span>
+  <span class="ar" lang="ar" dir="rtl">الخطوة ١، T1: كل موظف يعمل على أي شيء أصلًا.</span></p>
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">T1</span><span class="rel-title"><span class="en">T1 = π ESSN (WORKS_ON): eight employees</span><span class="ar" lang="ar" dir="rtl">T1 = π ESSN (WORKS_ON): ثمانية موظفين</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>ESSN</th></tr></thead><tbody><tr><td>123456789</td></tr><tr><td>333445555</td></tr><tr><td>453453453</td></tr><tr><td>666884444</td></tr><tr><td>888665555</td></tr><tr><td>987654321</td></tr><tr><td>987987987</td></tr><tr><td>999887777</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">8 rows</span><span class="en">All eight employees appear in WORKS_ON, including Borg, who works on one project.</span><span class="ar" lang="ar" dir="rtl">الموظفون الثمانية كلهم في WORKS_ON، ومنهم بورغ الذي يعمل على مشروع واحد.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT ESSN FROM WORKS_ON ORDER BY ESSN;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Step 2, T1 <span class="ra"><span class="op">×</span></span> S: every employee paired with every Stafford project, whether or not the pairing is true. Eight times two is sixteen.</span>
+  <span class="ar" lang="ar" dir="rtl">الخطوة ٢، T1 <span class="ra"><span class="op">×</span></span> S: كل موظف مقرونًا بكل مشروع في Stafford، سواء كان الاقتران صحيحًا أم لا. ثمانية في اثنين ستة عشر.</span></p>
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">T1 × S</span><span class="rel-title"><span class="en">The product: sixteen rows</span><span class="ar" lang="ar" dir="rtl">الضرب: ستة عشر صفًا</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>ESSN</th><th>PNO</th></tr></thead><tbody><tr><td>123456789</td><td class="num">10</td></tr><tr><td>123456789</td><td class="num">30</td></tr><tr><td>333445555</td><td class="num">10</td></tr><tr><td>333445555</td><td class="num">30</td></tr><tr><td>453453453</td><td class="num">10</td></tr><tr><td>453453453</td><td class="num">30</td></tr><tr><td>666884444</td><td class="num">10</td></tr><tr><td>666884444</td><td class="num">30</td></tr><tr><td>888665555</td><td class="num">10</td></tr><tr><td>888665555</td><td class="num">30</td></tr><tr><td>987654321</td><td class="num">10</td></tr><tr><td>987654321</td><td class="num">30</td></tr><tr><td>987987987</td><td class="num">10</td></tr><tr><td>987987987</td><td class="num">30</td></tr><tr><td>999887777</td><td class="num">10</td></tr><tr><td>999887777</td><td class="num">30</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">16 rows</span><span class="en">This is the list of pairings that would exist if everyone worked on everything.</span><span class="ar" lang="ar" dir="rtl">هذه قائمة الأزواج التي كانت ستوجد لو عمل الجميع على كل شيء.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT W.ESSN, P.PNUMBER AS PNO
+FROM   (SELECT DISTINCT ESSN FROM WORKS_ON) W
+CROSS  JOIN (SELECT PNUMBER FROM PROJECT WHERE PLOCATION = 'Stafford') P
+ORDER  BY W.ESSN, P.PNUMBER;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Step 3, (T1 <span class="ra"><span class="op">×</span></span> S) <span class="ra"><span class="op">−</span></span> R: the pairings that do not exist. Sixteen minus the six that are real leaves ten gaps.</span>
+  <span class="ar" lang="ar" dir="rtl">الخطوة ٣، (T1 <span class="ra"><span class="op">×</span></span> S) <span class="ra"><span class="op">−</span></span> R: الأزواج غير الموجودة. ستة عشر ناقص الستة الحقيقية تساوي عشر فجوات.</span></p>
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">−</span><span class="rel-title"><span class="en">The gaps: ten pairings that would be needed and are not there</span><span class="ar" lang="ar" dir="rtl">الفجوات: عشرة أزواج مطلوبة وغير موجودة</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>ESSN</th><th>PNO</th></tr></thead><tbody><tr><td>123456789</td><td class="num">10</td></tr><tr><td>123456789</td><td class="num">30</td></tr><tr><td>333445555</td><td class="num">30</td></tr><tr><td>453453453</td><td class="num">10</td></tr><tr><td>453453453</td><td class="num">30</td></tr><tr><td>666884444</td><td class="num">10</td></tr><tr><td>666884444</td><td class="num">30</td></tr><tr><td>888665555</td><td class="num">10</td></tr><tr><td>888665555</td><td class="num">30</td></tr><tr><td>987654321</td><td class="num">10</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">10 rows</span><span class="en">Every one of these is an employee missing a Stafford project.</span><span class="ar" lang="ar" dir="rtl">كل واحد منها موظف ينقصه مشروع في Stafford.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT W.ESSN, P.PNUMBER AS PNO
+FROM   (SELECT DISTINCT ESSN FROM WORKS_ON) W
+CROSS  JOIN (SELECT PNUMBER FROM PROJECT WHERE PLOCATION = 'Stafford') P
+EXCEPT
+SELECT ESSN, PNO FROM WORKS_ON
+ORDER  BY ESSN, PNO;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Step 4, T2: the employees who appear in that gap list at least once. If your name is in here, you are missing something.</span>
+  <span class="ar" lang="ar" dir="rtl">الخطوة ٤، T2: الموظفون الذين يظهرون في قائمة الفجوات مرة واحدة على الأقل. فإن كان اسمك هنا فأنت ينقصك شيء.</span></p>
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">T2</span><span class="rel-title"><span class="en">T2: six employees, each missing at least one Stafford project</span><span class="ar" lang="ar" dir="rtl">T2: ستة موظفين، كل منهم ينقصه مشروع في Stafford على الأقل</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>ESSN</th></tr></thead><tbody><tr><td>123456789</td></tr><tr><td>333445555</td></tr><tr><td>453453453</td></tr><tr><td>666884444</td></tr><tr><td>888665555</td></tr><tr><td>987654321</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">6 rows</span><span class="en">Six of the eight are in the gap list, so only two can be in the answer.</span><span class="ar" lang="ar" dir="rtl">ستة من ثمانية في قائمة الفجوات، فيمكن لاثنين فقط أن يكونا في الإجابة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT ESSN FROM (
+  SELECT W.ESSN AS ESSN, P.PNUMBER AS PNO
+  FROM   (SELECT DISTINCT ESSN FROM WORKS_ON) W
+  CROSS  JOIN (SELECT PNUMBER FROM PROJECT WHERE PLOCATION = 'Stafford') P
+  EXCEPT
+  SELECT ESSN, PNO FROM WORKS_ON
+) ORDER BY ESSN;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Step 5, T1 <span class="ra"><span class="op">−</span></span> T2: everyone who works on something, minus everyone who is missing something. What remains works on all of it.</span>
+  <span class="ar" lang="ar" dir="rtl">الخطوة ٥، T1 <span class="ra"><span class="op">−</span></span> T2: كل من يعمل على شيء، ناقص كل من ينقصه شيء. وما يبقى يعمل على الكل.</span></p>
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">÷</span><span class="rel-title"><span class="en">RESULT = T1 − T2: two employees work on every Stafford project</span><span class="ar" lang="ar" dir="rtl">RESULT = T1 − T2: موظفان يعملان على كل مشروعات Stafford</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>ESSN</th></tr></thead><tbody><tr><td>987987987</td></tr><tr><td>999887777</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">Both names were absent from the gap list, which is exactly what 'all' means.</span><span class="ar" lang="ar" dir="rtl">الاسمان غائبان عن قائمة الفجوات، وهذا بالضبط معنى «كل».</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT ESSN FROM WORKS_ON
+EXCEPT
+SELECT ESSN FROM (
+  SELECT W.ESSN AS ESSN, P.PNUMBER AS PNO
+  FROM   (SELECT DISTINCT ESSN FROM WORKS_ON) W
+  CROSS  JOIN (SELECT PNUMBER FROM PROJECT WHERE PLOCATION = 'Stafford') P
+  EXCEPT
+  SELECT ESSN, PNO FROM WORKS_ON
+) ORDER BY ESSN;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Two rows, and you can check them by hand in the WORKS_ON table: 987987987 works on 10 and 30, and 999887777 works on 30 and 10. Nobody else covers both.</span>
+  <span class="ar" lang="ar" dir="rtl">صفان، ويمكنك التحقق منهما يدويًا في جدول WORKS_ON: الرقم 987987987 يعمل على ١٠ و٣٠، والرقم 999887777 يعمل على ٣٠ و١٠. ولا أحد غيرهما يغطي الاثنين.</span></p>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> The SQL that expresses it<span class="ar" lang="ar" dir="rtl">الاستعلام المكافئ</span></h2>
+  <p class="p"><span class="en">SQL has no division operator, so the same idea is written as "there is no Stafford project for which this employee has no row". Two negations, which is why the query reads awkwardly the first time.</span>
+  <span class="ar" lang="ar" dir="rtl">لا يوجد في SQL معامل قسمة، فتُكتب الفكرة نفسها كـ«لا يوجد مشروع في Stafford ليس لهذا الموظف صف عليه». نفيان، ولهذا يبدو الاستعلام غريبًا في أول قراءة.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">SQL</span><span class="rel-title"><span class="en">The same answer in SQL: NOT EXISTS inside NOT EXISTS</span><span class="ar" lang="ar" dir="rtl">الإجابة نفسها في SQL: NOT EXISTS داخل NOT EXISTS</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>ESSN</th></tr></thead><tbody><tr><td>987987987</td></tr><tr><td>999887777</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">Identical rows to the algebra result above, from a completely different route.</span><span class="ar" lang="ar" dir="rtl">صفوف مطابقة لنتيجة الجبر أعلاه، من طريق مختلف تمامًا.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT W.ESSN
+FROM   WORKS_ON W
+WHERE  NOT EXISTS (
+         SELECT 1
+         FROM   PROJECT P
+         WHERE  P.PLOCATION = 'Stafford'
+           AND  NOT EXISTS (
+                  SELECT 1 FROM WORKS_ON W2
+                  WHERE  W2.ESSN = W.ESSN AND W2.PNO = P.PNUMBER))
+ORDER  BY W.ESSN;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Read it out loud in English and it becomes ordinary: "an employee qualifies if I cannot find a Stafford project that they are not on". The outer query walks the employees, the middle query walks the Stafford projects, and the inner query tries to find the missing row. Finding nothing is the success condition, which is why the innermost word is NOT EXISTS.</span>
+  <span class="ar" lang="ar" dir="rtl">اقرأها بصوت عالٍ بالإنجليزية تصبح عادية: «الموظف يستحق إذا لم أستطع إيجاد مشروع في Stafford غير موجود فيه». الاستعلام الخارجي يمر على الموظفين، والأوسط على مشروعات Stafford، والداخلي يحاول إيجاد الصف الناقص. وألا يجد شيئًا هو شرط النجاح، ولهذا فالكلمة الأعمق هي NOT EXISTS.</span></p>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> An easier case, and an empty answer<span class="ar" lang="ar" dir="rtl">حالة أسهل وإجابة فارغة</span></h2>
+  <p class="p"><span class="en">When the divisor holds one value, division collapses into a selection. Bellaire has only project 1, so "works on all Bellaire projects" means "works on project 1", and the answer should look familiar.</span>
+  <span class="ar" lang="ar" dir="rtl">عندما يحمل المقسوم عليه قيمة واحدة، تنهار القسمة إلى اختيار. فـ Bellaire فيها المشروع ١ وحده، فـ«يعمل على كل مشروعات Bellaire» تعني «يعمل على المشروع ١»، والإجابة يجب أن تبدو مألوفة.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">÷</span><span class="rel-title"><span class="en">All Bellaire projects is one project, so the answer is everyone on project 1</span><span class="ar" lang="ar" dir="rtl">كل مشروعات Bellaire مشروع واحد، فالإجابة كل من على المشروع ١</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>ESSN</th></tr></thead><tbody><tr><td>123456789</td></tr><tr><td>453453453</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">Two rows, and the same two names a plain selection gives. That is the sanity check: division with a one-element divisor must agree with the selection.</span><span class="ar" lang="ar" dir="rtl">صفان، وهما الاسمان نفسهما اللذان يعطيهما اختيار عادي. وهذا هو التحقق: القسمة على مقسوم عليه من عنصر واحد يجب أن توافق الاختيار.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT W.ESSN
+FROM   WORKS_ON W
+WHERE  NOT EXISTS (
+         SELECT 1 FROM PROJECT P
+         WHERE  P.PLOCATION = 'Bellaire'
+           AND  NOT EXISTS (SELECT 1 FROM WORKS_ON W2 WHERE W2.ESSN = W.ESSN AND W2.PNO = P.PNUMBER))
+ORDER  BY W.ESSN;</code></pre></details></figure>
+
+  <p class="p"><span class="en">And now the case worth understanding: who works on every project of department 5? Those are projects 1, 2 and 3, and the answer is nobody. An empty result is a real answer, and division produces it without an error.</span>
+  <span class="ar" lang="ar" dir="rtl">والآن الحالة التي تستحق الفهم: من يعمل على كل مشروعات القسم ٥؟ وهي المشروعات ١ و٢ و٣، والإجابة لا أحد. والنتيجة الفارغة إجابة حقيقية، والقسمة تنتجها بلا خطأ.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">÷</span><span class="rel-title"><span class="en">Nobody works on all three department 5 projects</span><span class="ar" lang="ar" dir="rtl">لا أحد يعمل على مشروعات القسم ٥ الثلاثة</span></span></div><div class="rel-body"></div><p class="rel-foot"><span class="rows">0 rows</span><span class="en">Zero rows. Smith covers 1 and 2, Narayan covers 3, and nobody covers all three.</span><span class="ar" lang="ar" dir="rtl">صفر صفوف. سميث يغطي ١ و٢، ونارايان يغطي ٣، ولا أحد يغطي الثلاثة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT W.ESSN
+FROM   WORKS_ON W
+WHERE  NOT EXISTS (
+         SELECT 1 FROM PROJECT P
+         WHERE  P.DNUM = 5
+           AND  NOT EXISTS (SELECT 1 FROM WORKS_ON W2 WHERE W2.ESSN = W.ESSN AND W2.PNO = P.PNUMBER));</code></pre></details></figure>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">5</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">Write the division that answers: the social security numbers of employees who work on every project controlled by department 4. Then say, without running it, how many rows you expect.</span><span class="ar" lang="ar" dir="rtl">اكتب القسمة التي تجيب: أرقام الموظفين الذين يعملون على كل مشروع يديره القسم ٤. ثم قل بلا تشغيل كم صفًا تتوقع.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <p class="ra-big"><span class="op">π</span><sub>ESSN, PNO</sub>(<span class="rel">WORKS_ON</span>) <span class="op">÷</span> <span class="op">π</span><sub>PNUMBER</sub>(<span class="op">σ</span><sub>DNUM=4</sub>(<span class="rel">PROJECT</span>))</p>
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">answer</span><span class="rel-title"><span class="en">Two employees cover both department 4 projects</span><span class="ar" lang="ar" dir="rtl">موظفان يغطيان مشروعي القسم ٤</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>ESSN</th></tr></thead><tbody><tr><td>987987987</td></tr><tr><td>999887777</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">Department 4 controls projects 10 and 30, the same two projects that are in Stafford, so the answer matches the lesson's.</span><span class="ar" lang="ar" dir="rtl">القسم ٤ يدير المشروعين ١٠ و٣٠، وهما المشروعان نفسهما في Stafford، فالإجابة توافق إجابة الدرس.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT W.ESSN
+FROM   WORKS_ON W
+WHERE  NOT EXISTS (
+         SELECT 1 FROM PROJECT P
+         WHERE  P.DNUM = 4
+           AND  NOT EXISTS (SELECT 1 FROM WORKS_ON W2 WHERE W2.ESSN = W.ESSN AND W2.PNO = P.PNUMBER))
+ORDER  BY W.ESSN;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Two, because department 4 controls exactly the two Stafford projects. The question is worded differently and has the same answer, which is a good sign you understood it: the divisor is a set of project numbers, and both wordings produce the same set.</span>
+        <span class="ar" lang="ar" dir="rtl">صفان، لأن القسم ٤ يدير المشروعين نفسيهما في Stafford. السؤال مصوغ بشكل مختلف وإجابته واحدة، وهذه علامة جيدة على الفهم: المقسوم عليه مجموعة أرقام مشروعات، والصياغتان تنتجان المجموعة نفسها.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">In the five-step definition, what does the middle step (T1 <span class="ra"><span class="op">×</span></span> S) <span class="ra"><span class="op">−</span></span> R actually hold, in one sentence?</span><span class="ar" lang="ar" dir="rtl">في التعريف الخماسي، ماذا تحمل الخطوة الوسطى (T1 <span class="ra"><span class="op">×</span></span> S) <span class="ra"><span class="op">−</span></span> R في جملة واحدة؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">The gaps: every pairing of an X with a Y that would have to exist for that X to qualify, and does not. Everything else in the definition is bookkeeping around that one list, and the whole operation is "keep the X's that never appear in it".</span>
+        <span class="ar" lang="ar" dir="rtl">الفجوات: كل اقتران بين X و Y كان يجب أن يوجد ليتأهل X، وهو غير موجود. وكل ما في التعريف من غيره تنظيم حول تلك القائمة، والعملية كلها «احتفظ بقيم X التي لا تظهر فيها أبدًا».</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">Why does the SQL use NOT EXISTS twice instead of a count?</span><span class="ar" lang="ar" dir="rtl">لماذا يستخدم الاستعلام NOT EXISTS مرتين بدل العدّ؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">Because counting would need the number of Stafford projects to be known and constant, and it would break the moment a project moved location. The double negation asks the question in the same shape as the definition: for every Y, the pair exists. A count works only when the divisor is fixed by the query text, which is the fragile version of the same idea.</span>
+        <span class="ar" lang="ar" dir="rtl">لأن العدّ يحتاج معرفة عدد مشروعات Stafford وثباته، وينكسر في اللحظة التي ينتقل فيها مشروع. والنفي المزدوج يسأل السؤال بالشكل نفسه الذي في التعريف: لكل Y يوجد الزوج. والعدّ يعمل فقط عندما يكون المقسوم عليه ثابتًا في نص الاستعلام، وهي النسخة الهشة من الفكرة.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="r04-joins.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">R04</span><span class="en">Joins</span><span class="pg-ar" lang="ar" dir="rtl">الربط</span></span></a>
+  <a class="pg next" href="r06-aggregate.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">R06</span><span class="en">Aggregates and Outer Joins</span><span class="pg-ar" lang="ar" dir="rtl">التجميع والربط الخارجي</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

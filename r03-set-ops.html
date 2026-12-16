@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-ar="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="The set-theory operations and the Cartesian product.">
+<title>Union, intersection, difference, product · IS1256</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body data-page="r03-set-ops.html">
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="index.html">
+    <span class="brand-logo" aria-hidden="true">IS</span>
+    <span class="brand-text"><span class="brand-course">IS1256</span>
+      <span class="brand-sub"><span class="en">SQL &amp; Relational Algebra</span><span class="ar" lang="ar" dir="rtl">SQL والجبر العلائقي</span></span></span>
+  </a>
+  <button class="icon-btn" id="resetBtn" type="button" title="Reset the sample data" aria-label="Reset the sample data">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg>
+  </button>
+  <button class="lang" id="langBtn" type="button" aria-pressed="true" title="Show or hide Arabic">
+    <span class="lang-track" aria-hidden="true"><span class="lang-knob"></span></span>
+    <span class="lang-label"><span class="en">Arabic</span><span class="ar" lang="ar" dir="rtl">عربي</span></span>
+  </button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Contents"><ul class="nav-list"><li><a class="nav-item" href="index.html"><span class="nav-t"><span class="en" lang="en">Home</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الرئيسية</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 1 · SQL</span><span class="ar" lang="ar" dir="rtl">المسار ١ · SQL</span></p><ul class="nav-list"><li><a class="nav-item" href="s01-what-is-sql.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">What SQL Is</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">ما هي SQL</span></span></span></a></li><li><a class="nav-item" href="s02-create-table.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">Creating Tables</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إنشاء الجداول</span></span></span></a></li><li><a class="nav-item" href="s03-constraints.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">Constraints</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القيود</span></span></span></a></li><li><a class="nav-item" href="s04-alter-drop.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">ALTER, DROP, Read-Only</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s05-insert.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Adding Rows</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">إضافة الصفوف</span></span></span></a></li><li><a class="nav-item" href="s06-update-delete.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">UPDATE and DELETE</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التعديل والحذف</span></span></span></a></li><li><a class="nav-item" href="s07-transactions.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Transactions</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المعاملات</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Track 2 · Algebra</span><span class="ar" lang="ar" dir="rtl">المسار ٢ · الجبر</span></p><ul class="nav-list"><li><a class="nav-item" href="r01-overview.html"><span class="nav-n">01</span><span class="nav-t"><span class="en" lang="en">The Idea of an Algebra</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">فكرة الجبر</span></span></span></a></li><li><a class="nav-item" href="r02-select-project.html"><span class="nav-n">02</span><span class="nav-t"><span class="en" lang="en">σ, π, ρ</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الاختيار والإسقاط وإعادة التسمية</span></span></span></a></li><li><a class="nav-item is-current" href="r03-set-ops.html"><span class="nav-n">03</span><span class="nav-t"><span class="en" lang="en">∪, ∩, −, ×</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">عمليات نظرية المجموعات</span></span></span></a></li><li><a class="nav-item" href="r04-joins.html"><span class="nav-n">04</span><span class="nav-t"><span class="en" lang="en">Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">الربط</span></span></span></a></li><li><a class="nav-item" href="r05-division.html"><span class="nav-n">05</span><span class="nav-t"><span class="en" lang="en">Division</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">القسمة</span></span></span></a></li><li><a class="nav-item" href="r06-aggregate.html"><span class="nav-n">06</span><span class="nav-t"><span class="en" lang="en">Aggregates and Outer Joins</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">التجميع والربط الخارجي</span></span></span></a></li><li><a class="nav-item" href="r07-queries.html"><span class="nav-n">07</span><span class="nav-t"><span class="en" lang="en">Worked Queries</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">استعلامات محلولة</span></span></span></a></li></ul><p class="nav-group"><span class="en" lang="en">Practice</span><span class="ar" lang="ar" dir="rtl">التطبيق</span></p><ul class="nav-list"><li><a class="nav-item" href="sandbox.html"><span class="nav-t"><span class="en" lang="en">SQL Sandbox</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">متجر SQL</span></span></span></a></li><li><a class="nav-item" href="reference.html"><span class="nav-t"><span class="en" lang="en">Reference</span><span class="ar" lang="ar" dir="rtl"><span class="nav-ar">المرجع</span></span></span></a></li></ul></nav><div class="side-foot"><span class="en">Every SQL panel runs a real SQLite database in your browser.</span><span class="ar" lang="ar" dir="rtl">كل لوحة SQL تشغّل قاعدة بيانات SQLite حقيقية في متصفحك.</span></div></aside>
+<main class="main" id="main">
+<header class="doc-head">
+  <p class="kicker"><span class="pill t2">Track 2 · Lesson 03</span><span class="en">Chapter 6, pages 21 to 32</span><span class="ar" lang="ar" dir="rtl">الفصل ٦، الصفحات ٢١ إلى ٣٢</span></p>
+  <h1 class="lab-title"><span class="en">∪, ∩, −, ×: the set-theory operations</span><span class="ar h1-ar" lang="ar" dir="rtl">∪ و ∩ و − و ×: عمليات نظرية المجموعات</span></h1>
+  <p class="lead"><span class="en">Four operations that treat a relation as a set of tuples. Three of them need the two sides to be compatible; the fourth needs nothing and produces everything. This is where the word "set" in "relational" starts doing real work.</span>
+  <span class="ar" lang="ar" dir="rtl">أربع عمليات تعامل العلاقة كمجموعة من الصفوف. ثلاث منها تحتاج توافق الطرفين؛ والرابعة لا تحتاج شيئًا وتنتج كل شيء. وهنا تبدأ كلمة «مجموعة» في «علائقي» في العمل الحقيقي.</span></p>
+</header>
+
+<div class="page-toc">
+  <p class="toc-title"><span class="en">In this lesson</span><span class="ar" lang="ar" dir="rtl">في هذا الدرس</span></p>
+  <ul>
+    <li><a href="#s1"><span class="toc-n">1</span><span class="en">Type compatibility</span><span class="ar" lang="ar" dir="rtl">توافق الأنواع</span></a></li>
+    <li><a href="#s2"><span class="toc-n">2</span><span class="en">UNION, ∪</span><span class="ar" lang="ar" dir="rtl">الاتحاد ∪</span></a></li>
+    <li><a href="#s3"><span class="toc-n">3</span><span class="en">INTERSECTION, ∩</span><span class="ar" lang="ar" dir="rtl">التقاطع ∩</span></a></li>
+    <li><a href="#s4"><span class="toc-n">4</span><span class="en">DIFFERENCE, −</span><span class="ar" lang="ar" dir="rtl">الفرق −</span></a></li>
+    <li><a href="#s5"><span class="toc-n">5</span><span class="en">CARTESIAN PRODUCT, ×</span><span class="ar" lang="ar" dir="rtl">الضرب الديكارتي ×</span></a></li>
+    <li><a href="#ex"><span class="toc-n">6</span><span class="en">Practice</span><span class="ar" lang="ar" dir="rtl">تطبيق</span></a></li>
+  </ul>
+</div>
+
+<section class="sec-block" id="s1">
+  <h2 class="sec-h"><span class="sec-num">1</span> Type compatibility<span class="ar" lang="ar" dir="rtl">توافق الأنواع</span></h2>
+  <p class="p"><span class="en">UNION, INTERSECTION and DIFFERENCE are binary operations, and their operands must be type compatible, which the lecture also calls UNION compatible: the two relations must have the same number of attributes, and each pair of corresponding attributes must be type compatible, meaning the same or compatible domains. Attribute names need not match; the position is what matters.</span>
+  <span class="ar" lang="ar" dir="rtl">الاتحاد والتقاطع والفرق عمليات ثنائية، ويجب أن يكون طرفاها متوافقين في النوع، وتسميه المحاضرة أيضًا متوافقين للاتحاد: يجب أن يكون للعلاقتين العدد نفسه من السمات، وأن يكون كل زوج من السمات المتقابلة متوافقًا في النوع، أي من نفس المجالات أو مجالات متوافقة. ولا يلزم تطابق أسماء السمات؛ فالموضع هو المهم.</span></p>
+  <p class="p"><span class="en">The CARTESIAN PRODUCT is the exception: its operands do not have to be type compatible at all, because it does not stack the two relations on top of each other, it puts them side by side.</span>
+  <span class="ar" lang="ar" dir="rtl">والضرب الديكارتي هو الاستثناء: طرفاه لا يلزم أن يكونا متوافقين إطلاقًا، لأنه لا يضع العلاقتين فوق بعضهما بل جنبًا إلى جنب.</span></p>
+</section>
+
+<section class="sec-block" id="s2">
+  <h2 class="sec-h"><span class="sec-num">2</span> UNION, <span class="ra"><span class="op">∪</span></span><span class="ar" lang="ar" dir="rtl">الاتحاد ∪</span></h2>
+  <p class="p"><span class="en">The result of R <span class="ra"><span class="op">∪</span></span> S includes all tuples that are in R, or in S, or in both. Duplicate tuples are eliminated.</span>
+  <span class="ar" lang="ar" dir="rtl">ناتج R <span class="ra"><span class="op">∪</span></span> S يشمل كل الصفوف التي في R أو في S أو في الاثنين. والصفوف المكررة تُحذف.</span></p>
+  <p class="p"><span class="en">The lecture's example asks for the social security numbers of all employees who either work in department 5 or directly supervise an employee who works in department 5. Two different questions, one column, so the answers stack.</span>
+  <span class="ar" lang="ar" dir="rtl">مثال المحاضرة يطلب أرقام الضمان الاجتماعي لكل الموظفين الذين يعملون في القسم ٥ أو يشرفون مباشرة على موظف يعمل في القسم ٥. سؤالان مختلفان وعمود واحد، فتتراكم الإجابتان.</span></p>
+  <p class="ra-big">DEP5_EMPS <span class="op">←</span> <span class="op">σ</span><sub>DNO=5</sub>(<span class="rel">EMPLOYEE</span>)<br>RESULT1 <span class="op">←</span> <span class="op">π</span><sub>SSN</sub>(DEP5_EMPS)<br>RESULT2(SSN) <span class="op">←</span> <span class="op">π</span><sub>SUPERSSN</sub>(DEP5_EMPS)<br>RESULT <span class="op">←</span> RESULT1 <span class="op">∪</span> RESULT2</p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">∪ step 1</span><span class="rel-title"><span class="en">RESULT1: the social security numbers of department 5</span><span class="ar" lang="ar" dir="rtl">RESULT1: أرقام الضمان الاجتماعي للقسم ٥</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>SSN</th></tr></thead><tbody><tr><td>123456789</td></tr><tr><td>333445555</td></tr><tr><td>453453453</td></tr><tr><td>666884444</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">4 rows</span><span class="en">Four employees, four numbers.</span><span class="ar" lang="ar" dir="rtl">أربعة موظفين وأربعة أرقام.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT SSN FROM EMPLOYEE WHERE DNO = 5 ORDER BY SSN;</code></pre></details></figure>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">∪ step 2</span><span class="rel-title"><span class="en">RESULT2: the supervisors named by those same employees</span><span class="ar" lang="ar" dir="rtl">RESULT2: المشرفون الذين سمّاهم الموظفون أنفسهم</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>SSN</th></tr></thead><tbody><tr><td>333445555</td></tr><tr><td>888665555</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">The column was renamed to SSN, because a union needs both sides to line up.</span><span class="ar" lang="ar" dir="rtl">أُعيدت تسمية العمود إلى SSN، لأن الاتحاد يحتاج تطابق الطرفين.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT SUPERSSN AS SSN FROM EMPLOYEE WHERE DNO = 5 ORDER BY SSN;</code></pre></details></figure>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">∪</span><span class="rel-title"><span class="en">RESULT1 ∪ RESULT2: six numbers, and 333445555 appears only once</span><span class="ar" lang="ar" dir="rtl">RESULT1 ∪ RESULT2: ستة أرقام، والرقم 333445555 يظهر مرة واحدة</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>SSN</th></tr></thead><tbody><tr><td>123456789</td></tr><tr><td>333445555</td></tr><tr><td>453453453</td></tr><tr><td>666884444</td></tr><tr><td>888665555</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">5 rows</span><span class="en">333445555 is in both sets, and UNION keeps it once. That is duplicate elimination doing its job.</span><span class="ar" lang="ar" dir="rtl">الرقم 333445555 في المجموعتين، و UNION يحتفظ به مرة واحدة. وهذا عمل حذف التكرار.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT SSN FROM EMPLOYEE WHERE DNO = 5
+UNION
+SELECT SUPERSSN FROM EMPLOYEE WHERE DNO = 5
+ORDER BY SSN;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Why the result has six rows and not seven: 333445555 works in department 5 <em>and</em> supervises two of its members, so the number qualifies twice and appears once. The union is a set operation, and a set does not count an element twice.</span>
+  <span class="ar" lang="ar" dir="rtl">لماذا للناتج ستة صفوف لا سبعة: الرقم 333445555 يعمل في القسم ٥ <em>و</em> يشرف على اثنين من أعضائه، فهو يستحق مرتين ويظهر مرة واحدة. والاتحاد عملية مجموعات، والمجموعة لا تحسب العنصر مرتين.</span></p>
+
+  <p class="p"><span class="en">An easier union, built for this page: everyone in department 5 together with everyone in department 4, by name.</span>
+  <span class="ar" lang="ar" dir="rtl">اتحاد أسهل، مبني لهذه الصفحة: كل من في القسم ٥ مع كل من في القسم ٤، بالأسماء.</span></p>
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">∪</span><span class="rel-title"><span class="en">π FNAME,LNAME(σ DNO=5) ∪ π FNAME,LNAME(σ DNO=4): seven employees</span><span class="ar" lang="ar" dir="rtl">اتحاد أسماء القسمين ٥ و٤: سبعة موظفين</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>LNAME</th></tr></thead><tbody><tr><td>Joyce</td><td>English</td></tr><tr><td>Ahmad</td><td>Jabbar</td></tr><tr><td>Ramesh</td><td>Narayan</td></tr><tr><td>John</td><td>Smith</td></tr><tr><td>Jennifer</td><td>Wallace</td></tr><tr><td>Franklin</td><td>Wong</td></tr><tr><td>Alicia</td><td>Zelaya</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">7 rows</span><span class="en">Four plus three, and no name appears in both, so nothing collapses.</span><span class="ar" lang="ar" dir="rtl">أربعة زائد ثلاثة، ولا اسم في الاثنين، فلا شيء ينهار.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT DISTINCT FNAME, LNAME FROM EMPLOYEE WHERE DNO = 5
+UNION
+SELECT DISTINCT FNAME, LNAME FROM EMPLOYEE WHERE DNO = 4
+ORDER BY LNAME;</code></pre></details></figure>
+</section>
+
+<section class="sec-block" id="s3">
+  <h2 class="sec-h"><span class="sec-num">3</span> INTERSECTION, <span class="ra"><span class="op">∩</span></span><span class="ar" lang="ar" dir="rtl">التقاطع ∩</span></h2>
+  <p class="p"><span class="en">The result of R <span class="ra"><span class="op">∩</span></span> S includes all tuples that are in both R and S. The attribute names in the result are those of R, and the operands must be type compatible.</span>
+  <span class="ar" lang="ar" dir="rtl">ناتج R <span class="ra"><span class="op">∩</span></span> S يشمل كل الصفوف الموجودة في R و S معًا. وأسماء السمات في الناتج هي أسماء R، ويجب أن يكون الطرفان متوافقين.</span></p>
+  <p class="p"><span class="en">The same two sets as above, intersected, answer a third question: who is both a department 5 employee and the supervisor of one.</span>
+  <span class="ar" lang="ar" dir="rtl">المجموعتان نفساهما، متقاطعتان، تجيبان سؤالًا ثالثًا: من هو موظف في القسم ٥ ومشرف على أحد أعضائه في الوقت نفسه.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">∩</span><span class="rel-title"><span class="en">RESULT1 ∩ RESULT2: one employee, 333445555</span><span class="ar" lang="ar" dir="rtl">RESULT1 ∩ RESULT2: موظف واحد، 333445555</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>SSN</th></tr></thead><tbody><tr><td>333445555</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">1 row</span><span class="en">He is in the first set because he works there and in the second because he supervises there. Intersection keeps only those in both.</span><span class="ar" lang="ar" dir="rtl">هو في المجموعة الأولى لأنه يعمل هناك، وفي الثانية لأنه يشرف هناك. والتقاطع يحتفظ بمن في الاثنتين فقط.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT SSN FROM EMPLOYEE WHERE DNO = 5
+INTERSECT
+SELECT SUPERSSN FROM EMPLOYEE WHERE DNO = 5
+ORDER BY SSN;</code></pre></details></figure>
+
+  <p class="p"><span class="en">An easier one: the employees who are in department 5 <em>and</em> work on project 1. Two different tables, one common attribute, so the intersection happens on the value.</span>
+  <span class="ar" lang="ar" dir="rtl">مثال أسهل: الموظفون الذين هم في القسم ٥ <em>و</em> يعملون على المشروع ١. جدولان مختلفان وسمة مشتركة، فيحدث التقاطع على القيمة.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">∩</span><span class="rel-title"><span class="en">π SSN(σ DNO=5) ∩ π ESSN(σ PNO=1): two employees</span><span class="ar" lang="ar" dir="rtl">تقاطع أرقام القسم ٥ مع العاملين على المشروع ١: موظفان</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>SSN</th></tr></thead><tbody><tr><td>123456789</td></tr><tr><td>453453453</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">Both conditions are true of these two rows and of no others.</span><span class="ar" lang="ar" dir="rtl">الشرطان صحيحان لهذين الصفين ولا لغيرهما.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT SSN FROM EMPLOYEE WHERE DNO = 5
+INTERSECT
+SELECT ESSN FROM WORKS_ON WHERE PNO = 1
+ORDER BY SSN;</code></pre></details></figure>
+
+  <div class="box note">
+    <p class="box-title"><span class="en">∩ is not needed</span><span class="ar" lang="ar" dir="rtl">∩ ليست ضرورية</span></p>
+    <p class="p" style="margin-bottom:0"><span class="en">The lecture gives the reduction: <span class="ra">R <span class="op">∩</span> S = (R <span class="op">∪</span> S) <span class="op">−</span> ((R <span class="op">−</span> S) <span class="op">∪</span> (S <span class="op">−</span> R))</span>. Read it as "everything in either, minus everything in exactly one". It is a definition, not a good way to write the query, and it is the kind of thing an exam asks you to prove you can do.</span>
+    <span class="ar" lang="ar" dir="rtl">تعطي المحاضرة الاختصار: <span class="ra">R <span class="op">∩</span> S = (R <span class="op">∪</span> S) <span class="op">−</span> ((R <span class="op">−</span> S) <span class="op">∪</span> (S <span class="op">−</span> R))</span>. اقرأها «كل ما في أي منهما، ناقص كل ما في أحدهما فقط». وهي تعريف لا طريقة جيدة لكتابة الاستعلام، وهي من نوع ما يطلب الامتحان إثبات قدرتك عليه.</span></p>
+  </div>
+</section>
+
+<section class="sec-block" id="s4">
+  <h2 class="sec-h"><span class="sec-num">4</span> DIFFERENCE, <span class="ra"><span class="op">−</span></span><span class="ar" lang="ar" dir="rtl">الفرق −</span></h2>
+  <p class="p"><span class="en">The result of R <span class="ra"><span class="op">−</span></span> S includes all tuples that are in R but not in S. Also called MINUS or EXCEPT. Attribute names in the result come from R, and the operands must be type compatible. Note the asymmetry: R <span class="ra"><span class="op">−</span></span> S and S <span class="ra"><span class="op">−</span></span> R are different answers.</span>
+  <span class="ar" lang="ar" dir="rtl">ناتج R <span class="ra"><span class="op">−</span></span> S يشمل كل الصفوف التي في R وليست في S. ويُسمى أيضًا MINUS أو EXCEPT. وأسماء السمات في الناتج من R، ويجب أن يكون الطرفان متوافقين. ولاحظ عدم التماثل: R <span class="ra"><span class="op">−</span></span> S و S <span class="ra"><span class="op">−</span></span> R إجابتان مختلفتان.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">−</span><span class="rel-title"><span class="en">RESULT1 − RESULT2: three employees of department 5 who supervise nobody in it</span><span class="ar" lang="ar" dir="rtl">RESULT1 − RESULT2: ثلاثة موظفين في القسم ٥ لا يشرفون على أحد فيه</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>SSN</th></tr></thead><tbody><tr><td>123456789</td></tr><tr><td>453453453</td></tr><tr><td>666884444</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">3 rows</span><span class="en">Four minus the one who is also a supervisor leaves three.</span><span class="ar" lang="ar" dir="rtl">أربعة ناقص الواحد الذي هو أيضًا مشرف تبقى ثلاثة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT SSN FROM EMPLOYEE WHERE DNO = 5
+EXCEPT
+SELECT SUPERSSN FROM EMPLOYEE WHERE DNO = 5
+ORDER BY SSN;</code></pre></details></figure>
+
+  <p class="p"><span class="en">The other direction is a different question, and a good check that you know which side you are on: supervisors who are not themselves in department 5.</span>
+  <span class="ar" lang="ar" dir="rtl">والاتجاه الآخر سؤال مختلف، وهو تحقق جيد من أنك تعرف أي طرف أنت فيه: مشرفون ليسوا هم أنفسهم في القسم ٥.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">−</span><span class="rel-title"><span class="en">RESULT2 − RESULT1: two supervisors from outside department 5</span><span class="ar" lang="ar" dir="rtl">RESULT2 − RESULT1: مشرفان من خارج القسم ٥</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>SSN</th></tr></thead><tbody><tr><td>888665555</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">1 row</span><span class="en">888665555 and 987654321 supervise department 5 staff while working elsewhere.</span><span class="ar" lang="ar" dir="rtl">الرقمان 888665555 و987654321 يشرفان على موظفي القسم ٥ بينما يعملان في مكان آخر.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT SUPERSSN AS SSN FROM EMPLOYEE WHERE DNO = 5
+EXCEPT
+SELECT SSN FROM EMPLOYEE WHERE DNO = 5
+ORDER BY SSN;</code></pre></details></figure>
+</section>
+
+<section class="sec-block" id="s5">
+  <h2 class="sec-h"><span class="sec-num">5</span> CARTESIAN PRODUCT, <span class="ra"><span class="op">×</span></span><span class="ar" lang="ar" dir="rtl">الضرب الديكارتي ×</span></h2>
+  <p class="p"><span class="en">The Cartesian (or cross) product combines tuples from two relations in a combinatorial fashion. For R(A1 … An) <span class="ra"><span class="op">×</span></span> S(B1 … Bm) the result is a relation of degree n + m with attributes A1 … An, B1 … Bm in that order, and it holds one tuple for every combination: if |R| = nR and |S| = nS, then |R <span class="ra"><span class="op">×</span></span> S| = nR * nS.</span>
+  <span class="ar" lang="ar" dir="rtl">الضرب الديكارتي (أو التقاطعي) يجمع صفوف علاقتين جمعًا توافقيًا. فـ R(A1 … An) <span class="ra"><span class="op">×</span></span> S(B1 … Bm) ناتجه علاقة من الدرجة n + m بسمات A1 … An ثم B1 … Bm بهذا الترتيب، وفيها صف لكل تركيبة: فإذا كان |R| = nR و |S| = nS فإن |R <span class="ra"><span class="op">×</span></span> S| = nR * nS.</span></p>
+  <p class="p"><span class="en">Generally the product alone is not a meaningful operation. It becomes meaningful when followed by other operations, and that is the point of the lecture's example. First the bare product: eight employees times three departments is twenty-four rows of fourteen columns.</span>
+  <span class="ar" lang="ar" dir="rtl">وبصفة عامة الضرب وحده ليس عملية ذات معنى. ويصبح ذا معنى عندما تتبعه عمليات أخرى، وهذا مغزى مثال المحاضرة. أولًا الضرب المجرد: ثمانية موظفين في ثلاثة أقسام يساوي أربعة وعشرين صفًا من أربعة عشر عمودًا.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">×</span><span class="rel-title"><span class="en">|EMPLOYEE × DEPARTMENT| = 8 × 3 = 24 rows</span><span class="ar" lang="ar" dir="rtl">|EMPLOYEE × DEPARTMENT| = ٨ × ٣ = ٢٤ صفًا</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>PRODUCT_ROWS</th></tr></thead><tbody><tr><td class="num">24</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">1 row</span><span class="en">The count is computed by the database, not by us: the query counts the product.</span><span class="ar" lang="ar" dir="rtl">العدد حسبته قاعدة البيانات لا نحن: فالاستعلام يعدّ ناتج الضرب.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT COUNT(*) AS PRODUCT_ROWS FROM EMPLOYEE CROSS JOIN DEPARTMENT;</code></pre></details></figure>
+
+  <p class="p"><span class="en">Now make it meaningful with a selection, which is exactly how a join is defined: <span class="ra"><span class="op">σ</span><sub>condition</sub>(R <span class="op">×</span> S)</span>. Keep only the combinations where the employee actually works in that department.</span>
+  <span class="ar" lang="ar" dir="rtl">والآن اجعله ذا معنى باختيار، وهكذا يُعرّف الربط بالضبط: <span class="ra"><span class="op">σ</span><sub>condition</sub>(R <span class="op">×</span> S)</span>. احتفظ فقط بالتركيبات التي يعمل فيها الموظف فعلًا في ذلك القسم.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">σ ×</span><span class="rel-title"><span class="en">σ DNO=DNUMBER (EMPLOYEE × DEPARTMENT): eight rows, and the last two columns now agree</span><span class="ar" lang="ar" dir="rtl">σ DNO=DNUMBER (EMPLOYEE × DEPARTMENT): ثمانية صفوف، والعمودان الأخيران متوافقان</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>LNAME</th><th>DNO</th><th>DNUMBER</th><th>DNAME</th></tr></thead><tbody><tr><td>James</td><td>Borg</td><td class="num">1</td><td class="num">1</td><td>Headquarters</td></tr><tr><td>Joyce</td><td>English</td><td class="num">5</td><td class="num">5</td><td>Research</td></tr><tr><td>Ahmad</td><td>Jabbar</td><td class="num">4</td><td class="num">4</td><td>Administration</td></tr><tr><td>Ramesh</td><td>Narayan</td><td class="num">5</td><td class="num">5</td><td>Research</td></tr><tr><td>John</td><td>Smith</td><td class="num">5</td><td class="num">5</td><td>Research</td></tr><tr><td>Jennifer</td><td>Wallace</td><td class="num">4</td><td class="num">4</td><td>Administration</td></tr><tr><td>Franklin</td><td>Wong</td><td class="num">5</td><td class="num">5</td><td>Research</td></tr><tr><td>Alicia</td><td>Zelaya</td><td class="num">4</td><td class="num">4</td><td>Administration</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">8 rows</span><span class="en">Twenty-four combinations reduced to the eight that make sense.</span><span class="ar" lang="ar" dir="rtl">أربع وعشرون تركيبة اختُصرت إلى ثمانية ذات معنى.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT E.FNAME, E.LNAME, E.DNO, D.DNUMBER, D.DNAME
+FROM   EMPLOYEE E CROSS JOIN DEPARTMENT D
+WHERE  E.DNO = D.DNUMBER
+ORDER  BY E.LNAME;</code></pre></details></figure>
+
+  <p class="p"><span class="en">The lecture's fuller example: the names of female employees and the names of their dependents. A product of the female employees with the whole DEPENDENT table produces every pairing, including the wrong ones, and a selection keeps the pairs that are actually related.</span>
+  <span class="ar" lang="ar" dir="rtl">مثال المحاضرة الأكمل: أسماء الموظفات وأسماء تابعهن. فضرب الموظفات في جدول DEPENDENT كله ينتج كل الأزواج، بما فيها الخطأ، ويحتفظ الاختيار بالأزواج المترابطة فعلًا.</span></p>
+
+  <figure class="rel"><div class="rel-head"><span class="rel-tag">σ ×</span><span class="rel-title"><span class="en">Female employees and their real dependents</span><span class="ar" lang="ar" dir="rtl">الموظفات وتوابعهن الحقيقيون</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>FNAME</th><th>LNAME</th><th>DEPENDENT_NAME</th></tr></thead><tbody><tr><td>Jennifer</td><td>Wallace</td><td>Abner</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">1 row</span><span class="en">Only the rows where the dependent's ESSN equals the employee's SSN survive the selection.</span><span class="ar" lang="ar" dir="rtl">تبقى فقط الصفوف التي يساوي فيها ESSN للتابع SSN للموظفة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT E.FNAME, E.LNAME, D.DEPENDENT_NAME
+FROM   EMPLOYEE E CROSS JOIN DEPENDENT D
+WHERE  E.SEX = 'F' AND E.SSN = D.ESSN
+ORDER  BY E.LNAME, D.DEPENDENT_NAME;</code></pre></details></figure>
+</section>
+
+<section class="sec-block" id="ex">
+  <h2 class="sec-h"><span class="sec-num">6</span> Practice<span class="ar" lang="ar" dir="rtl">تطبيق</span></h2>
+
+  <details class="ex">
+    <summary><span class="ex-no">1</span><span class="ex-q"><span class="en">Can you union <span class="ra"><span class="op">π</span><sub>SSN, SALARY</sub>(<span class="rel">EMPLOYEE</span>)</span> with <span class="ra"><span class="op">π</span><sub>DNAME</sub>(<span class="rel">DEPARTMENT</span>)</span>? Why not?</span><span class="ar" lang="ar" dir="rtl">هل يمكن اتحاد <span class="ra"><span class="op">π</span><sub>SSN, SALARY</sub>(<span class="rel">EMPLOYEE</span>)</span> مع <span class="ra"><span class="op">π</span><sub>DNAME</sub>(<span class="rel">DEPARTMENT</span>)</span>؟ ولماذا لا؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">No: two attributes against one. Type compatibility requires the same number of attributes, so the pair (SSN, SALARY) has no partner in a single-name relation. If you wanted them together you would first pad the second side, which is what OUTER UNION does in lesson 06.</span>
+        <span class="ar" lang="ar" dir="rtl">لا: سمتان مقابل سمة واحدة. فالتوافق يشترط العدد نفسه من السمات، فالزوج (SSN, SALARY) لا نظير له في علاقة باسم واحد. ولو أردت جمعهما لوسّعت الطرف الثاني أولًا، وهذا ما يفعله الاتحاد الخارجي في الدرس ٠٦.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">2</span><span class="ex-q"><span class="en">Write, in algebra and in SQL, the social security numbers of employees who work on project 1 but not on project 3.</span><span class="ar" lang="ar" dir="rtl">اكتب بالجبر وبـ SQL أرقام الموظفين الذين يعملون على المشروع ١ ولا يعملون على المشروع ٣.</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <p class="ra-big"><span class="op">π</span><sub>ESSN</sub>(<span class="op">σ</span><sub>PNO=1</sub>(<span class="rel">WORKS_ON</span>)) <span class="op">−</span> <span class="op">π</span><sub>ESSN</sub>(<span class="op">σ</span><sub>PNO=3</sub>(<span class="rel">WORKS_ON</span>))</p>
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">−</span><span class="rel-title"><span class="en">The result: two employees</span><span class="ar" lang="ar" dir="rtl">الناتج: موظفان</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>ESSN</th></tr></thead><tbody><tr><td>123456789</td></tr><tr><td>453453453</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">Nobody works on both project 1 and project 3, so both project 1 names survive.</span><span class="ar" lang="ar" dir="rtl">لا أحد يعمل على المشروعين ١ و٣، فيبقى الاسمان من المشروع ١.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT ESSN FROM WORKS_ON WHERE PNO = 1
+EXCEPT
+SELECT ESSN FROM WORKS_ON WHERE PNO = 3
+ORDER BY ESSN;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Why the subtraction and not a WHERE</span><span class="ar" lang="ar" dir="rtl">لماذا الطرح لا WHERE</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">"Works on 1 but not on 3" is two questions about the same table, so it needs two selections subtracted from each other. A single <code class="ic">WHERE PNO = 1 AND PNO &lt;&gt; 3</code> would be a contradiction on one row and would return nothing.</span>
+        <span class="ar" lang="ar" dir="rtl">«يعمل على ١ وليس على ٣» سؤالان عن الجدول نفسه، فيحتاج اختيارين مطروحين. أما <code class="ic">WHERE PNO = 1 AND PNO &lt;&gt; 3</code> في جملة واحدة فتناقض على صف واحد ولا يعيد شيئًا.</span></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="ex">
+    <summary><span class="ex-no">3</span><span class="ex-q"><span class="en">How many rows does <span class="ra"><span class="rel">EMPLOYEE</span> <span class="op">×</span> <span class="rel">DEPENDENT</span></span> hold, and how many does <span class="ra"><span class="op">σ</span><sub>SSN=ESSN</sub>(<span class="rel">EMPLOYEE</span> <span class="op">×</span> <span class="rel">DEPENDENT</span>)</span> hold?</span><span class="ar" lang="ar" dir="rtl">كم صفًا في <span class="ra"><span class="rel">EMPLOYEE</span> <span class="op">×</span> <span class="rel">DEPENDENT</span></span>، وكم في <span class="ra"><span class="op">σ</span><sub>SSN=ESSN</sub>(<span class="rel">EMPLOYEE</span> <span class="op">×</span> <span class="rel">DEPENDENT</span>)</span>؟</span></span><span class="ex-mark">answer inside</span></summary>
+    <div class="ex-body">
+      <figure class="rel"><div class="rel-head"><span class="rel-tag">×</span><span class="rel-title"><span class="en">Both counts, from the database</span><span class="ar" lang="ar" dir="rtl">العددان، من قاعدة البيانات</span></span></div><div class="rel-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>PRODUCT_ROWS</th></tr></thead><tbody><tr><td class="num">56</td></tr></tbody></table></div><div class="table-wrap"><table class="tbl"><thead><tr><th>RELATED_ROWS</th></tr></thead><tbody><tr><td class="num">7</td></tr></tbody></table></div></div><p class="rel-foot"><span class="rows">2 rows</span><span class="en">Eight employees times seven dependents, then only the pairs that belong together.</span><span class="ar" lang="ar" dir="rtl">ثمانية موظفين في سبعة تابعين، ثم فقط الأزواج المترابطة.</span></p><details class="rel-sql"><summary><span class="en">The SQL behind this table</span><span class="ar" lang="ar" dir="rtl">الاستعلام الذي أنتج هذا الجدول</span></summary><pre class="cb-code" tabindex="0"><code>SELECT COUNT(*) AS PRODUCT_ROWS FROM EMPLOYEE CROSS JOIN DEPENDENT;
+SELECT COUNT(*) AS RELATED_ROWS FROM EMPLOYEE CROSS JOIN DEPENDENT WHERE EMPLOYEE.SSN = DEPENDENT.ESSN;</code></pre></details></figure>
+      <div class="box note">
+        <p class="box-title"><span class="en">Answer</span><span class="ar" lang="ar" dir="rtl">الإجابة</span></p>
+        <p class="p" style="margin-bottom:0"><span class="en">56 = 8 × 7 for the product, and 7 for the selection, because every dependent belongs to exactly one employee and there are seven dependents. The ratio between the two numbers is the reason the product alone is never the answer to a real question.</span>
+        <span class="ar" lang="ar" dir="rtl">٥٦ = ٨ × ٧ للضرب، و٧ للاختيار، لأن كل تابع ينتمي إلى موظف واحد وهناك سبعة تابعين. والنسبة بين العددين هي سبب أن الضرب وحده ليس جوابًا لسؤال حقيقي أبدًا.</span></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<nav class="pager" aria-label="Lessons">
+  <a class="pg prev" href="r02-select-project.html"><span class="pg-k"><span class="en">Previous</span><span class="ar" lang="ar" dir="rtl">السابق</span></span><span class="pg-t"><span class="pg-n">R02</span><span class="en">σ, π, ρ</span><span class="pg-ar" lang="ar" dir="rtl">الاختيار والإسقاط وإعادة التسمية</span></span></a>
+  <a class="pg next" href="r04-joins.html"><span class="pg-k"><span class="en">Next</span><span class="ar" lang="ar" dir="rtl">التالي</span></span><span class="pg-t"><span class="pg-n">R04</span><span class="en">Joins</span><span class="pg-ar" lang="ar" dir="rtl">الربط</span></span></a>
+</nav>
+
+</main>
+</div>
+<script src="sql-wasm.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>

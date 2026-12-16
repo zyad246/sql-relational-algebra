@@ -1,0 +1,212 @@
+/* IS1256 SQL & Relational Algebra — additions on top of style.css */
+
+/* ---------------------------------------------------------- relation algebra notation */
+.ra {
+  font-family: var(--mono);
+  font-size: .93em;
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+  letter-spacing: .01em;
+}
+.ra .op { color: var(--accent-ink); font-weight: 700; }
+.ra sub { font-size: .72em; vertical-align: -.22em; }
+.ra sup { font-size: .72em; vertical-align: .35em; }
+.ra .att { font-style: italic; }
+.ra .rel { font-variant: small-caps; letter-spacing: .02em; }
+.ra-big {
+  display: block;
+  font-family: var(--mono);
+  font-size: 1.02rem;
+  padding: 12px 14px;
+  margin: .2em 0;
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: left;
+}
+@media (max-width: 560px) { .ra-big { font-size: .9rem; } }
+
+/* ---------------------------------------------------------- relation result figure */
+.rel {
+  margin: 1.2em 0 1.4em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.rel-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+.rel-tag {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+.rel-title { font-size: .9rem; font-weight: 700; display: flex; flex-direction: column; gap: 1px; }
+.rel-title .ar { font-size: .95em; font-weight: 400; margin: 0; }
+.rel-body { padding: 0; }
+.rel .table-wrap { margin: 0; border: 0; border-radius: 0; }
+.rel-foot {
+  margin: 0;
+  padding: 7px 13px;
+  font-size: .76rem;
+  color: var(--ink-2);
+  background: var(--bg-3);
+  border-top: 1px solid var(--line-2);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.rel-foot .ar { display: inline; margin: 0; font-size: 1em; }
+.rel-foot .rows { font-family: var(--mono); color: var(--accent-ink); font-weight: 700; }
+.rel-sql { border-top: 1px solid var(--line-2); }
+.rel-sql > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 13px;
+  font-size: .78rem;
+  color: var(--blue);
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+  background: var(--bg-2);
+}
+.rel-sql > summary::-webkit-details-marker { display: none; }
+.rel-sql > summary .ar { display: inline; margin: 0; font-size: 1em; }
+.rel-sql > summary::before { content: "SQL"; font-family: var(--mono); font-size: .64rem; letter-spacing: .06em; color: var(--ink-3); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; }
+.rel-sql[open] > summary { background: var(--bg-3); }
+.rel-sql .cb-code { border-radius: 0; }
+.tbl td.nullv { color: var(--ink-3); font-style: italic; }
+.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------- exercise blocks */
+.ex { border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); margin: .9em 0; overflow: hidden; }
+.ex > summary { list-style: none; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; }
+.ex > summary::-webkit-details-marker { display: none; }
+.ex-no { flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); display: grid; place-items: center; font-family: var(--mono); font-size: .74rem; font-weight: 700; margin-top: 1px; }
+.ex-q { flex: 1; min-width: 0; }
+.ex-q .en { display: block; font-size: .95rem; font-weight: 600; }
+.ex-q .ar { font-size: .95em; margin-top: 2px; }
+.ex-mark { flex: 0 0 auto; font-size: .7rem; color: var(--ink-3); font-family: var(--mono); }
+.ex[open] > summary { background: var(--bg-3); border-bottom: 1px solid var(--line-2); }
+.ex-body { padding: 12px 13px 4px; }
+.ex-body .box { margin-top: 0; }
+
+/* ---------------------------------------------------------- sandbox */
+.sb { display: grid; gap: 14px; }
+@media (min-width: 1000px) { .sb { grid-template-columns: 260px minmax(0, 1fr); align-items: start; } }
+.sb-side { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); padding: 10px 12px; box-shadow: var(--shadow); }
+@media (min-width: 1000px) { .sb-side { position: sticky; top: calc(var(--topbar) + 14px); max-height: calc(100vh - var(--topbar) - 28px); overflow-y: auto; } }
+.sb-side h3 { margin: 10px 0 4px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.sb-tbl { border-top: 1px solid var(--line-2); padding: 6px 0; }
+.sb-tbl:first-of-type { border-top: 0; }
+.sb-tbl-n { font-family: var(--mono); font-size: .82rem; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; gap: 6px; cursor: pointer; background: none; border: 0; padding: 0; width: 100%; text-align: left; color: inherit; font-family: var(--mono); }
+.sb-tbl-n:hover { color: var(--accent-ink); }
+.sb-tbl-c { font-size: .68rem; color: var(--ink-3); font-family: var(--mono); }
+.sb-cols { list-style: none; margin: 4px 0 0; padding: 0 0 0 2px; display: none; }
+.sb-tbl[open] .sb-cols { display: block; }
+.sb-cols li { font-family: var(--mono); font-size: .74rem; color: var(--ink-2); padding: 1px 0; display: flex; gap: 6px; }
+.sb-cols .pk { color: var(--gold); }
+.sb-editor { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); box-shadow: var(--shadow); overflow: hidden; }
+.sb-bar { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; padding: 9px 11px; border-bottom: 1px solid var(--line-2); background: var(--bg-2); }
+.sb-bar .grow { flex: 1; }
+.sb-editor textarea {
+  display: block; width: 100%; min-height: 150px; border: 0; padding: 13px 14px;
+  background: var(--code-bg); color: var(--code-ink);
+  font-family: var(--mono); font-size: .84rem; line-height: 1.6; resize: vertical; outline: none; tab-size: 4;
+}
+.sb-out { border-top: 1px solid var(--line); }
+.sb-out-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 11px; font-size: .76rem; color: var(--ink-2); background: var(--bg-3); }
+.sb-out-head .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.sb-out-head.is-busy .dot { animation: pulse 1s infinite; }
+.sb-out-head.is-err { color: var(--danger); }
+.sb-out-head.is-err .dot { background: var(--danger); }
+.sb-res { padding: 0; max-height: 460px; overflow: auto; }
+.sb-res .table-wrap { margin: 0; border: 0; border-radius: 0; }
+.sb-res pre { margin: 0; padding: 12px 14px; font-family: var(--mono); font-size: .8rem; white-space: pre-wrap; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; }
+.chips button {
+  border: 1px solid var(--line); background: var(--bg-2); color: var(--ink-2);
+  border-radius: 999px; padding: 5px 11px; font-size: .74rem; font-family: var(--mono);
+  cursor: pointer; min-height: 30px;
+}
+.chips button:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+/* ---------------------------------------------------------- misc */
+.pill.t1 { background: var(--blue); }
+.pill.t2 { background: var(--gold); }
+.note-inline { font-size: .84rem; color: var(--ink-2); }
+.lead-note { font-size: .92rem; color: var(--ink-2); margin: .4em 0 0; }
+.card-ar { font-size: .92em; font-weight: 400; }
+.hero-badge { display: inline-flex; gap: 8px; font-size: .76rem; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line)); border-radius: 999px; padding: 4px 11px; margin: 0 0 14px; }
+.hero-badge .ar { display: inline; margin: 0; font-size: 1em; }
+.two-track { display: grid; gap: 12px; }
+@media (min-width: 820px) { .two-track { grid-template-columns: 1fr 1fr; } }
+.track-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); padding: 15px; box-shadow: var(--shadow); text-decoration: none; color: var(--ink); display: block; }
+.track-card:hover { border-color: var(--accent); }
+.track-k { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--ink-3); }
+.track-t { font-size: 1.08rem; font-weight: 700; margin: 4px 0 6px; }
+.track-t .ar { display: block; font-size: .92em; font-weight: 400; color: var(--ink-2); }
+.track-d { font-size: .86rem; color: var(--ink-2); }
+.track-d .ar { font-size: .96em; }
+.sql-kw { color: #ffcf7a; }
+.sql-str { color: #9ee493; }
+.sql-cm { color: #7d8b9d; }
+.cb-code .sql-kw { font-weight: 600; }
+
+/* ---------------------------------------------------------- plain sections */
+.sec-block { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 18px; }
+.sec-block:first-of-type { border-top: 0; margin-top: 6px; padding-top: 0; }
+.sec-h { margin: 0 0 10px; font-size: 1.13rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; }
+.sec-h .sec-num { font-family: var(--mono); font-size: .78rem; color: var(--accent); font-weight: 700; margin-right: 8px; }
+.sec-h .ar { display: block; font-size: .92em; font-weight: 400; margin-top: 3px; }
+.lead { font-size: 1rem; color: var(--ink-2); margin: 0 0 14px; }
+.ex .cb { margin: .5em 0; }
+.ex-body .rel { margin: .7em 0 1em; }
+.pager { margin-top: 34px; }
+
+/* long inline code must wrap inside prose, or it overflows the column */
+.p code.ic, .lead code.ic, .box code.ic, .bullets code.ic, .ex-q code.ic, .note-inline code.ic {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* relation result tables: a little tighter so dates stay on one line */
+.rel .tbl { font-size: .84rem; }
+.rel .tbl th, .rel .tbl td { padding: 8px 9px; }
+@media (max-width: 560px) { .rel .tbl { font-size: .78rem; } .rel .tbl th, .rel .tbl td { padding: 7px 7px; } }
+/* sandbox result table: keep values on one line, the wrapper scrolls */
+.sb-res .tbl { font-size: .84rem; }
+.sb-res .tbl th, .sb-res .tbl td { padding: 8px 9px; white-space: nowrap; }
+/* top bar on a phone: the brand line must stay one line, not four */
+@media (max-width: 620px) {
+  .brand-sub .ar { display: none !important; }
+  .brand-sub { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .68rem; }
+  .brand-course { font-size: .76rem; }
+  .brand-logo { width: 22px; }
+}
+/* on a phone the editor comes first and the schema browser follows it */
+@media (max-width: 999px) {
+  .sb { display: flex; flex-direction: column; }
+  .sb > div { order: 1; }
+  .sb-side { order: 2; }
+}
